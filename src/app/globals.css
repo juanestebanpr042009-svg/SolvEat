@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Base neutra a propósito: en la Capa 1 cada producto aplica su propia marca. */
+/* Marca SolvEat: fondo crema, naranja #FF7A00 y verde #2E9E5B. */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #6b7280;
-  --card: #f9fafb;
-  --border: #e5e7eb;
+  --background: #fff8ef;
+  --foreground: #2b2118;
+  --muted: #6b5e55;
+  --card: #ffffff;
+  --border: #f1e3d3;
 }
 
 @theme inline {
@@ -22,4 +22,23 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+/* Animaciones suaves de los muñequitos */
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes saludar {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  70% { transform: rotate(-18deg); }
+  80% { transform: rotate(10deg); }
+  90% { transform: rotate(-12deg); }
+}
+.flotar { animation: flotar 3.2s ease-in-out infinite; }
+.flotar-lento { animation: flotar 4.4s ease-in-out infinite; }
+.saludo { transform-box: view-box; animation: saludar 2.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flotar, .flotar-lento, .saludo { animation: none; }
 }
