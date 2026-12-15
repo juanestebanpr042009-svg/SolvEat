@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Marca SolvEat: fondo crema, naranja #FF7A00 y verde #2E9E5B. */
+/* Marca SolvEat: estilo elegante, fondo blanco; naranja #FF7A00 y verde #2E9E5B como detalles. */
 :root {
-  --background: #fff8ef;
-  --foreground: #2b2118;
-  --muted: #6b5e55;
-  --card: #ffffff;
-  --border: #f1e3d3;
+  --background: #ffffff;
+  --foreground: #1c1917;
+  --muted: #78716c;
+  --card: #fafaf9;
+  --border: #e7e5e4;
 }
 
 @theme inline {
@@ -16,29 +16,11 @@
   --color-card: var(--card);
   --color-border: var(--border);
   --font-sans: var(--font-poppins);
+  --font-serif: var(--font-playfair);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), system-ui, sans-serif;
-}
-
-/* Animaciones suaves de los muñequitos */
-@keyframes flotar {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-10px) rotate(2deg); }
-}
-@keyframes saludar {
-  0%, 60%, 100% { transform: rotate(0deg); }
-  70% { transform: rotate(-18deg); }
-  80% { transform: rotate(10deg); }
-  90% { transform: rotate(-12deg); }
-}
-.flotar { animation: flotar 3.2s ease-in-out infinite; }
-.flotar-lento { animation: flotar 4.4s ease-in-out infinite; }
-.saludo { transform-box: view-box; animation: saludar 2.6s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .flotar, .flotar-lento, .saludo { animation: none; }
 }

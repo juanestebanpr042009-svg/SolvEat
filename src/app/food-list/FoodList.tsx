@@ -1,0 +1,370 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { recetas, type Receta } from "@/content/ejemplo";
+import { producto } from "@/content/producto";
+import { FotoReceta, CreditoFoto } from "@/components/FotoReceta";
+
+const { principal, secundario } = producto.colores;
+const BOTON =
+  "rounded-full px-7 py-3 text-base font-semibold transition disabled:cursor-not-allowed disabled:opacity-40";
+const BOTON_SECUNDARIO = `${BOTON} border border-border bg-white text-foreground hover:bg-stone-50`;
+const TARJETA = "rounded-2xl border border-border bg-white shadow-[0_8px_30px_rgba(28,25,23,0.06)]";
+
+// "Limón" y "limon" cuentan igual
+const normalizar = (t: string) =>
+  t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+
+const todosLosIngredientes = Array.from(
+  new Set(recetas.flatMap((r) => r.ingredientes.map((i) => i.nombre))),
+).sort((a, b) => a.localeCompare(b, "es"));
+
+const COLOR_CATEGORIA: Record<Receta["categoria"], string> = {
+  Colombiana: secundario,
+  Internacional: principal,
+  Ligera: "#0E9F9A",
+};
+
+type Resultado = { receta: Receta; tengo: string[]; falta: string[] };
+
+function buscarRecetas(lista: string[]): Resultado[] {
+  const mios = new Set(lista.map(normalizar));
+  return recetas
+    .map((receta) => {
+      const nombres = receta.ingredientes.map((i) => i.nombre);
+      const tengo = nombres.filter((n) => mios.has(normalizar(n)));
+      const falta = nombres.filter((n) => !mios.has(normalizar(n)));
+      return { receta, tengo, falta };
+    })
+    .filter((r) => r.tengo.length > 0)
+    .sort((a, b) => b.tengo.length - a.tengo.length || a.falta.length - b.falta.length)
+    .slice(0, 3);
+}
+
+function Etiquetas({ receta }: { receta: Receta }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+      <span>⏱️ {receta.tiempoMin} min</span>
+      <span>{receta.dificultad}</span>
+      <span>{receta.porciones} porciones</span>
+    </div>
+  );
+}
+
+function Especial({ receta }: { receta: Receta }) {
+  if (!receta.especial) return null;
+  return (
+    <span
+      className="rounded-full px-3 py-1 text-xs font-semibold text-white"
+      style={{ background: principal }}
+    >
+      ⭐ Especial
+    </span>
+  );
+}
+
+function Pasos({ actual }: { actual: 1 | 2 | 3 }) {
+  const nombres = ["Ingredientes", "Recetas", "Paso a paso"];
+  return (
+    <ol className="mb-10 flex justify-center gap-2 text-xs font-medium uppercase tracking-widest text-muted">
+      {nombres.map((n, i) => (
+        <li key={n} className="flex items-center gap-2">
+          <span style={i + 1 === actual ? { color: principal } : undefined}>{n}</span>
+          {i < 2 && <span aria-hidden="true">·</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function FoodList() {
+  const [pantalla, setPantalla] = useState<1 | 2 | 3>(1);
+  const [texto, setTexto] = useState("");
+  const [lista, setLista] = useState<string[]>([]);
+  const [elegida, setElegida] = useState<Resultado | null>(null);
+
+  const sugerencias = useMemo(() => {
+    const t = normalizar(texto);
+    if (!t) return [];
+    return todosLosIngredientes
+      .filter((i) => normalizar(i).includes(t) && !lista.includes(i))
+      .slice(0, 6);
+  }, [texto, lista]);
+
+  const resultados = useMemo(() => buscarRecetas(lista), [lista]);
+
+  function agregar(ingrediente: string) {
+    const limpio = ingrediente.trim().toLowerCase();
+    if (limpio && !lista.some((i) => normalizar(i) === normalizar(limpio))) {
+      setLista([...lista, limpio]);
+    }
+    setTexto("");
+  }
+
+  function empezarDeNuevo() {
+    setLista([]);
+    setTexto("");
+    setElegida(null);
+    setPantalla(1);
+  }
+
+  function irA(p: 1 | 2 | 3) {
+    setPantalla(p);
+    window.scrollTo({ top: 0 });
+  }
+
+  // Pantalla 1 · Ingredientes
+  if (pantalla === 1) {
+    const textoNoExiste =
+      texto.trim() && !todosLosIngredientes.some((i) => normalizar(i) === normalizar(texto));
+    return (
+      <section className="mx-auto flex w-full max-w-xl flex-col items-center text-center">
+        <Pasos actual={1} />
+        <h1 className="font-serif text-4xl font-semibold md:text-5xl">¿Qué tienes en la nevera?</h1>
+        <p className="mt-3 text-muted">Escribe tus ingredientes y elige de la lista.</p>
+
+        <div className="relative mt-8 w-full">
+          <input
+            value={texto}
+            onChange={(e) => setTexto(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") agregar(sugerencias[0] ?? texto);
+            }}
+            placeholder="pollo, arroz, tomate…"
+            className="w-full rounded-full border border-border bg-white px-6 py-4 text-lg shadow-[0_8px_30px_rgba(28,25,23,0.06)] outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
+            aria-label="Escribe un ingrediente"
+            autoFocus
+          />
+          {(sugerencias.length > 0 || textoNoExiste) && (
+            <ul className={`absolute left-0 right-0 top-full z-10 mt-2 overflow-hidden text-left ${TARJETA}`}>
+              {sugerencias.map((s) => (
+                <li key={s}>
+                  <button
+                    onClick={() => agregar(s)}
+                    className="flex w-full items-center justify-between px-6 py-3 text-base hover:bg-stone-50"
+                  >
+                    <span className="capitalize">{s}</span>
+                    <span className="text-muted">+</span>
+                  </button>
+                </li>
+              ))}
+              {textoNoExiste && sugerencias.length === 0 && (
+                <li>
+                  <button
+                    onClick={() => agregar(texto)}
+                    className="w-full px-6 py-3 text-base text-muted hover:bg-stone-50"
+                  >
+                    + Agregar “{texto.trim()}”
+                  </button>
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
+
+        <ul className="mt-6 flex min-h-11 flex-wrap justify-center gap-2" aria-label="Mi lista">
+          {lista.map((i) => (
+            <li
+              key={i}
+              className="flex items-center gap-1 rounded-full border py-1.5 pl-4 pr-1.5 text-sm font-medium capitalize"
+              style={{ borderColor: secundario, color: secundario, background: "#F0F9F3" }}
+            >
+              {i}
+              <button
+                onClick={() => setLista(lista.filter((x) => x !== i))}
+                className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white"
+                aria-label={`Quitar ${i}`}
+              >
+                ✕
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          onClick={() => irA(2)}
+          disabled={lista.length === 0}
+          className={`${BOTON} mt-6 text-white hover:opacity-90`}
+          style={{ background: principal }}
+        >
+          Guardar
+        </button>
+      </section>
+    );
+  }
+
+  // Pantalla 2 · Recetas
+  if (pantalla === 2) {
+    return (
+      <section className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+        <Pasos actual={2} />
+        {resultados.length === 0 ? (
+          <>
+            <h1 className="font-serif text-3xl font-semibold md:text-4xl">
+              Ups, aún no tenemos recetas con eso 😅
+            </h1>
+            <p className="mt-3 text-muted">Prueba agregando otro ingrediente.</p>
+            <button onClick={() => irA(1)} className={`${BOTON_SECUNDARIO} mt-8`}>
+              ← Volver
+            </button>
+          </>
+        ) : (
+          <>
+            <div
+              className="w-full rounded-3xl px-6 py-10"
+              style={{ background: "linear-gradient(120deg, #FFE7D1 0%, #FFF4EA 50%, #DDF3E6 100%)" }}
+            >
+              <h1 className="font-serif text-4xl font-semibold md:text-5xl">Elige una opción</h1>
+              <p className="mt-3 text-stone-600">Las recetas que mejor encajan con tu nevera.</p>
+              <ul className="mt-5 flex flex-wrap justify-center gap-2">
+                {lista.map((i) => (
+                  <li
+                    key={i}
+                    className="rounded-full bg-white/80 px-3 py-1 text-sm font-medium capitalize"
+                    style={{ color: secundario }}
+                  >
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ul className="mt-10 grid w-full gap-6 text-left md:grid-cols-3">
+              {resultados.map((r, n) => (
+                <li key={r.receta.id}>
+                  <button
+                    onClick={() => {
+                      setElegida(r);
+                      irA(3);
+                    }}
+                    className={`group flex h-full w-full flex-col overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(255,122,0,0.18)] ${TARJETA}`}
+                  >
+                    <span className="relative block">
+                      <FotoReceta
+                        receta={r.receta}
+                        className="aspect-[4/3] w-full"
+                        sizes="(max-width: 768px) 100vw, 340px"
+                        priority={n === 0}
+                      />
+                      <span
+                        className="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white shadow"
+                        style={{ background: COLOR_CATEGORIA[r.receta.categoria] }}
+                      >
+                        {r.receta.categoria}
+                      </span>
+                      <span className="absolute right-4 top-4">
+                        <Especial receta={r.receta} />
+                      </span>
+                    </span>
+                    <span
+                      className="h-1.5 w-full"
+                      style={{ background: COLOR_CATEGORIA[r.receta.categoria] }}
+                      aria-hidden="true"
+                    />
+                    <span className="flex flex-1 flex-col gap-2 p-5">
+                      <span className="font-serif text-2xl font-semibold leading-tight">{r.receta.nombre}</span>
+                      <Etiquetas receta={r.receta} />
+                      <span className="mt-auto flex flex-col gap-2 pt-3">
+                        <span className="flex items-center justify-between text-sm font-semibold">
+                          <span style={{ color: secundario }}>
+                            Tienes {r.tengo.length} de {r.receta.ingredientes.length}
+                          </span>
+                          <span style={{ color: principal }}>Ver receta →</span>
+                        </span>
+                        <span className="h-2 w-full overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
+                          <span
+                            className="block h-full rounded-full"
+                            style={{
+                              width: `${(r.tengo.length / r.receta.ingredientes.length) * 100}%`,
+                              background: secundario,
+                            }}
+                          />
+                        </span>
+                        {r.falta.length > 0 && (
+                          <span className="rounded-xl bg-orange-50 px-3 py-2 text-sm text-stone-700">
+                            <strong style={{ color: principal }}>Te falta:</strong> {r.falta.join(", ")}
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button onClick={() => irA(1)} className={`${BOTON_SECUNDARIO} mt-10`}>
+              ← Cambiar ingredientes
+            </button>
+          </>
+        )}
+      </section>
+    );
+  }
+
+  // Pantalla 3 · Paso a paso
+  if (!elegida) return null;
+  const { receta, tengo } = elegida;
+  return (
+    <article className="mx-auto flex w-full max-w-3xl flex-col">
+      <Pasos actual={3} />
+      <FotoReceta
+        receta={receta}
+        className="aspect-[16/10] w-full rounded-2xl"
+        sizes="(max-width: 768px) 100vw, 768px"
+        priority
+      />
+      <div className="mt-2 text-right">
+        <CreditoFoto receta={receta} />
+      </div>
+
+      <header className="mt-6 flex flex-col gap-3">
+        <span className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest" style={{ color: secundario }}>
+          {receta.categoria}
+          <Especial receta={receta} />
+        </span>
+        <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">{receta.nombre}</h1>
+        <Etiquetas receta={receta} />
+      </header>
+
+      <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.6fr]">
+        <section className={`h-fit p-6 ${TARJETA}`}>
+          <h2 className="mb-4 font-serif text-2xl font-semibold">Ingredientes</h2>
+          <ul className="flex flex-col gap-3">
+            {receta.ingredientes.map((i) => (
+              <li key={i.nombre} className="flex gap-3">
+                <span aria-label={tengo.includes(i.nombre) ? "Lo tienes" : "Te falta"}>
+                  {tengo.includes(i.nombre) ? "✅" : "⬜"}
+                </span>
+                <span>{i.detalle}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="mb-4 font-serif text-2xl font-semibold">Preparación</h2>
+          <ol className="flex flex-col gap-5">
+            {receta.pasos.map((paso, n) => (
+              <li key={n} className="flex gap-4">
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+                  style={{ background: n % 2 === 0 ? principal : secundario }}
+                >
+                  {n + 1}
+                </span>
+                <p className="pt-1 leading-relaxed">{paso}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <div className="mt-12 flex flex-wrap justify-center gap-3">
+        <button onClick={() => irA(2)} className={BOTON_SECUNDARIO}>
+          ← Ver recetas
+        </button>
+        <button onClick={empezarDeNuevo} className={`${BOTON} text-white hover:opacity-90`} style={{ background: secundario }}>
+          Empezar de nuevo
+        </button>
+      </div>
+    </article>
+  );
+}

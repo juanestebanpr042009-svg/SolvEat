@@ -9,12 +9,12 @@ export const producto = {
   eslogan: "Abre tu nevera, nosotros ponemos la receta.",
   botonPrincipal: "Food List 🍳",
   pasos: [
-    { emoji: "🥕", titulo: "Pon tus ingredientes", texto: "Escribe o toca lo que tienes en la nevera." },
+    { emoji: "🥕", titulo: "Pon tus ingredientes", texto: "Escribe lo que tienes en la nevera." },
     { emoji: "📖", titulo: "Elige tu receta", texto: "Te mostramos las 3 que mejor encajan." },
     { emoji: "👨‍🍳", titulo: "Sigue el paso a paso", texto: "Cocina fácil, rápido y rico." },
   ],
   beneficios: [
-    { emoji: "⏱️", titulo: "Rápido", texto: "Recetas desde 10 minutos." },
+    { emoji: "⏱️", titulo: "Rápido", texto: "Recetas desde 25 minutos, con el paso a paso." },
     { emoji: "♻️", titulo: "Sin desperdicio", texto: "Usas lo que ya tienes en casa." },
     { emoji: "😋", titulo: "Fácil para todos", texto: "No necesitas saber de cocina." },
   ],

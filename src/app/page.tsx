@@ -1,17 +1,22 @@
+import Link from "next/link";
 import { producto } from "@/content/producto";
+import { recetas } from "@/content/ejemplo";
 import { Logo } from "@/components/Logo";
-import { Huevito, Tomate, Arepa, Aguacate } from "@/components/Munequitos";
+import { FotoReceta } from "@/components/FotoReceta";
+
+const receta = (id: string) => recetas.find((r) => r.id === id)!;
 
 export default function Home() {
   const { principal, secundario } = producto.colores;
+  const [grande, arriba, abajo] = [receta("ajiaco"), receta("pasta-carbonara"), receta("bowl-de-quinoa")];
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden">
+    <div className="flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Logo />
         <a
           href="#como-funciona"
-          className="rounded-full border-2 border-foreground px-4 py-1.5 text-sm font-semibold transition hover:bg-foreground hover:text-background"
+          className="rounded-full border border-border px-5 py-2 text-sm font-medium transition hover:bg-stone-50"
         >
           Cómo funciona
         </a>
@@ -19,56 +24,58 @@ export default function Home() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
         {/* Portada */}
-        <section className="relative flex flex-col items-center py-14 text-center md:py-24">
-          {/* Muñequitos alrededor (computador) */}
-          <Huevito size={120} className="flotar absolute left-0 top-6 hidden md:block lg:left-8" />
-          <Arepa size={130} className="flotar-lento absolute bottom-4 left-10 hidden md:block lg:left-24" />
-          <Tomate size={120} className="flotar-lento absolute right-0 top-4 hidden md:block lg:right-8" />
-          <Aguacate size={120} className="flotar absolute bottom-2 right-10 hidden md:block lg:right-24" />
-
-          <div className="relative z-10 flex flex-col items-center gap-6">
+        <section className="grid items-center gap-12 py-12 md:grid-cols-2 md:py-20">
+          <div className="flex flex-col items-start gap-6">
             <Logo grande />
-            <p className="max-w-md text-lg font-medium text-muted md:text-xl">{producto.miniTexto}</p>
-            <h1 className="max-w-xl text-3xl font-extrabold leading-tight md:text-5xl">
+            <p className="max-w-md text-lg text-muted">{producto.miniTexto}</p>
+            <h1 className="max-w-lg font-serif text-4xl font-semibold leading-tight md:text-5xl">
               {producto.eslogan}
             </h1>
-            <a
-              href="#como-funciona"
-              className="mt-2 rounded-full border-[3px] border-foreground px-10 py-4 text-xl font-bold text-white shadow-[4px_4px_0_#2B2118] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#2B2118]"
+            <Link
+              href="/food-list"
+              className="mt-2 rounded-full px-9 py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)] transition hover:opacity-90"
               style={{ background: principal }}
             >
               {producto.botonPrincipal}
-            </a>
+            </Link>
           </div>
 
-          {/* Muñequitos en fila (celular) */}
-          <div className="mt-10 flex items-end justify-center gap-1 md:hidden">
-            <Huevito size={70} className="flotar" />
-            <Tomate size={70} className="flotar-lento" />
-            <Arepa size={76} className="flotar" />
-            <Aguacate size={70} className="flotar-lento" />
+          {/* Collage de fotos reales */}
+          <div className="grid h-[380px] grid-cols-2 grid-rows-2 gap-4 md:h-[480px]">
+            <FotoReceta
+              receta={grande}
+              className="row-span-2 rounded-3xl shadow-[0_20px_50px_rgba(28,25,23,0.15)]"
+              sizes="(max-width: 768px) 50vw, 300px"
+              priority
+            />
+            <FotoReceta
+              receta={arriba}
+              className="rounded-3xl shadow-[0_20px_50px_rgba(28,25,23,0.12)]"
+              sizes="(max-width: 768px) 50vw, 300px"
+              priority
+            />
+            <FotoReceta
+              receta={abajo}
+              className="rounded-3xl shadow-[0_20px_50px_rgba(28,25,23,0.12)]"
+              sizes="(max-width: 768px) 50vw, 300px"
+              priority
+            />
           </div>
         </section>
 
         {/* Cómo funciona */}
-        <section id="como-funciona" className="scroll-mt-6 py-14">
-          <h2 className="mb-8 text-center text-3xl font-bold md:text-4xl">Cómo funciona</h2>
-          <div className="grid gap-5 md:grid-cols-3">
+        <section id="como-funciona" className="scroll-mt-6 border-t border-border py-16">
+          <h2 className="mb-10 text-center font-serif text-3xl font-semibold md:text-4xl">Cómo funciona</h2>
+          <div className="grid gap-6 md:grid-cols-3">
             {producto.pasos.map((paso, i) => (
-              <div
-                key={paso.titulo}
-                className="rounded-3xl border-[3px] border-foreground bg-card p-6 shadow-[4px_4px_0_#2B2118]"
-              >
-                <div className="mb-3 flex items-center gap-3">
-                  <span
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold text-white"
-                    style={{ background: i === 1 ? secundario : principal }}
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="text-3xl">{paso.emoji}</span>
-                </div>
-                <h3 className="mb-1 text-xl font-bold">{paso.titulo}</h3>
+              <div key={paso.titulo} className="rounded-2xl border border-border bg-white p-7 shadow-[0_8px_30px_rgba(28,25,23,0.06)]">
+                <span
+                  className="mb-5 flex h-10 w-10 items-center justify-center rounded-full font-semibold text-white"
+                  style={{ background: i === 1 ? secundario : principal }}
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mb-2 font-serif text-xl font-semibold">{paso.titulo}</h3>
                 <p className="text-muted">{paso.texto}</p>
               </div>
             ))}
@@ -76,13 +83,13 @@ export default function Home() {
         </section>
 
         {/* Beneficios */}
-        <section className="py-14">
-          <h2 className="mb-8 text-center text-3xl font-bold md:text-4xl">Por qué SolvEat</h2>
-          <div className="grid gap-5 md:grid-cols-3">
+        <section className="border-t border-border py-16">
+          <h2 className="mb-10 text-center font-serif text-3xl font-semibold md:text-4xl">Por qué SolvEat</h2>
+          <div className="grid gap-10 md:grid-cols-3">
             {producto.beneficios.map((b) => (
-              <div key={b.titulo} className="rounded-3xl p-6 text-center" style={{ background: "#FFEBD6" }}>
-                <div className="mb-2 text-4xl">{b.emoji}</div>
-                <h3 className="mb-1 text-xl font-bold">{b.titulo}</h3>
+              <div key={b.titulo} className="text-center">
+                <div className="mb-3 text-3xl">{b.emoji}</div>
+                <h3 className="mb-1 font-serif text-xl font-semibold">{b.titulo}</h3>
                 <p className="text-muted">{b.texto}</p>
               </div>
             ))}
@@ -90,7 +97,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t-2 border-border px-6 py-8 text-sm text-muted">
+      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t border-border px-6 py-8 text-sm text-muted">
         <span>© 2026 {producto.nombre}</span>
         <span>Hecho en NEXT</span>
       </footer>
