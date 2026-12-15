@@ -19,6 +19,12 @@ const todosLosIngredientes = Array.from(
   new Set(recetas.flatMap((r) => r.ingredientes.map((i) => i.nombre))),
 ).sort((a, b) => a.localeCompare(b, "es"));
 
+const COLOR_CATEGORIA: Record<Receta["categoria"], string> = {
+  Colombiana: secundario,
+  Internacional: principal,
+  Ligera: "#0E9F9A",
+};
+
 type Resultado = { receta: Receta; tengo: string[]; falta: string[] };
 
 function buscarRecetas(lista: string[]): Resultado[] {
@@ -204,8 +210,24 @@ export function FoodList() {
           </>
         ) : (
           <>
-            <h1 className="font-serif text-4xl font-semibold md:text-5xl">Elige una opción</h1>
-            <p className="mt-3 text-muted">Las recetas que mejor encajan con tu nevera.</p>
+            <div
+              className="w-full rounded-3xl px-6 py-10"
+              style={{ background: "linear-gradient(120deg, #FFE7D1 0%, #FFF4EA 50%, #DDF3E6 100%)" }}
+            >
+              <h1 className="font-serif text-4xl font-semibold md:text-5xl">Elige una opción</h1>
+              <p className="mt-3 text-stone-600">Las recetas que mejor encajan con tu nevera.</p>
+              <ul className="mt-5 flex flex-wrap justify-center gap-2">
+                {lista.map((i) => (
+                  <li
+                    key={i}
+                    className="rounded-full bg-white/80 px-3 py-1 text-sm font-medium capitalize"
+                    style={{ color: secundario }}
+                  >
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <ul className="mt-10 grid w-full gap-6 text-left md:grid-cols-3">
               {resultados.map((r, n) => (
                 <li key={r.receta.id}>
@@ -214,27 +236,53 @@ export function FoodList() {
                       setElegida(r);
                       irA(3);
                     }}
-                    className={`group flex h-full w-full flex-col overflow-hidden text-left transition hover:-translate-y-1 ${TARJETA}`}
+                    className={`group flex h-full w-full flex-col overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(255,122,0,0.18)] ${TARJETA}`}
                   >
-                    <FotoReceta
-                      receta={r.receta}
-                      className="aspect-[4/3] w-full"
-                      sizes="(max-width: 768px) 100vw, 340px"
-                      priority={n === 0}
-                    />
-                    <span className="flex flex-1 flex-col gap-2 p-5">
-                      <span className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-widest" style={{ color: secundario }}>
+                    <span className="relative block">
+                      <FotoReceta
+                        receta={r.receta}
+                        className="aspect-[4/3] w-full"
+                        sizes="(max-width: 768px) 100vw, 340px"
+                        priority={n === 0}
+                      />
+                      <span
+                        className="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white shadow"
+                        style={{ background: COLOR_CATEGORIA[r.receta.categoria] }}
+                      >
                         {r.receta.categoria}
+                      </span>
+                      <span className="absolute right-4 top-4">
                         <Especial receta={r.receta} />
                       </span>
+                    </span>
+                    <span
+                      className="h-1.5 w-full"
+                      style={{ background: COLOR_CATEGORIA[r.receta.categoria] }}
+                      aria-hidden="true"
+                    />
+                    <span className="flex flex-1 flex-col gap-2 p-5">
                       <span className="font-serif text-2xl font-semibold leading-tight">{r.receta.nombre}</span>
                       <Etiquetas receta={r.receta} />
-                      <span className="mt-auto border-t border-border pt-3 text-sm">
-                        <strong>
-                          Tienes {r.tengo.length} de {r.receta.ingredientes.length}
-                        </strong>
+                      <span className="mt-auto flex flex-col gap-2 pt-3">
+                        <span className="flex items-center justify-between text-sm font-semibold">
+                          <span style={{ color: secundario }}>
+                            Tienes {r.tengo.length} de {r.receta.ingredientes.length}
+                          </span>
+                          <span style={{ color: principal }}>Ver receta →</span>
+                        </span>
+                        <span className="h-2 w-full overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
+                          <span
+                            className="block h-full rounded-full"
+                            style={{
+                              width: `${(r.tengo.length / r.receta.ingredientes.length) * 100}%`,
+                              background: secundario,
+                            }}
+                          />
+                        </span>
                         {r.falta.length > 0 && (
-                          <span className="text-muted"> · te falta: {r.falta.join(", ")}</span>
+                          <span className="rounded-xl bg-orange-50 px-3 py-2 text-sm text-stone-700">
+                            <strong style={{ color: principal }}>Te falta:</strong> {r.falta.join(", ")}
+                          </span>
                         )}
                       </span>
                     </span>
