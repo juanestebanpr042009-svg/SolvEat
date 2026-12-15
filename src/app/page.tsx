@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { producto } from "@/content/producto";
 import { Logo } from "@/components/Logo";
 import { Huevito, Tomate, Arepa, Aguacate } from "@/components/Munequitos";
@@ -32,13 +33,13 @@ export default function Home() {
             <h1 className="max-w-xl text-3xl font-extrabold leading-tight md:text-5xl">
               {producto.eslogan}
             </h1>
-            <a
-              href="#como-funciona"
+            <Link
+              href="/food-list"
               className="mt-2 rounded-full border-[3px] border-foreground px-10 py-4 text-xl font-bold text-white shadow-[4px_4px_0_#2B2118] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#2B2118]"
               style={{ background: principal }}
             >
               {producto.botonPrincipal}
-            </a>
+            </Link>
           </div>
 
           {/* Muñequitos en fila (celular) */}
