@@ -3,19 +3,21 @@
 import { useMemo, useState } from "react";
 import { recetas, type Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
-import { Huevito, Tomate, Aguacate } from "@/components/Munequitos";
+import { FotoReceta, CreditoFoto } from "@/components/FotoReceta";
 
 const { principal, secundario } = producto.colores;
-const SOMBRA = "shadow-[4px_4px_0_#2B2118]";
 const BOTON =
-  "rounded-full border-[3px] border-foreground px-8 py-3 text-lg font-bold transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 " +
-  SOMBRA;
+  "rounded-full px-7 py-3 text-base font-semibold transition disabled:cursor-not-allowed disabled:opacity-40";
+const BOTON_SECUNDARIO = `${BOTON} border border-border bg-white text-foreground hover:bg-stone-50`;
+const TARJETA = "rounded-2xl border border-border bg-white shadow-[0_8px_30px_rgba(28,25,23,0.06)]";
 
 // "Limón" y "limon" cuentan igual
 const normalizar = (t: string) =>
   t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 
-const todosLosIngredientes = Array.from(new Set(recetas.flatMap((r) => r.ingredientes))).sort();
+const todosLosIngredientes = Array.from(
+  new Set(recetas.flatMap((r) => r.ingredientes.map((i) => i.nombre))),
+).sort((a, b) => a.localeCompare(b, "es"));
 
 type Resultado = { receta: Receta; tengo: string[]; falta: string[] };
 
@@ -23,8 +25,9 @@ function buscarRecetas(lista: string[]): Resultado[] {
   const mios = new Set(lista.map(normalizar));
   return recetas
     .map((receta) => {
-      const tengo = receta.ingredientes.filter((i) => mios.has(normalizar(i)));
-      const falta = receta.ingredientes.filter((i) => !mios.has(normalizar(i)));
+      const nombres = receta.ingredientes.map((i) => i.nombre);
+      const tengo = nombres.filter((n) => mios.has(normalizar(n)));
+      const falta = nombres.filter((n) => !mios.has(normalizar(n)));
       return { receta, tengo, falta };
     })
     .filter((r) => r.tengo.length > 0)
@@ -32,17 +35,39 @@ function buscarRecetas(lista: string[]): Resultado[] {
     .slice(0, 3);
 }
 
-function Foto({ receta, indice, grande = false }: { receta: Receta; indice: number; grande?: boolean }) {
+function Etiquetas({ receta }: { receta: Receta }) {
   return (
-    <div
-      className={`flex shrink-0 items-center justify-center rounded-2xl border-[3px] border-foreground ${
-        grande ? "h-36 w-36 text-7xl" : "h-20 w-20 text-5xl"
-      }`}
-      style={{ background: indice % 2 === 0 ? "#FFD9B3" : "#CDEFD9" }}
-      aria-hidden="true"
-    >
-      {receta.emoji}
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+      <span>⏱️ {receta.tiempoMin} min</span>
+      <span>{receta.dificultad}</span>
+      <span>{receta.porciones} porciones</span>
     </div>
+  );
+}
+
+function Especial({ receta }: { receta: Receta }) {
+  if (!receta.especial) return null;
+  return (
+    <span
+      className="rounded-full px-3 py-1 text-xs font-semibold text-white"
+      style={{ background: principal }}
+    >
+      ⭐ Especial
+    </span>
+  );
+}
+
+function Pasos({ actual }: { actual: 1 | 2 | 3 }) {
+  const nombres = ["Ingredientes", "Recetas", "Paso a paso"];
+  return (
+    <ol className="mb-10 flex justify-center gap-2 text-xs font-medium uppercase tracking-widest text-muted">
+      {nombres.map((n, i) => (
+        <li key={n} className="flex items-center gap-2">
+          <span style={i + 1 === actual ? { color: principal } : undefined}>{n}</span>
+          {i < 2 && <span aria-hidden="true">·</span>}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -77,36 +102,43 @@ export function FoodList() {
     setPantalla(1);
   }
 
+  function irA(p: 1 | 2 | 3) {
+    setPantalla(p);
+    window.scrollTo({ top: 0 });
+  }
+
   // Pantalla 1 · Ingredientes
   if (pantalla === 1) {
     const textoNoExiste =
       texto.trim() && !todosLosIngredientes.some((i) => normalizar(i) === normalizar(texto));
     return (
-      <section className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 text-center">
-        <Huevito size={90} className="flotar" />
-        <h1 className="text-3xl font-extrabold md:text-4xl">¿Qué tienes en la nevera?</h1>
+      <section className="mx-auto flex w-full max-w-xl flex-col items-center text-center">
+        <Pasos actual={1} />
+        <h1 className="font-serif text-4xl font-semibold md:text-5xl">¿Qué tienes en la nevera?</h1>
+        <p className="mt-3 text-muted">Escribe tus ingredientes y elige de la lista.</p>
 
-        <div className="relative w-full">
+        <div className="relative mt-8 w-full">
           <input
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") agregar(sugerencias[0] ?? texto);
             }}
-            placeholder="huevo, arroz, tomate…"
-            className={`w-full rounded-full border-[3px] border-foreground bg-white px-6 py-4 text-lg outline-none focus:ring-4 focus:ring-orange-200 ${SOMBRA}`}
+            placeholder="pollo, arroz, tomate…"
+            className="w-full rounded-full border border-border bg-white px-6 py-4 text-lg shadow-[0_8px_30px_rgba(28,25,23,0.06)] outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
             aria-label="Escribe un ingrediente"
             autoFocus
           />
           {(sugerencias.length > 0 || textoNoExiste) && (
-            <ul className="absolute left-0 right-0 top-full z-10 mt-3 overflow-hidden rounded-3xl border-[3px] border-foreground bg-white text-left">
+            <ul className={`absolute left-0 right-0 top-full z-10 mt-2 overflow-hidden text-left ${TARJETA}`}>
               {sugerencias.map((s) => (
                 <li key={s}>
                   <button
                     onClick={() => agregar(s)}
-                    className="w-full px-6 py-3 text-lg font-medium hover:bg-orange-50"
+                    className="flex w-full items-center justify-between px-6 py-3 text-base hover:bg-stone-50"
                   >
-                    ➕ {s}
+                    <span className="capitalize">{s}</span>
+                    <span className="text-muted">+</span>
                   </button>
                 </li>
               ))}
@@ -114,9 +146,9 @@ export function FoodList() {
                 <li>
                   <button
                     onClick={() => agregar(texto)}
-                    className="w-full px-6 py-3 text-lg text-muted hover:bg-orange-50"
+                    className="w-full px-6 py-3 text-base text-muted hover:bg-stone-50"
                   >
-                    ➕ Agregar “{texto.trim()}”
+                    + Agregar “{texto.trim()}”
                   </button>
                 </li>
               )}
@@ -124,17 +156,17 @@ export function FoodList() {
           )}
         </div>
 
-        <ul className="flex min-h-12 flex-wrap justify-center gap-2" aria-label="Mi lista">
+        <ul className="mt-6 flex min-h-11 flex-wrap justify-center gap-2" aria-label="Mi lista">
           {lista.map((i) => (
             <li
               key={i}
-              className="flex items-center gap-2 rounded-full border-2 border-foreground py-1.5 pl-4 pr-2 font-semibold text-white"
-              style={{ background: secundario }}
+              className="flex items-center gap-1 rounded-full border py-1.5 pl-4 pr-1.5 text-sm font-medium capitalize"
+              style={{ borderColor: secundario, color: secundario, background: "#F0F9F3" }}
             >
               {i}
               <button
                 onClick={() => setLista(lista.filter((x) => x !== i))}
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25 hover:bg-white/40"
+                className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white"
                 aria-label={`Quitar ${i}`}
               >
                 ✕
@@ -144,12 +176,12 @@ export function FoodList() {
         </ul>
 
         <button
-          onClick={() => setPantalla(2)}
+          onClick={() => irA(2)}
           disabled={lista.length === 0}
-          className={`${BOTON} text-white`}
+          className={`${BOTON} mt-6 text-white hover:opacity-90`}
           style={{ background: principal }}
         >
-          Guardar ➜
+          Guardar
         </button>
       </section>
     );
@@ -158,45 +190,59 @@ export function FoodList() {
   // Pantalla 2 · Recetas
   if (pantalla === 2) {
     return (
-      <section className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 text-center">
-        <Tomate size={90} className="flotar" />
+      <section className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+        <Pasos actual={2} />
         {resultados.length === 0 ? (
           <>
-            <h1 className="text-2xl font-extrabold md:text-3xl">
+            <h1 className="font-serif text-3xl font-semibold md:text-4xl">
               Ups, aún no tenemos recetas con eso 😅
             </h1>
-            <p className="text-lg text-muted">Prueba agregando otro ingrediente.</p>
-            <button onClick={() => setPantalla(1)} className={`${BOTON} bg-white`}>
+            <p className="mt-3 text-muted">Prueba agregando otro ingrediente.</p>
+            <button onClick={() => irA(1)} className={`${BOTON_SECUNDARIO} mt-8`}>
               ← Volver
             </button>
           </>
         ) : (
           <>
-            <h1 className="text-3xl font-extrabold md:text-4xl">Elige una opción</h1>
-            <ul className="flex w-full flex-col gap-4">
-              {resultados.map((r, i) => (
+            <h1 className="font-serif text-4xl font-semibold md:text-5xl">Elige una opción</h1>
+            <p className="mt-3 text-muted">Las recetas que mejor encajan con tu nevera.</p>
+            <ul className="mt-10 grid w-full gap-6 text-left md:grid-cols-3">
+              {resultados.map((r, n) => (
                 <li key={r.receta.id}>
                   <button
                     onClick={() => {
                       setElegida(r);
-                      setPantalla(3);
+                      irA(3);
                     }}
-                    className={`flex w-full items-center gap-4 rounded-3xl border-[3px] border-foreground bg-white p-4 text-left transition hover:-translate-y-0.5 ${SOMBRA}`}
+                    className={`group flex h-full w-full flex-col overflow-hidden text-left transition hover:-translate-y-1 ${TARJETA}`}
                   >
-                    <Foto receta={r.receta} indice={i} />
-                    <span className="flex flex-col gap-1">
-                      <span className="text-xl font-bold">{r.receta.nombre}</span>
-                      <span className="font-medium">⏱️ {r.receta.tiempoMin} min</span>
-                      <span className="text-sm text-muted">
-                        Tienes {r.tengo.length} de {r.receta.ingredientes.length}
-                        {r.falta.length > 0 && ` · te falta: ${r.falta.join(", ")}`}
+                    <FotoReceta
+                      receta={r.receta}
+                      className="aspect-[4/3] w-full"
+                      sizes="(max-width: 768px) 100vw, 340px"
+                      priority={n === 0}
+                    />
+                    <span className="flex flex-1 flex-col gap-2 p-5">
+                      <span className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-widest" style={{ color: secundario }}>
+                        {r.receta.categoria}
+                        <Especial receta={r.receta} />
+                      </span>
+                      <span className="font-serif text-2xl font-semibold leading-tight">{r.receta.nombre}</span>
+                      <Etiquetas receta={r.receta} />
+                      <span className="mt-auto border-t border-border pt-3 text-sm">
+                        <strong>
+                          Tienes {r.tengo.length} de {r.receta.ingredientes.length}
+                        </strong>
+                        {r.falta.length > 0 && (
+                          <span className="text-muted"> · te falta: {r.falta.join(", ")}</span>
+                        )}
                       </span>
                     </span>
                   </button>
                 </li>
               ))}
             </ul>
-            <button onClick={() => setPantalla(1)} className={`${BOTON} bg-white`}>
+            <button onClick={() => irA(1)} className={`${BOTON_SECUNDARIO} mt-10`}>
               ← Cambiar ingredientes
             </button>
           </>
@@ -209,50 +255,68 @@ export function FoodList() {
   if (!elegida) return null;
   const { receta, tengo } = elegida;
   return (
-    <section className="mx-auto flex w-full max-w-xl flex-col items-center gap-6">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <Foto receta={receta} indice={0} grande />
-        <h1 className="text-3xl font-extrabold md:text-4xl">{receta.nombre}</h1>
-        <span className="text-lg font-semibold">⏱️ {receta.tiempoMin} min</span>
+    <article className="mx-auto flex w-full max-w-3xl flex-col">
+      <Pasos actual={3} />
+      <FotoReceta
+        receta={receta}
+        className="aspect-[16/10] w-full rounded-2xl"
+        sizes="(max-width: 768px) 100vw, 768px"
+        priority
+      />
+      <div className="mt-2 text-right">
+        <CreditoFoto receta={receta} />
       </div>
 
-      <div className={`w-full rounded-3xl border-[3px] border-foreground bg-white p-6 ${SOMBRA}`}>
-        <h2 className="mb-3 text-xl font-bold">Ingredientes</h2>
-        <ul className="flex flex-col gap-2 text-lg">
-          {receta.ingredientes.map((i) => (
-            <li key={i}>
-              {tengo.includes(i) ? "✅" : "⬜"} {i}
-            </li>
-          ))}
-        </ul>
+      <header className="mt-6 flex flex-col gap-3">
+        <span className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest" style={{ color: secundario }}>
+          {receta.categoria}
+          <Especial receta={receta} />
+        </span>
+        <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">{receta.nombre}</h1>
+        <Etiquetas receta={receta} />
+      </header>
+
+      <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.6fr]">
+        <section className={`h-fit p-6 ${TARJETA}`}>
+          <h2 className="mb-4 font-serif text-2xl font-semibold">Ingredientes</h2>
+          <ul className="flex flex-col gap-3">
+            {receta.ingredientes.map((i) => (
+              <li key={i.nombre} className="flex gap-3">
+                <span aria-label={tengo.includes(i.nombre) ? "Lo tienes" : "Te falta"}>
+                  {tengo.includes(i.nombre) ? "✅" : "⬜"}
+                </span>
+                <span>{i.detalle}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="mb-4 font-serif text-2xl font-semibold">Preparación</h2>
+          <ol className="flex flex-col gap-5">
+            {receta.pasos.map((paso, n) => (
+              <li key={n} className="flex gap-4">
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+                  style={{ background: n % 2 === 0 ? principal : secundario }}
+                >
+                  {n + 1}
+                </span>
+                <p className="pt-1 leading-relaxed">{paso}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
 
-      <div className={`w-full rounded-3xl border-[3px] border-foreground bg-white p-6 ${SOMBRA}`}>
-        <h2 className="mb-3 text-xl font-bold">Paso a paso</h2>
-        <ol className="flex flex-col gap-4">
-          {receta.pasos.map((paso, n) => (
-            <li key={n} className="flex gap-3 text-lg">
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold text-white"
-                style={{ background: n % 2 === 0 ? principal : secundario }}
-              >
-                {n + 1}
-              </span>
-              <span>{paso}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <Aguacate size={80} className="flotar" />
-      <div className="flex flex-wrap justify-center gap-3">
-        <button onClick={() => setPantalla(2)} className={`${BOTON} bg-white`}>
-          ← Recetas
+      <div className="mt-12 flex flex-wrap justify-center gap-3">
+        <button onClick={() => irA(2)} className={BOTON_SECUNDARIO}>
+          ← Ver recetas
         </button>
-        <button onClick={empezarDeNuevo} className={`${BOTON} text-white`} style={{ background: secundario }}>
+        <button onClick={empezarDeNuevo} className={`${BOTON} text-white hover:opacity-90`} style={{ background: secundario }}>
           Empezar de nuevo
         </button>
       </div>
-    </section>
+    </article>
   );
 }

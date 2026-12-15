@@ -18,7 +18,7 @@ export default function FoodListPage() {
       <main className="flex w-full flex-1 flex-col px-6 py-8">
         <FoodList />
       </main>
-      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t-2 border-border px-6 py-8 text-sm text-muted">
+      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t border-border px-6 py-8 text-sm text-muted">
         <span>© 2026 SolvEat</span>
         <span>Hecho en NEXT</span>
       </footer>
