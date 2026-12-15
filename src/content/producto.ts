@@ -7,7 +7,7 @@ export const producto = {
   miniTexto: "Te decimos qué cocinar con lo que ya tienes en la nevera.",
   // Mini eslogan
   eslogan: "Abre tu nevera, nosotros ponemos la receta.",
-  botonPrincipal: "Food Scan 🍳",
+  botonPrincipal: "Food List 🍳",
   pasos: [
     { emoji: "🥕", titulo: "Pon tus ingredientes", texto: "Escribe o toca lo que tienes en la nevera." },
     { emoji: "📖", titulo: "Elige tu receta", texto: "Te mostramos las 3 que mejor encajan." },
