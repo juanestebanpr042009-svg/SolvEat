@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { recetas, type Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
 import { FotoReceta, CreditoFoto } from "@/components/FotoReceta";
+import { Microfono } from "./Microfono";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
@@ -24,6 +25,25 @@ const COLOR_CATEGORIA: Record<Receta["categoria"], string> = {
   Internacional: principal,
   Ligera: "#0E9F9A",
 };
+
+// Busca en lo que dijo la persona los ingredientes del recetario.
+// Acepta plurales ("tomates", "limones") y nombres de dos palabras ("carne molida").
+function ingredientesEnTexto(texto: string): string[] {
+  let dicho = ` ${normalizar(texto).replace(/[^a-z0-9ñ ]+/g, " ")} `;
+  const encontrados: { ing: string; pos: number }[] = [];
+  const porLargo = [...todosLosIngredientes].sort((a, b) => b.length - a.length);
+  for (const ing of porLargo) {
+    const base = normalizar(ing).replace(/[.*+?^${}()|[\]\\]/g, "");
+    const patron = new RegExp(`\\s${base.split(" ").map((p) => `${p}(?:es|s)?`).join("\\s+")}\\s`);
+    const pos = dicho.search(patron);
+    if (pos >= 0) {
+      encontrados.push({ ing, pos });
+      // Se tapa con espacios (mismo largo) para no contar dos veces y no mover las posiciones
+      dicho = dicho.replace(patron, (m) => " ".repeat(m.length));
+    }
+  }
+  return encontrados.sort((a, b) => a.pos - b.pos).map((e) => e.ing);
+}
 
 type Resultado = { receta: Receta; tengo: string[]; falta: string[] };
 
@@ -82,6 +102,18 @@ export function FoodList() {
   const [texto, setTexto] = useState("");
   const [lista, setLista] = useState<string[]>([]);
   const [elegida, setElegida] = useState<Resultado | null>(null);
+  const [aviso, setAviso] = useState<{ texto: string; tipo: "ok" | "error" } | null>(null);
+  const [estadoVoz, setEstadoVoz] = useState<"listo" | "escuchando" | "entendiendo">("listo");
+
+  function agregarPorVoz(dicho: string) {
+    const encontrados = ingredientesEnTexto(dicho);
+    if (encontrados.length === 0) {
+      setAviso({ texto: "No reconocí ingredientes 😅 Intenta otra vez o escríbelos.", tipo: "error" });
+      return;
+    }
+    setLista((actual) => [...actual, ...encontrados.filter((i) => !actual.includes(i))]);
+    setAviso({ texto: `Agregué: ${encontrados.join(", ")} ✅`, tipo: "ok" });
+  }
 
   const sugerencias = useMemo(() => {
     const t = normalizar(texto);
@@ -121,7 +153,7 @@ export function FoodList() {
       <section className="mx-auto flex w-full max-w-xl flex-col items-center text-center">
         <Pasos actual={1} />
         <h1 className="font-serif text-4xl font-semibold md:text-5xl">¿Qué tienes en la nevera?</h1>
-        <p className="mt-3 text-muted">Escribe tus ingredientes y elige de la lista.</p>
+        <p className="mt-3 text-muted">Escríbelos o toca 🎤 y dilos en voz alta.</p>
 
         <div className="relative mt-8 w-full">
           <input
@@ -131,9 +163,17 @@ export function FoodList() {
               if (e.key === "Enter") agregar(sugerencias[0] ?? texto);
             }}
             placeholder="pollo, arroz, tomate…"
-            className="w-full rounded-full border border-border bg-white px-6 py-4 text-lg shadow-[0_8px_30px_rgba(28,25,23,0.06)] outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
+            className="w-full rounded-full border border-border bg-white py-4 pl-6 pr-16 text-lg shadow-[0_8px_30px_rgba(28,25,23,0.06)] outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
             aria-label="Escribe un ingrediente"
             autoFocus
+          />
+          <Microfono
+            onTexto={agregarPorVoz}
+            onError={(m) => setAviso({ texto: m, tipo: "error" })}
+            onEstado={(e) => {
+              setEstadoVoz(e);
+              if (e === "escuchando") setAviso(null);
+            }}
           />
           {(sugerencias.length > 0 || textoNoExiste) && (
             <ul className={`absolute left-0 right-0 top-full z-10 mt-2 overflow-hidden text-left ${TARJETA}`}>
@@ -143,7 +183,7 @@ export function FoodList() {
                     onClick={() => agregar(s)}
                     className="flex w-full items-center justify-between px-6 py-3 text-base hover:bg-stone-50"
                   >
-                    <span className="capitalize">{s}</span>
+                    <span className="inline-block first-letter:uppercase">{s}</span>
                     <span className="text-muted">+</span>
                   </button>
                 </li>
@@ -162,14 +202,22 @@ export function FoodList() {
           )}
         </div>
 
-        <ul className="mt-6 flex min-h-11 flex-wrap justify-center gap-2" aria-label="Mi lista">
+        <p className="mt-4 min-h-6 text-sm font-medium" aria-live="polite">
+          {estadoVoz === "escuchando" && <span style={{ color: principal }}>Te escucho… di tus ingredientes</span>}
+          {estadoVoz === "entendiendo" && <span className="text-muted">Entendiendo… ⏳</span>}
+          {estadoVoz === "listo" && aviso && (
+            <span style={{ color: aviso.tipo === "ok" ? secundario : principal }}>{aviso.texto}</span>
+          )}
+        </p>
+
+        <ul className="mt-2 flex min-h-11 flex-wrap justify-center gap-2" aria-label="Mi lista">
           {lista.map((i) => (
             <li
               key={i}
-              className="flex items-center gap-1 rounded-full border py-1.5 pl-4 pr-1.5 text-sm font-medium capitalize"
+              className="flex items-center gap-1 rounded-full border py-1.5 pl-4 pr-1.5 text-sm font-medium"
               style={{ borderColor: secundario, color: secundario, background: "#F0F9F3" }}
             >
-              {i}
+              <span className="inline-block first-letter:uppercase">{i}</span>
               <button
                 onClick={() => setLista(lista.filter((x) => x !== i))}
                 className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white"
@@ -220,7 +268,7 @@ export function FoodList() {
                 {lista.map((i) => (
                   <li
                     key={i}
-                    className="rounded-full bg-white/80 px-3 py-1 text-sm font-medium capitalize"
+                    className="rounded-full bg-white/80 px-3 py-1 text-sm font-medium first-letter:uppercase"
                     style={{ color: secundario }}
                   >
                     {i}
