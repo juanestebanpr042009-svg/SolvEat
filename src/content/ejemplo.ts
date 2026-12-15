@@ -36,6 +36,12 @@ export const recetas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/arroz-con-pollo.jpg",
+      autor: "Jdvillalobos",
+      licencia: "CC BY 3.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Arroz_con_pollo.jpg",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "2 pechugas de pollo" },
       { nombre: "arroz", detalle: "2 tazas de arroz" },
@@ -64,6 +70,12 @@ export const recetas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/bandeja-paisa.jpg",
+      autor: "Wilfredo Rodríguez (Wilfredor)",
+      licencia: "CC0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Bandeja_paisa,_plato_Colombiano.jpg",
+    },
     ingredientes: [
       { nombre: "frijol", detalle: "2 tazas de frijoles cocidos" },
       { nombre: "arroz", detalle: "2 tazas de arroz blanco cocido" },
@@ -91,6 +103,12 @@ export const recetas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/sudado-de-pollo.jpg",
+      autor: "Goncorleone",
+      licencia: "CC BY-SA 4.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Ajiaco_levanta_muertos.jpeg",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "4 presas de pollo" },
       { nombre: "papa", detalle: "4 papas medianas" },
@@ -143,6 +161,12 @@ export const recetas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/pasta-carbonara.jpg",
+      autor: "Ed Hawco",
+      licencia: "CC BY-SA 4.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Classic-spaghetti-carbonara.jpg",
+    },
     ingredientes: [
       { nombre: "pasta", detalle: "200 g de espagueti" },
       { nombre: "huevo", detalle: "2 yemas y 1 huevo entero" },
@@ -192,6 +216,12 @@ export const recetas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 3,
+    foto: {
+      archivo: "/fotos/tacos-de-carne.jpg",
+      autor: "Jsrk73",
+      licencia: "CC BY-SA 4.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:BBQ_Mahi-Mahi_Tacos.jpg",
+    },
     ingredientes: [
       { nombre: "tortilla", detalle: "6 tortillas de maíz" },
       { nombre: "carne molida", detalle: "400 g de carne molida" },
@@ -247,6 +277,12 @@ export const recetas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/shakshuka.jpg",
+      autor: "Kjetil Ree",
+      licencia: "CC BY-SA 3.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Israelsk_shakshuka_(21._oktober_2018).jpg",
+    },
     ingredientes: [
       { nombre: "huevo", detalle: "4 huevos" },
       { nombre: "tomate", detalle: "4 tomates maduros" },
@@ -300,6 +336,12 @@ export const recetas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/ensalada-cesar.jpg",
+      autor: "Prayitno",
+      licencia: "CC BY 2.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Caesar_Salad_%26_Grilled_Chicken_(30548011308).jpg",
+    },
     ingredientes: [
       { nombre: "lechuga", detalle: "1 lechuga romana" },
       { nombre: "pollo", detalle: "1 pechuga de pollo" },
