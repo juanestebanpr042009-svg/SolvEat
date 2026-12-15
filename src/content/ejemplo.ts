@@ -136,6 +136,12 @@ export const recetas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/arepas-rellenas.jpg",
+      autor: "Raymvc97",
+      licencia: "CC BY-SA 4.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Arepa_de_harina_de_trigo.jpg",
+    },
     ingredientes: [
       { nombre: "arepa", detalle: "4 arepas" },
       { nombre: "pollo", detalle: "1 pechuga cocida y desmechada" },
@@ -191,6 +197,12 @@ export const recetas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/pollo-teriyaki.jpg",
+      autor: "Alpha",
+      licencia: "CC BY-SA 2.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_with_rice_and_salad_-_Momotaro_AUD14_(3470404176).jpg",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "2 pechugas en cubos" },
       { nombre: "salsa de soya", detalle: "4 cucharadas de salsa de soya" },
@@ -249,6 +261,12 @@ export const recetas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/lasana-de-pollo.jpg",
+      autor: "Miansari66",
+      licencia: "CC0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Lasagna_in_Baking_Tray.jpg",
+    },
     ingredientes: [
       { nombre: "pasta", detalle: "12 láminas de lasaña precocida" },
       { nombre: "pollo", detalle: "2 pechugas cocidas y desmechadas" },
@@ -369,6 +387,12 @@ export const recetas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/ajiaco.jpg",
+      autor: "Reg Natarajan",
+      licencia: "CC BY 2.0",
+      fuente: "https://commons.wikimedia.org/wiki/File:Ajiaco,_El_Colonial,_Nemoc%C3%B3n,_Colombia.jpg",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "3 pechugas de pollo" },
       { nombre: "papa", detalle: "1,5 kg de papa (criolla, pastusa y sabanera)" },
