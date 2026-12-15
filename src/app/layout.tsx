@@ -11,7 +11,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: producto.nombre,
-  description: producto.titulo,
+  description: producto.miniTexto,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
