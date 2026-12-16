@@ -1,23 +1,21 @@
 // Planes de SolvEat. Por ahora son solo visuales: nadie paga nada.
-// Para agregar algo nuevo a un plan, agrega una línea en su lista.
-
-export type Beneficio = { icono: string; titulo: string; texto: string };
+// Para agregar algo nuevo a un plan, agrega una línea en su lista "incluye".
 
 export const planes = {
   gratis: {
     nombre: "Plan Gratis",
     icono: "🌱",
-    incluye: [
-      { icono: "🔍", titulo: "Food List", texto: "Recetas con lo que tienes en la nevera." },
-      { icono: "❤️", titulo: "Favoritas", texto: "Guarda las recetas que más te gustan." },
-      { icono: "📅", titulo: "Menú de la semana", texto: "Planea almuerzos y cenas con tu lista de mercado." },
-    ] as Beneficio[],
+    precio: "$0",
+    incluye: ["🔍 Food List", "📅 Menú de la semana", "🛒 Lista de compras", "❤️ Hasta 2 favoritas"],
   },
   pro: {
     nombre: "Plan Pro",
     icono: "✨",
-    muyPronto: [
-      { icono: "🧊", titulo: "Mi nevera", texto: "Deja guardado lo que tienes y te avisamos qué se va a dañar." },
-    ] as Beneficio[],
+    incluye: ["Todo lo del Plan Gratis", "❤️ Favoritas infinitas", "🧊 Mi nevera"],
+    precios: {
+      mensual: { nombre: "Mensual", valor: "$9.900", periodo: "COP / mes", etiqueta: "" },
+      anual: { nombre: "Anual", valor: "$79.900", periodo: "COP / año", etiqueta: "Ahorras 2 meses" },
+    },
+    diasDePrueba: 6,
   },
 };

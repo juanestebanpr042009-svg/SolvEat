@@ -10,6 +10,7 @@ import { planes } from "@/content/planes";
 import { FotoReceta } from "@/components/FotoReceta";
 import { Aparecer } from "@/components/Aparecer";
 import { Contador } from "@/components/Contador";
+import { Planes } from "./Planes";
 import { cambiarFavorita } from "@/app/favoritas/acciones";
 import { idsFavoritas, leerMenu } from "@/lib/lecturas";
 import { COMIDAS, DIAS, listaDeCompras, type Menu } from "@/app/mi-semana/semana";
@@ -96,7 +97,9 @@ async function Panel() {
   return (
     <>
       <Bienvenida nombre={nombre} />
-      <PlanPro />
+      <Aparecer>
+        <Planes />
+      </Aparecer>
       <Numeros favoritas={favoritas} menu={menu} />
       <HoyToca menu={menu} />
       <MisFavoritas favoritas={favoritas} />
@@ -349,40 +352,6 @@ function AccesosRapidos() {
                 <span className="text-sm text-white/90">{a.texto}</span>
               </span>
             </Link>
-          ))}
-        </div>
-      </section>
-    </Aparecer>
-  );
-}
-
-function PlanPro() {
-  return (
-    <Aparecer>
-      <section className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 md:p-8">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-serif text-2xl font-semibold">
-            Muy pronto con <span className="texto-brillo">{planes.pro.nombre}</span> {planes.pro.icono}
-          </h2>
-          <p className="text-sm text-muted">
-            Tu {planes.gratis.nombre} ya incluye: {planes.gratis.incluye.map((b) => b.titulo).join(", ")}.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
-          {planes.pro.muyPronto.map((b) => (
-            <div
-              key={b.titulo}
-              aria-disabled="true"
-              className="group relative flex cursor-not-allowed flex-col gap-2 rounded-2xl border border-dashed border-border bg-white p-5 transition duration-300 hover:-translate-y-1"
-            >
-              <span className="absolute right-4 top-4 text-lg transition-transform duration-300 group-hover:rotate-12" aria-label="Bloqueado">
-                🔒
-              </span>
-              <span className="text-3xl grayscale-[30%]">{b.icono}</span>
-              <h3 className="font-semibold">{b.titulo}</h3>
-              <p className="text-sm text-muted">{b.texto}</p>
-              <span className="mt-auto self-start rounded-full bg-stone-200/70 px-3 py-1 text-xs font-medium text-muted">Muy pronto</span>
-            </div>
           ))}
         </div>
       </section>
