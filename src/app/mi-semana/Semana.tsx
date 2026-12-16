@@ -56,7 +56,7 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
 
         <div className="grid gap-3 md:grid-cols-7">
           {DIAS.map((dia) => (
-            <div key={dia.id} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3">
+            <div key={dia.id} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3 transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(28,25,23,0.08)]">
               <h3 className="text-center text-sm font-semibold uppercase tracking-widest" style={{ color: secundario }}>
                 {dia.nombre}
               </h3>
@@ -70,9 +70,13 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
                         {comida.icono} {comida.nombre}
                       </span>
                       {receta ? (
-                        <div className="overflow-hidden rounded-xl border border-border bg-white">
+                        <div key={receta.id} className="pop group overflow-hidden rounded-xl border border-border bg-white">
                           <button onClick={() => setAbierta(casilla)} className="block w-full text-left" aria-label={`Cambiar ${comida.nombre} del ${dia.nombre}`}>
-                            <FotoReceta receta={receta} className="aspect-[4/3] w-full" sizes="(max-width: 768px) 50vw, 140px" />
+                            <FotoReceta
+                              receta={receta}
+                              className="aspect-[4/3] w-full [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-110"
+                              sizes="(max-width: 768px) 50vw, 140px"
+                            />
                             <span className="block px-2 pt-1.5 text-sm font-semibold leading-tight">{receta.nombre}</span>
                             <span className="block px-2 text-xs text-muted">⏱️ {receta.tiempoMin} min</span>
                           </button>
@@ -86,7 +90,7 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
                       ) : (
                         <button
                           onClick={() => setAbierta(casilla)}
-                          className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border-2 border-dashed border-border text-sm font-medium text-muted transition hover:bg-white"
+                          className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border-2 border-dashed border-border text-sm font-medium text-muted transition duration-300 hover:scale-[1.03] hover:border-orange-300 hover:bg-white hover:text-orange-500"
                         >
                           + Escoger
                         </button>
@@ -102,7 +106,7 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
 
       <Link
         href="/mi-semana/compras"
-        className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition hover:bg-white"
+        className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_12px_30px_rgba(46,158,91,0.15)]"
       >
         <span className="flex flex-col gap-1">
           <span className="font-serif text-2xl font-semibold">🛒 Lista de compras</span>
@@ -112,7 +116,7 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
               : "Escoge recetas en el horario y aquí se arma tu lista."}
           </span>
         </span>
-        <span className="shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold text-white" style={{ background: secundario }}>
+        <span className="shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-300 group-hover:translate-x-1" style={{ background: secundario }}>
           Ver lista →
         </span>
       </Link>
@@ -161,7 +165,7 @@ function Selector({
             <li key={r.id}>
               <button
                 onClick={() => alEscoger(r.id)}
-                className="flex w-full items-center gap-3 rounded-xl border p-2 text-left transition hover:bg-stone-50"
+                className="flex w-full items-center gap-3 rounded-xl border p-2 text-left transition duration-200 hover:-translate-y-0.5 hover:bg-stone-50 hover:shadow-md"
                 style={{ borderColor: r.id === actual ? principal : "var(--border)" }}
               >
                 <FotoReceta receta={r} className="h-14 w-16 shrink-0 rounded-lg" sizes="64px" />
@@ -180,7 +184,7 @@ function Selector({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6"
+      className="entrar fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6"
       onClick={alCerrar}
       role="dialog"
       aria-label={`Escoger receta para ${casilla.nombreComida} del ${casilla.nombreDia}`}
@@ -251,7 +255,7 @@ export function ListaCompras({ menu }: { menu: Menu }) {
         {lineas.length > 0 && (
           <button
             onClick={copiar}
-            className="rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            className="boton-vivo rounded-full px-5 py-2.5 text-sm font-semibold text-white"
             style={{ background: secundario }}
           >
             {copiado ? "¡Copiada! ✅" : "📋 Copiar lista"}
@@ -269,15 +273,15 @@ export function ListaCompras({ menu }: { menu: Menu }) {
             const lista = marcadas.includes(l.nombre);
             return (
               <li key={l.nombre}>
-                <label className="flex cursor-pointer items-start gap-3 px-4 py-3">
+                <label className="flex cursor-pointer items-start gap-3 px-4 py-3 transition hover:bg-stone-50">
                   <input
                     type="checkbox"
                     checked={lista}
                     onChange={() => marcar(l.nombre)}
-                    className="mt-1 h-5 w-5 shrink-0"
+                    className={`mt-1 h-5 w-5 shrink-0 cursor-pointer ${lista ? "pop" : ""}`}
                     style={{ accentColor: secundario }}
                   />
-                  <span className={lista ? "text-muted line-through" : ""}>
+                  <span className={`transition-colors duration-300 ${lista ? "text-muted line-through" : ""}`}>
                     <strong className="font-semibold">{mayuscula(l.nombre)}</strong>
                     <span className="text-muted"> · </span>
                     {l.partes.map((p, i) => (

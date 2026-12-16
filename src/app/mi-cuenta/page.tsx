@@ -59,7 +59,7 @@ export default function MiCuentaPage() {
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="mt-auto self-start rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+                  className="mt-auto self-start rounded-full px-4 py-2 text-sm font-semibold text-white boton-vivo"
                   style={{ background: producto.colores.secundario }}
                 >
                   Abrir →
@@ -98,7 +98,7 @@ async function Saludo() {
       <p className="text-lg text-muted">Qué bueno tenerte en la cocina. ¿Qué preparamos hoy?</p>
       <Link
         href="/food-list"
-        className="mt-3 self-start rounded-full px-8 py-3.5 font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.3)] transition hover:opacity-90"
+        className="mt-3 self-start rounded-full px-8 py-3.5 font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.3)] boton-vivo"
         style={{ background: principal }}
       >
         {producto.botonPrincipal}

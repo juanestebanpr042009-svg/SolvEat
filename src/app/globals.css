@@ -24,3 +24,55 @@ body {
   color: var(--foreground);
   font-family: var(--font-poppins), system-ui, sans-serif;
 }
+
+/* ───────── Animaciones de SolvEat ───────── */
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes flotar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes mancha { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(30px,-20px) scale(1.08); } 66% { transform: translate(-20px,15px) scale(0.95); } }
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes latido { 0%,100% { transform: scale(1); } 25% { transform: scale(1.3); } 50% { transform: scale(0.95); } 75% { transform: scale(1.12); } }
+@keyframes corazon { 0% { transform: translate(0,0) scale(0.4); opacity: 1; } 100% { transform: translate(var(--x), -46px) scale(1); opacity: 0; } }
+@keyframes deslizar { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes pulso { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes confeti { 0% { transform: translateY(-10vh) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; } }
+@keyframes rebote { 0%,100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-24px) scale(1.1); } 60% { transform: translateY(0) scale(0.95); } }
+@keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes brillo { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Botones con vida: suben al pasar el mouse y se hunden al tocarlos */
+.boton-vivo { transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, background-color .2s ease, filter .2s ease; }
+.boton-vivo:not(:disabled):hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.04); }
+.boton-vivo:not(:disabled):active { transform: translateY(1px) scale(0.96); }
+
+.entrar { animation: subir .6s cubic-bezier(.22,1,.36,1) backwards; }
+.flotar { animation: flotar 6s ease-in-out infinite; }
+.mancha { animation: mancha 14s ease-in-out infinite; }
+.pop { animation: pop .35s cubic-bezier(.34,1.56,.64,1) backwards; }
+.latido { animation: latido .6s ease-in-out; }
+.deslizar { animation: deslizar .4s cubic-bezier(.22,1,.36,1) backwards; }
+.pulso { animation: pulso 1s ease-in-out infinite; }
+.rebote { animation: rebote 1.2s ease-in-out infinite; display: inline-block; }
+.llenar { transform-origin: left; animation: llenar .9s cubic-bezier(.22,1,.36,1) backwards; }
+
+.corazoncito { position: absolute; left: 50%; top: 0; pointer-events: none; animation: corazon .8s ease-out forwards; }
+.confeti { position: fixed; top: 0; width: 10px; height: 14px; border-radius: 2px; pointer-events: none; z-index: 60; animation: confeti linear forwards; }
+
+/* Aparecer al bajar en la página */
+.revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+.revelar.visible { opacity: 1; transform: none; }
+
+.texto-brillo {
+  background: linear-gradient(90deg, #FF7A00, #2E9E5B, #FF7A00);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brillo 6s linear infinite;
+}
+
+/* Respeta "reducir movimiento" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .revelar { opacity: 1; transform: none; }
+  .confeti, .corazoncito { display: none; }
+}
+@keyframes deslizar-atras { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+.deslizar-atras { animation: deslizar-atras .4s cubic-bezier(.22,1,.36,1) backwards; }
