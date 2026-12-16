@@ -11,7 +11,7 @@ export type Foto = {
   archivo: string; // ruta dentro de /public
   autor: string;
   licencia: string;
-  fuente: string; // página de la foto en Wikimedia Commons
+  fuente?: string; // página de la foto, si viene de internet
 };
 
 export type Receta = {
@@ -37,10 +37,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 4,
     foto: {
-      archivo: "/fotos/arroz-con-pollo.jpg",
-      autor: "Jdvillalobos",
-      licencia: "CC BY 3.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Arroz_con_pollo.jpg",
+      archivo: "/fotos/arroz-con-pollo-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "pollo", detalle: "2 pechugas de pollo" },
@@ -71,10 +70,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 2,
     foto: {
-      archivo: "/fotos/bandeja-paisa.jpg",
-      autor: "Wilfredo Rodríguez (Wilfredor)",
-      licencia: "CC0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Bandeja_paisa,_plato_Colombiano.jpg",
+      archivo: "/fotos/bandeja-paisa-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "frijol", detalle: "2 tazas de frijoles cocidos" },
@@ -104,10 +102,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 4,
     foto: {
-      archivo: "/fotos/sudado-de-pollo.jpg",
-      autor: "Goncorleone",
-      licencia: "CC BY-SA 4.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Ajiaco_levanta_muertos.jpeg",
+      archivo: "/fotos/sudado-de-pollo-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "pollo", detalle: "4 presas de pollo" },
@@ -137,10 +134,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 4,
     foto: {
-      archivo: "/fotos/arepas-rellenas.jpg",
-      autor: "Raymvc97",
-      licencia: "CC BY-SA 4.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Arepa_de_harina_de_trigo.jpg",
+      archivo: "/fotos/arepas-rellenas-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "arepa", detalle: "4 arepas" },
@@ -168,10 +164,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 2,
     foto: {
-      archivo: "/fotos/pasta-carbonara.jpg",
-      autor: "Ed Hawco",
-      licencia: "CC BY-SA 4.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Classic-spaghetti-carbonara.jpg",
+      archivo: "/fotos/pasta-carbonara-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "pasta", detalle: "200 g de espagueti" },
@@ -198,10 +193,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 2,
     foto: {
-      archivo: "/fotos/pollo-teriyaki.jpg",
-      autor: "Alpha",
-      licencia: "CC BY-SA 2.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_with_rice_and_salad_-_Momotaro_AUD14_(3470404176).jpg",
+      archivo: "/fotos/pollo-teriyaki-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "pollo", detalle: "2 pechugas en cubos" },
@@ -229,10 +223,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 3,
     foto: {
-      archivo: "/fotos/tacos-de-carne.jpg",
-      autor: "Jsrk73",
-      licencia: "CC BY-SA 4.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:BBQ_Mahi-Mahi_Tacos.jpg",
+      archivo: "/fotos/tacos-de-carne-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "tortilla", detalle: "6 tortillas de maíz" },
@@ -262,10 +255,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 6,
     foto: {
-      archivo: "/fotos/lasana-de-pollo.jpg",
-      autor: "Miansari66",
-      licencia: "CC0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Lasagna_in_Baking_Tray.jpg",
+      archivo: "/fotos/lasana-de-pollo-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "pasta", detalle: "12 láminas de lasaña precocida" },
@@ -296,10 +288,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 2,
     foto: {
-      archivo: "/fotos/shakshuka.jpg",
-      autor: "Kjetil Ree",
-      licencia: "CC BY-SA 3.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Israelsk_shakshuka_(21._oktober_2018).jpg",
+      archivo: "/fotos/shakshuka-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "huevo", detalle: "4 huevos" },
@@ -328,6 +319,11 @@ export const recetas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/bowl-de-quinoa-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "quinoa", detalle: "1 taza de quinoa" },
       { nombre: "aguacate", detalle: "1 aguacate" },
@@ -355,10 +351,9 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 2,
     foto: {
-      archivo: "/fotos/ensalada-cesar.jpg",
-      autor: "Prayitno",
-      licencia: "CC BY 2.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Caesar_Salad_%26_Grilled_Chicken_(30548011308).jpg",
+      archivo: "/fotos/ensalada-cesar-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "lechuga", detalle: "1 lechuga romana" },
@@ -388,10 +383,9 @@ export const recetas: Receta[] = [
     especial: true,
     porciones: 6,
     foto: {
-      archivo: "/fotos/ajiaco.jpg",
-      autor: "Reg Natarajan",
-      licencia: "CC BY 2.0",
-      fuente: "https://commons.wikimedia.org/wiki/File:Ajiaco,_El_Colonial,_Nemoc%C3%B3n,_Colombia.jpg",
+      archivo: "/fotos/ajiaco-carta.jpg",
+      autor: "Carta SolvEat",
+      licencia: "Imagen creada con IA",
     },
     ingredientes: [
       { nombre: "pollo", detalle: "3 pechugas de pollo" },
