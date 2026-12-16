@@ -5,6 +5,7 @@ import { recetas, type Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
 import { FotoReceta, CreditoFoto } from "@/components/FotoReceta";
 import { Microfono } from "./Microfono";
+import { ModoCocina } from "./ModoCocina";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
@@ -103,6 +104,7 @@ export function FoodList() {
   const [lista, setLista] = useState<string[]>([]);
   const [elegida, setElegida] = useState<Resultado | null>(null);
   const [aviso, setAviso] = useState<{ texto: string; tipo: "ok" | "error" } | null>(null);
+  const [cocinando, setCocinando] = useState(false);
   const [estadoVoz, setEstadoVoz] = useState<"listo" | "escuchando" | "entendiendo">("listo");
 
   function agregarPorVoz(dicho: string) {
@@ -352,6 +354,7 @@ export function FoodList() {
   const { receta, tengo } = elegida;
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col">
+      {cocinando && <ModoCocina receta={receta} alSalir={() => setCocinando(false)} />}
       <Pasos actual={3} />
       <FotoReceta
         receta={receta}
@@ -388,6 +391,13 @@ export function FoodList() {
         </section>
 
         <section>
+          <button
+            onClick={() => setCocinando(true)}
+            className="mb-8 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.3)] transition hover:opacity-90"
+            style={{ background: principal }}
+          >
+            👨‍🍳 Empezar a cocinar
+          </button>
           <h2 className="mb-4 font-serif text-2xl font-semibold">Preparación</h2>
           <ol className="flex flex-col gap-5">
             {receta.pasos.map((paso, n) => (
