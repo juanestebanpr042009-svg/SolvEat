@@ -6,7 +6,7 @@ import { withAuth } from "@workos-inc/authkit-nextjs";
 import { Logo } from "@/components/Logo";
 import { BotonCuenta } from "@/components/BotonCuenta";
 import { producto } from "@/content/producto";
-import { leerMenu } from "../acciones";
+import { leerMenu } from "@/lib/lecturas";
 import { ListaCompras } from "../Semana";
 
 export const metadata: Metadata = {
