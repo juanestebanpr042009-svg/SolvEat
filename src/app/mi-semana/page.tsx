@@ -6,8 +6,7 @@ import { withAuth } from "@workos-inc/authkit-nextjs";
 import { Logo } from "@/components/Logo";
 import { BotonCuenta } from "@/components/BotonCuenta";
 import { producto } from "@/content/producto";
-import { idsFavoritas } from "@/app/favoritas/acciones";
-import { leerMenu } from "./acciones";
+import { idsFavoritas, leerMenu } from "@/lib/lecturas";
 import { Semana } from "./Semana";
 import type { Menu } from "./semana";
 

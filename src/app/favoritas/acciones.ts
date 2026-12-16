@@ -2,29 +2,16 @@
 
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { revalidatePath } from "next/cache";
-import { recetas } from "@/content/ejemplo";
 import { despensa } from "@/lib/supabase";
+import { idsFavoritas, idsValidos } from "@/lib/lecturas";
 
-const idsValidos = new Set(recetas.map((r) => r.id));
 
 export type EstadoFavoritas =
   | { tipo: "sin-cuenta" }
   | { tipo: "ok"; ids: string[] }
   | { tipo: "error"; mensaje: string };
 
-// Las favoritas de quien entró (solo las suyas: siempre filtramos por su user_id).
-export async function idsFavoritas(userId: string): Promise<string[]> {
-  const db = despensa();
-  if (!db) throw new Error("Falta configurar Supabase.");
-  const { data, error } = await db
-    .from("favoritas")
-    .select("receta_id")
-    .eq("user_id", userId)
-    .order("creado_en", { ascending: false });
-  if (error) throw new Error(error.message);
-  return data.map((f) => f.receta_id as string).filter((id) => idsValidos.has(id));
-}
-
+// Las favoritas de quien entró (solo las suyas).
 export async function misFavoritas(): Promise<EstadoFavoritas> {
   const { user } = await withAuth();
   if (!user) return { tipo: "sin-cuenta" };

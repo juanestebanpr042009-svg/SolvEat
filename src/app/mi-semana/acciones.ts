@@ -1,24 +1,9 @@
 "use server";
 
 import { withAuth } from "@workos-inc/authkit-nextjs";
-import { recetas } from "@/content/ejemplo";
 import { despensa } from "@/lib/supabase";
+import { leerMenu, idsValidos } from "@/lib/lecturas";
 import { DIAS, COMIDAS, type Menu } from "./semana";
-
-const idsValidos = new Set(recetas.map((r) => r.id));
-
-// El menú de quien entró (solo el suyo: siempre filtramos por su user_id).
-export async function leerMenu(userId: string): Promise<Menu> {
-  const db = despensa();
-  if (!db) throw new Error("Falta configurar Supabase.");
-  const { data, error } = await db.from("menu_semana").select("dia, comida, receta_id").eq("user_id", userId);
-  if (error) throw new Error(error.message);
-  const menu: Menu = {};
-  for (const fila of data) {
-    if (idsValidos.has(fila.receta_id)) menu[`${fila.dia}-${fila.comida}`] = fila.receta_id;
-  }
-  return menu;
-}
 
 // Pone (o quita, si recetaId es null) la receta de un día y una comida.
 export async function ponerComida(
