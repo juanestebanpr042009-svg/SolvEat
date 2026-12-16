@@ -31,7 +31,7 @@ export async function misFavoritas(): Promise<EstadoFavoritas> {
   try {
     return { tipo: "ok", ids: await idsFavoritas(user.id) };
   } catch {
-    return { tipo: "error", mensaje: "No pudimos cargar tus favoritas 😅" };
+    return { tipo: "error", mensaje: "No pudimos conectar con la despensa 😅" };
   }
 }
 
