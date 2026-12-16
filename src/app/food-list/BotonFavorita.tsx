@@ -11,6 +11,7 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
   const [estado, setEstado] = useState<EstadoFavoritas | null>(null);
   const [aviso, setAviso] = useState("");
   const [guardando, empezar] = useTransition();
+  const [fiesta, setFiesta] = useState(0); // sube cada vez que se guarda, para lanzar los corazoncitos
 
   useEffect(() => {
     misFavoritas().then(setEstado);
@@ -24,7 +25,7 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
     return (
       <a
         href="/entrar"
-        className="inline-flex items-center gap-2 self-start rounded-full border border-border px-5 py-2.5 text-sm font-medium transition hover:bg-stone-50"
+        className="boton-vivo inline-flex items-center gap-2 self-start rounded-full border border-border px-5 py-2.5 text-sm font-medium hover:bg-stone-50"
       >
         🤍 Entra para guardar en favoritas
       </a>
@@ -39,25 +40,46 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
     empezar(async () => {
       const nuevo = await cambiarFavorita(recetaId, !guardada);
       if (nuevo.tipo === "error") setAviso(nuevo.mensaje);
-      else setEstado(nuevo);
+      else {
+        setEstado(nuevo);
+        if (!guardada) setFiesta((f) => f + 1);
+      }
     });
   }
 
   return (
     <div className="flex flex-wrap items-center gap-3">
+      <span className="relative inline-flex">
       <button
         onClick={tocar}
         disabled={guardando || estado.tipo === "error"}
         aria-pressed={guardada}
-        className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition hover:opacity-90 disabled:opacity-60"
+        className="boton-vivo inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
         style={
           guardada
             ? { background: principal, borderColor: principal, color: "white" }
             : { borderColor: principal, color: principal }
         }
       >
-        {guardada ? "❤️ Guardada en favoritas" : "🤍 Guardar en favoritas"}
+        <span key={fiesta} className={`inline-block ${fiesta > 0 && guardada ? "latido" : ""}`}>
+          {guardada ? "❤️" : "🤍"}
+        </span>
+        {guardada ? "Guardada en favoritas" : "Guardar en favoritas"}
       </button>
+      {fiesta > 0 && guardada && (
+        <span key={fiesta} aria-hidden="true">
+          {[-34, -18, 0, 16, 32].map((x, i) => (
+            <span
+              key={x}
+              className="corazoncito text-base"
+              style={{ "--x": `${x}px`, animationDelay: `${i * 50}ms`, marginLeft: -8 } as React.CSSProperties}
+            >
+              ❤️
+            </span>
+          ))}
+        </span>
+      )}
+      </span>
       {(aviso || estado.tipo === "error") && (
         <span className="text-sm text-muted">{aviso || (estado.tipo === "error" ? estado.mensaje : "")}</span>
       )}

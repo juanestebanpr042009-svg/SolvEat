@@ -23,7 +23,7 @@ async function EstadoCuenta() {
       // <a> normal (no Link) para que el navegador vaya directo al portero.
       <a
         href="/entrar"
-        className="rounded-full px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+        className="rounded-full px-5 py-2 text-sm font-semibold text-white boton-vivo"
         style={{ background: producto.colores.principal }}
       >
         Entrar

@@ -10,6 +10,7 @@ const { principal, secundario } = producto.colores;
 export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () => void }) {
   const [n, setN] = useState(0);
   const [terminado, setTerminado] = useState(false);
+  const [atras, setAtras] = useState(false); // para que el paso entre por el lado correcto
   const total = receta.pasos.length;
 
   // Mientras está abierto, la página de atrás no se mueve.
@@ -21,7 +22,11 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
     };
   }, []);
 
-  const siguiente = () => (n + 1 < total ? setN(n + 1) : setTerminado(true));
+  const siguiente = () => {
+    setAtras(false);
+    if (n + 1 < total) setN(n + 1);
+    else setTerminado(true);
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white" role="dialog" aria-label={`Modo cocina: ${receta.nombre}`}>
@@ -34,7 +39,7 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
         </div>
         <button
           onClick={alSalir}
-          className="shrink-0 rounded-full border border-border px-5 py-3 text-sm font-medium transition hover:bg-stone-50"
+          className="boton-vivo shrink-0 rounded-full border border-border px-5 py-3 text-sm font-medium hover:bg-stone-50"
         >
           ✕ Salir
         </button>
@@ -42,13 +47,18 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
 
       {terminado ? (
         <section className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 px-5 py-10 text-center">
-          <span className="text-7xl">🎉</span>
-          <h2 className="font-serif text-4xl font-semibold md:text-5xl">¡Buen provecho!</h2>
-          <p className="max-w-sm text-lg text-muted">Terminaste {receta.nombre}. Sírvelo calientico y disfrútalo.</p>
+          <Confeti />
+          <span className="pop text-7xl">
+            <span className="rebote">🎉</span>
+          </span>
+          <h2 className="entrar font-serif text-4xl font-semibold md:text-5xl" style={{ animationDelay: "150ms" }}>
+            ¡Buen provecho!
+          </h2>
+          <p className="entrar max-w-sm text-lg text-muted" style={{ animationDelay: "300ms" }}>Terminaste {receta.nombre}. Sírvelo calientico y disfrútalo.</p>
           <button
             onClick={alSalir}
-            className="rounded-full px-9 py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)] transition hover:opacity-90"
-            style={{ background: principal }}
+            className="boton-vivo entrar rounded-full px-9 py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)]"
+            style={{ background: principal, animationDelay: "450ms" }}
           >
             Volver a la receta
           </button>
@@ -71,19 +81,22 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
           </div>
 
           {/* La key hace que el reloj empiece de cero en cada paso */}
-          <PasoActual key={n} paso={receta.pasos[n]} numero={n + 1} />
+          <PasoActual key={n} paso={receta.pasos[n]} numero={n + 1} atras={atras} />
 
           <nav className="sticky bottom-0 mx-auto grid w-full max-w-2xl grid-cols-[1fr_2fr] gap-3 bg-white px-5 pb-6 pt-3">
             <button
-              onClick={() => setN(n - 1)}
+              onClick={() => {
+                setAtras(true);
+                setN(n - 1);
+              }}
               disabled={n === 0}
-              className="rounded-2xl border border-border py-5 text-base font-semibold transition hover:bg-stone-50 disabled:opacity-30"
+              className="boton-vivo rounded-2xl border border-border py-5 text-base font-semibold hover:bg-stone-50 disabled:opacity-30"
             >
               ← Anterior
             </button>
             <button
               onClick={siguiente}
-              className="rounded-2xl py-5 text-lg font-semibold text-white transition hover:opacity-90"
+              className="boton-vivo rounded-2xl py-5 text-lg font-semibold text-white"
               style={{ background: secundario }}
             >
               {n + 1 < total ? "Listo ✓" : "Terminé ✓"}
@@ -95,11 +108,11 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
   );
 }
 
-function PasoActual({ paso, numero }: { paso: Paso; numero: number }) {
+function PasoActual({ paso, numero, atras }: { paso: Paso; numero: number; atras: boolean }) {
   return (
-    <section className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-8 px-5 py-8 text-center">
+    <section className={`${atras ? "deslizar-atras" : "deslizar"} mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-8 px-5 py-8 text-center`}>
       <span
-        className="flex h-12 w-12 items-center justify-center rounded-full text-lg font-semibold text-white"
+        className="pop flex h-12 w-12 items-center justify-center rounded-full text-lg font-semibold text-white"
         style={{ background: numero % 2 === 1 ? principal : secundario }}
       >
         {numero}
@@ -154,7 +167,7 @@ function Reloj({ minutos }: { minutos: number }) {
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="relative h-56 w-56">
+      <div className={`relative h-56 w-56 ${acabo ? "pulso" : ""}`}>
         <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90">
           <circle cx="100" cy="100" r={radio} fill="none" stroke="#f5f5f4" strokeWidth="12" />
           <circle
@@ -183,7 +196,7 @@ function Reloj({ minutos }: { minutos: number }) {
       {corriendo ? (
         <button
           onClick={() => setCorriendo(false)}
-          className="rounded-full border-2 px-10 py-4 text-lg font-semibold transition hover:bg-stone-50"
+          className="boton-vivo rounded-full border-2 px-10 py-4 text-lg font-semibold hover:bg-stone-50"
           style={{ borderColor: secundario, color: secundario }}
         >
           ⏸ Pausar
@@ -191,12 +204,39 @@ function Reloj({ minutos }: { minutos: number }) {
       ) : (
         <button
           onClick={iniciar}
-          className="rounded-full px-10 py-4 text-lg font-semibold text-white transition hover:opacity-90"
+          className="boton-vivo rounded-full px-10 py-4 text-lg font-semibold text-white"
           style={{ background: principal }}
         >
           {acabo ? "↺ Otra vez" : restante < totalMs ? "▶️ Seguir" : "▶️ Iniciar"}
         </button>
       )}
+    </div>
+  );
+}
+
+// Lluvia de confeti con los colores de la marca (solo CSS, sin librerías).
+const COLORES_CONFETI = [principal, secundario, "#FFB866", "#7BD3A0", "#FFD23F"];
+function Confeti() {
+  return (
+    <div aria-hidden="true">
+      {Array.from({ length: 70 }, (_, i) => {
+        // Números "al azar" pero fijos, para que siempre se vea parecido.
+        const azar = (k: number) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+        return (
+          <span
+            key={i}
+            className="confeti"
+            style={{
+              left: `${azar(1) * 100}%`,
+              background: COLORES_CONFETI[i % COLORES_CONFETI.length],
+              animationDuration: `${2.2 + azar(2) * 2}s`,
+              animationDelay: `${azar(3) * 0.8}s`,
+              width: `${6 + azar(4) * 8}px`,
+              borderRadius: i % 3 === 0 ? "50%" : "2px",
+            }}
+          />
+        );
+      })}
     </div>
   );
 }

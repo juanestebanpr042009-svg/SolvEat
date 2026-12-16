@@ -10,7 +10,7 @@ import { BotonFavorita } from "./BotonFavorita";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
-  "rounded-full px-7 py-3 text-base font-semibold transition disabled:cursor-not-allowed disabled:opacity-40";
+  "boton-vivo rounded-full px-7 py-3 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-40";
 const BOTON_SECUNDARIO = `${BOTON} border border-border bg-white text-foreground hover:bg-stone-50`;
 const TARJETA = "rounded-2xl border border-border bg-white shadow-[0_8px_30px_rgba(28,25,23,0.06)]";
 
@@ -162,7 +162,7 @@ export function FoodList() {
     const textoNoExiste =
       texto.trim() && !todosLosIngredientes.some((i) => normalizar(i) === normalizar(texto));
     return (
-      <section className="mx-auto flex w-full max-w-xl flex-col items-center text-center">
+      <section className="entrar mx-auto flex w-full max-w-xl flex-col items-center text-center">
         <Pasos actual={1} />
         <h1 className="font-serif text-4xl font-semibold md:text-5xl">¿Qué tienes en la nevera?</h1>
         <p className="mt-3 text-muted">Escríbelos o toca 🎤 y dilos en voz alta.</p>
@@ -193,7 +193,7 @@ export function FoodList() {
                 <li key={s}>
                   <button
                     onClick={() => agregar(s)}
-                    className="flex w-full items-center justify-between px-6 py-3 text-base hover:bg-stone-50"
+                    className="flex w-full items-center justify-between px-6 py-3 text-base transition hover:bg-stone-50 hover:pl-7"
                   >
                     <span className="inline-block first-letter:uppercase">{s}</span>
                     <span className="text-muted">+</span>
@@ -226,13 +226,13 @@ export function FoodList() {
           {lista.map((i) => (
             <li
               key={i}
-              className="flex items-center gap-1 rounded-full border py-1.5 pl-4 pr-1.5 text-sm font-medium"
+              className="pop flex items-center gap-1 rounded-full border py-1.5 pl-4 pr-1.5 text-sm font-medium"
               style={{ borderColor: secundario, color: secundario, background: "#F0F9F3" }}
             >
               <span className="inline-block first-letter:uppercase">{i}</span>
               <button
                 onClick={() => setLista(lista.filter((x) => x !== i))}
-                className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white"
+                className="flex h-6 w-6 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-white"
                 aria-label={`Quitar ${i}`}
               >
                 ✕
@@ -256,7 +256,7 @@ export function FoodList() {
   // Pantalla 2 · Recetas
   if (pantalla === 2) {
     return (
-      <section className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+      <section className="entrar mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         <Pasos actual={2} />
         {resultados.length === 0 ? (
           <>
@@ -277,11 +277,11 @@ export function FoodList() {
               <h1 className="font-serif text-4xl font-semibold md:text-5xl">Elige una opción</h1>
               <p className="mt-3 text-stone-600">Las recetas que mejor encajan con tu nevera.</p>
               <ul className="mt-5 flex flex-wrap justify-center gap-2">
-                {lista.map((i) => (
+                {lista.map((i, n) => (
                   <li
                     key={i}
-                    className="rounded-full bg-white/80 px-3 py-1 text-sm font-medium first-letter:uppercase"
-                    style={{ color: secundario }}
+                    style={{ color: secundario, animationDelay: `${n * 60}ms` }}
+                    className="pop rounded-full bg-white/80 px-3 py-1 text-sm font-medium first-letter:uppercase"
                   >
                     {i}
                   </li>
@@ -290,18 +290,18 @@ export function FoodList() {
             </div>
             <ul className="mt-10 grid w-full gap-6 text-left md:grid-cols-3">
               {resultados.map((r, n) => (
-                <li key={r.receta.id}>
+                <li key={r.receta.id} className="entrar" style={{ animationDelay: `${150 + n * 120}ms` }}>
                   <button
                     onClick={() => {
                       setElegida(r);
                       irA(3);
                     }}
-                    className={`group flex h-full w-full flex-col overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(255,122,0,0.18)] ${TARJETA}`}
+                    className={`group flex h-full w-full flex-col overflow-hidden text-left transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(255,122,0,0.18)] ${TARJETA}`}
                   >
                     <span className="relative block">
                       <FotoReceta
                         receta={r.receta}
-                        className="aspect-[4/3] w-full"
+                        className="aspect-[4/3] w-full [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110"
                         sizes="(max-width: 768px) 100vw, 340px"
                         priority={n === 0}
                       />
@@ -328,12 +328,15 @@ export function FoodList() {
                           <span style={{ color: secundario }}>
                             Tienes {r.tengo.length} de {r.receta.ingredientes.length}
                           </span>
-                          <span style={{ color: principal }}>Ver receta →</span>
+                          <span className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: principal }}>
+                            Ver receta →
+                          </span>
                         </span>
                         <span className="h-2 w-full overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
                           <span
-                            className="block h-full rounded-full"
+                            className="llenar block h-full rounded-full"
                             style={{
+                              animationDelay: `${400 + n * 120}ms`,
                               width: `${(r.tengo.length / r.receta.ingredientes.length) * 100}%`,
                               background: secundario,
                             }}
@@ -363,7 +366,7 @@ export function FoodList() {
   if (!elegida) return null;
   const { receta, tengo } = elegida;
   return (
-    <article className="mx-auto flex w-full max-w-3xl flex-col">
+    <article className="entrar mx-auto flex w-full max-w-3xl flex-col">
       {cocinando && <ModoCocina receta={receta} alSalir={() => setCocinando(false)} />}
       <Pasos actual={3} />
       <FotoReceta
@@ -406,7 +409,7 @@ export function FoodList() {
         <section>
           <button
             onClick={() => setCocinando(true)}
-            className="mb-8 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.3)] transition hover:opacity-90"
+            className="boton-vivo mb-8 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.3)] hover:shadow-[0_16px_40px_rgba(255,122,0,0.45)]"
             style={{ background: principal }}
           >
             👨‍🍳 Empezar a cocinar
@@ -414,9 +417,9 @@ export function FoodList() {
           <h2 className="mb-4 font-serif text-2xl font-semibold">Preparación</h2>
           <ol className="flex flex-col gap-5">
             {receta.pasos.map((paso, n) => (
-              <li key={n} className="flex gap-4">
+              <li key={n} className="group flex gap-4">
                 <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white transition-transform duration-300 group-hover:scale-110"
                   style={{ background: n % 2 === 0 ? principal : secundario }}
                 >
                   {n + 1}
