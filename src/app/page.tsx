@@ -3,6 +3,7 @@ import { producto } from "@/content/producto";
 import { recetas } from "@/content/ejemplo";
 import { Logo } from "@/components/Logo";
 import { FotoReceta } from "@/components/FotoReceta";
+import { BotonCuenta } from "@/components/BotonCuenta";
 
 const receta = (id: string) => recetas.find((r) => r.id === id)!;
 
@@ -14,12 +15,15 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Logo />
-        <a
-          href="#como-funciona"
-          className="rounded-full border border-border px-5 py-2 text-sm font-medium transition hover:bg-stone-50"
-        >
-          Cómo funciona
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href="#como-funciona"
+            className="hidden rounded-full border border-border px-5 py-2 text-sm font-medium transition hover:bg-stone-50 sm:block"
+          >
+            Cómo funciona
+          </a>
+          <BotonCuenta />
+        </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">

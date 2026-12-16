@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Logo } from "@/components/Logo";
 import { FoodList } from "./FoodList";
+import { BotonCuenta } from "@/components/BotonCuenta";
 
 export const metadata: Metadata = {
   title: "Food List · SolvEat",
@@ -14,6 +15,7 @@ export default function FoodListPage() {
         <Link href="/" aria-label="Volver al inicio">
           <Logo />
         </Link>
+        <BotonCuenta />
       </header>
       <main className="flex w-full flex-1 flex-col px-6 py-8">
         <FoodList />
