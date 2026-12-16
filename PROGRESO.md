@@ -26,3 +26,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 - Pantalla principal: Food List (ingredientes → 3 recetas → paso a paso), con fotos reales y micrófono por voz (ElevenLabs).
 - Micrófono por voz: clave de ElevenLabs puesta en Vercel (ELEVENLABS_API_KEY).
 
+- Mejoras de diseño: animaciones (prompt 09), letra Fredoka + Nunito (prompt 10) y portada con vista previa del menú de la semana, lista de mercado y botón "Iniciar sesión" (prompt 11).
