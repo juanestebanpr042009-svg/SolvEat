@@ -18,8 +18,6 @@ export const planes = {
     icono: "✨",
     muyPronto: [
       { icono: "🧊", titulo: "Mi nevera", texto: "Deja guardado lo que tienes y te avisamos qué se va a dañar." },
-      { icono: "🤖", titulo: "Recetas infinitas con IA", texto: "Si no hay receta con tus ingredientes, la IA te inventa una." },
-      { icono: "📸", titulo: "Fotos con IA", texto: "Cada receta nueva con su foto, hecha por IA." },
     ] as Beneficio[],
   },
 };
