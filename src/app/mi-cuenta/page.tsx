@@ -96,11 +96,11 @@ async function Panel() {
   return (
     <>
       <Bienvenida nombre={nombre} />
+      <PlanPro />
       <Numeros favoritas={favoritas} menu={menu} />
       <HoyToca menu={menu} />
       <MisFavoritas favoritas={favoritas} />
       <AccesosRapidos />
-      <PlanPro />
     </>
   );
 }
@@ -368,7 +368,7 @@ function PlanPro() {
             Tu {planes.gratis.nombre} ya incluye: {planes.gratis.incluye.map((b) => b.titulo).join(", ")}.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
           {planes.pro.muyPronto.map((b) => (
             <div
               key={b.titulo}
