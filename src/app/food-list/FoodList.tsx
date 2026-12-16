@@ -398,10 +398,32 @@ export function FoodList() {
                 >
                   {n + 1}
                 </span>
-                <p className="pt-1 leading-relaxed">{paso}</p>
+                <div className="flex flex-col gap-1.5 pt-1">
+                  <p className="leading-relaxed">{paso.texto}</p>
+                  {paso.min && (
+                    <span className="self-start rounded-full bg-stone-100 px-3 py-0.5 text-xs font-medium text-stone-600">
+                      ⏱️ {paso.min} min
+                    </span>
+                  )}
+                </div>
               </li>
             ))}
           </ol>
+
+          <aside
+            className="mt-10 rounded-2xl border p-6"
+            style={{ borderColor: `${principal}40`, background: `${principal}0D` }}
+          >
+            <h3 className="mb-3 font-serif text-xl font-semibold">👨‍🍳 Consejos del chef</h3>
+            <ul className="flex flex-col gap-2.5">
+              {receta.consejos.map((consejo) => (
+                <li key={consejo} className="flex gap-2.5 text-stone-700">
+                  <span style={{ color: principal }}>•</span>
+                  <span className="leading-relaxed">{consejo}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </section>
       </div>
 
