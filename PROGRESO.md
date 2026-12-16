@@ -21,7 +21,7 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
 
-- Capa 3: tabla `favoritas` en Supabase (user_id de WorkOS + receta_id), con RLS activo y lectura solo desde el servidor.
+- Capa 3: tablas `favoritas` y `menu_semana` en Supabase (user_id de WorkOS), con RLS activo y lectura solo desde el servidor.
 
 - Pantalla principal: Food List (ingredientes → 3 recetas → paso a paso), con fotos reales y micrófono por voz (ElevenLabs).
 - Micrófono por voz: clave de ElevenLabs puesta en Vercel (ELEVENLABS_API_KEY).
