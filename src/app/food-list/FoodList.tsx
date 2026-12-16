@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { recetas, type Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
 import { FotoReceta, CreditoFoto } from "@/components/FotoReceta";
 import { Microfono } from "./Microfono";
 import { ModoCocina } from "./ModoCocina";
+import { BotonFavorita } from "./BotonFavorita";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
@@ -106,6 +107,15 @@ export function FoodList() {
   const [aviso, setAviso] = useState<{ texto: string; tipo: "ok" | "error" } | null>(null);
   const [cocinando, setCocinando] = useState(false);
   const [estadoVoz, setEstadoVoz] = useState<"listo" | "escuchando" | "entendiendo">("listo");
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("receta");
+    const receta = recetas.find((r) => r.id === id);
+    if (receta) {
+      setElegida({ receta, tengo: [], falta: receta.ingredientes.map((i) => i.nombre) });
+      setPantalla(3);
+    }
+  }, []);
 
   function agregarPorVoz(dicho: string) {
     const encontrados = ingredientesEnTexto(dicho);
@@ -373,6 +383,9 @@ export function FoodList() {
         </span>
         <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">{receta.nombre}</h1>
         <Etiquetas receta={receta} />
+        <div className="mt-2">
+          <BotonFavorita key={receta.id} recetaId={receta.id} />
+        </div>
       </header>
 
       <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.6fr]">

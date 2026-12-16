@@ -5,13 +5,15 @@ import type { Metadata } from "next";
 import { withAuth, signOut } from "@workos-inc/authkit-nextjs";
 import { Logo } from "@/components/Logo";
 import { producto } from "@/content/producto";
+import { recetas } from "@/content/ejemplo";
+import { FotoReceta } from "@/components/FotoReceta";
+import { idsFavoritas, cambiarFavorita } from "@/app/favoritas/acciones";
 
 export const metadata: Metadata = {
   title: "Mi cuenta · SolvEat",
 };
 
 const proximamente = [
-  { icono: "❤️", titulo: "Mis favoritas", texto: "Guarda las recetas que más te gustaron." },
   { icono: "🧊", titulo: "Mi nevera", texto: "Deja guardado lo que tienes para no escribirlo cada vez." },
   { icono: "📅", titulo: "Mi menú de la semana", texto: "Arma qué vas a cocinar de lunes a domingo." },
 ];
@@ -44,7 +46,11 @@ export default function MiCuentaPage() {
           <Saludo />
         </Suspense>
 
-        <section className="grid gap-4 sm:grid-cols-3">
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-stone-100" />}>
+          <MisFavoritas />
+        </Suspense>
+
+        <section className="grid gap-4 sm:grid-cols-2">
           {proximamente.map((item) => (
             <div key={item.titulo} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-5">
               <span className="text-2xl">{item.icono}</span>
@@ -87,6 +93,66 @@ async function Saludo() {
       >
         {producto.botonPrincipal}
       </Link>
+    </section>
+  );
+}
+
+async function MisFavoritas() {
+  await connection();
+  const { user } = await withAuth({ ensureSignedIn: true });
+  const { principal } = producto.colores;
+
+  let ids: string[] = [];
+  let fallo = false;
+  try {
+    ids = await idsFavoritas(user.id);
+  } catch {
+    fallo = true;
+  }
+  const mias = ids.map((id) => recetas.find((r) => r.id === id)!).filter(Boolean);
+
+  async function quitar(formData: FormData) {
+    "use server";
+    await cambiarFavorita(String(formData.get("receta")), false);
+  }
+
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="font-serif text-2xl font-semibold">❤️ Mis favoritas</h2>
+      {fallo ? (
+        <p className="rounded-2xl border border-border bg-card p-5 text-muted">No pudimos cargar tus favoritas 😅 Intenta en un momento.</p>
+      ) : mias.length === 0 ? (
+        <div className="flex flex-col items-start gap-3 rounded-2xl border border-dashed border-border bg-card p-6">
+          <p className="text-muted">Aún no tienes favoritas. Abre una receta y toca 🤍 Guardar en favoritas.</p>
+          <Link href="/food-list" className="text-sm font-semibold" style={{ color: principal }}>
+            Buscar recetas →
+          </Link>
+        </div>
+      ) : (
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {mias.map((r) => (
+            <li key={r.id} className="flex overflow-hidden rounded-2xl border border-border bg-white">
+              <Link href={`/food-list?receta=${r.id}`} className="flex flex-1 items-center gap-4 p-3 transition hover:bg-stone-50">
+                <FotoReceta receta={r} className="h-20 w-24 shrink-0 rounded-xl" sizes="96px" />
+                <span className="flex flex-col gap-1">
+                  <span className="font-semibold leading-tight">{r.nombre}</span>
+                  <span className="text-sm text-muted">⏱️ {r.tiempoMin} min · {r.dificultad}</span>
+                </span>
+              </Link>
+              <form action={quitar} className="flex items-center pr-3">
+                <input type="hidden" name="receta" value={r.id} />
+                <button
+                  type="submit"
+                  aria-label={`Quitar ${r.nombre} de favoritas`}
+                  className="rounded-full px-3 py-2 text-sm text-muted transition hover:bg-stone-100"
+                >
+                  Quitar
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

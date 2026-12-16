@@ -6,7 +6,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Capa 1 · Mi producto en internet — `/capa-1-mi-landing`
 - [x] Capa 2 · Cuentas de usuario (WorkOS) — `/capa-2-cuentas`
 - [x] Pantalla principal (tiempo de producto) — `/coding-agent`
-- [ ] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
+- [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
 - [ ] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
 - [ ] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
 - [ ] Pitch — `/pitch`
@@ -20,6 +20,8 @@ https://solveat-next.vercel.app/
 Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
+
+- Capa 3: tabla `favoritas` en Supabase (user_id de WorkOS + receta_id), con RLS activo y lectura solo desde el servidor.
 
 - Pantalla principal: Food List (ingredientes → 3 recetas → paso a paso), con fotos reales y micrófono por voz (ElevenLabs).
 - Micrófono por voz: clave de ElevenLabs puesta en Vercel (ELEVENLABS_API_KEY).
