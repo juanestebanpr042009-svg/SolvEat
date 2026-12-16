@@ -15,14 +15,14 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
-  --font-sans: var(--font-poppins);
-  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-nunito);
+  --font-serif: var(--font-fredoka);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-nunito), system-ui, sans-serif;
 }
 
 /* ───────── Animaciones de SolvEat ───────── */

@@ -25,7 +25,7 @@ export function Logo({ grande = false }: { grande?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">
       <IconoLogo size={grande ? 64 : 36} />
-      <span className={`${grande ? "text-5xl md:text-6xl" : "text-2xl"} font-extrabold tracking-tight`}>
+      <span className={`${grande ? "text-5xl md:text-6xl" : "text-2xl"} font-serif font-bold tracking-tight`}>
         <span style={{ color: principal }}>Solv</span>
         <span style={{ color: secundario }}>Eat</span>
       </span>

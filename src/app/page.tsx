@@ -62,7 +62,7 @@ export default function Home() {
             </div>
             <Link
               href="/food-list"
-              className="boton-vivo entrar mt-2 rounded-full px-9 py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)] hover:shadow-[0_16px_40px_rgba(255,122,0,0.5)]"
+              className="boton-vivo entrar mt-2 rounded-full px-9 py-4 text-lg font-bold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)] hover:shadow-[0_16px_40px_rgba(255,122,0,0.5)]"
               style={{ background: principal, animationDelay: "400ms" }}
             >
               {producto.botonPrincipal}
