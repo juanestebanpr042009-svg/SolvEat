@@ -8,7 +8,7 @@ const receta = (id: string) => recetas.find((r) => r.id === id)!;
 
 export default function Home() {
   const { principal, secundario } = producto.colores;
-  const [grande, arriba, abajo] = [receta("ajiaco"), receta("pasta-carbonara"), receta("bowl-de-quinoa")];
+  const [grande, arriba, abajo] = [receta("bandeja-paisa"), receta("pasta-carbonara"), receta("shakshuka")];
 
   return (
     <div className="flex min-h-screen flex-col">
