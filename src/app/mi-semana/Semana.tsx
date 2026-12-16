@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
+import Link from "next/link";
 import { recetas, type Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
 import { FotoReceta } from "@/components/FotoReceta";
@@ -41,6 +42,7 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
   }
 
   const llenas = Object.keys(menu).length;
+  const cantidad = useMemo(() => listaDeCompras(menu).length, [menu]);
 
   return (
     <div className="flex flex-col gap-12">
@@ -98,7 +100,22 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
         </div>
       </section>
 
-      <ListaCompras menu={menu} />
+      <Link
+        href="/mi-semana/compras"
+        className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition hover:bg-white"
+      >
+        <span className="flex flex-col gap-1">
+          <span className="font-serif text-2xl font-semibold">🛒 Lista de compras</span>
+          <span className="text-muted">
+            {cantidad > 0
+              ? `${cantidad} ingredientes para tu semana, listos para el mercado.`
+              : "Escoge recetas en el horario y aquí se arma tu lista."}
+          </span>
+        </span>
+        <span className="shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold text-white" style={{ background: secundario }}>
+          Ver lista →
+        </span>
+      </Link>
 
       {abierta && (
         <Selector
@@ -190,7 +207,7 @@ function Selector({
   );
 }
 
-function ListaCompras({ menu }: { menu: Menu }) {
+export function ListaCompras({ menu }: { menu: Menu }) {
   const lineas = useMemo(() => listaDeCompras(menu), [menu]);
   const [marcadas, setMarcadas] = useState<string[]>([]);
   const [cargado, setCargado] = useState(false);
