@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const proximamente = [
+  { icono: "📅", titulo: "Mi menú de la semana", texto: "Arma qué vas a cocinar de lunes a domingo y saca tu lista de compras.", href: "/mi-semana" },
   { icono: "🧊", titulo: "Mi nevera", texto: "Deja guardado lo que tienes para no escribirlo cada vez." },
-  { icono: "📅", titulo: "Mi menú de la semana", texto: "Arma qué vas a cocinar de lunes a domingo." },
 ];
 
 export default function MiCuentaPage() {
@@ -56,9 +56,19 @@ export default function MiCuentaPage() {
               <span className="text-2xl">{item.icono}</span>
               <h2 className="font-semibold">{item.titulo}</h2>
               <p className="text-sm text-muted">{item.texto}</p>
-              <span className="mt-auto self-start rounded-full bg-stone-200/70 px-3 py-1 text-xs font-medium text-muted">
-                Muy pronto
-              </span>
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="mt-auto self-start rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+                  style={{ background: producto.colores.secundario }}
+                >
+                  Abrir →
+                </Link>
+              ) : (
+                <span className="mt-auto self-start rounded-full bg-stone-200/70 px-3 py-1 text-xs font-medium text-muted">
+                  Muy pronto
+                </span>
+              )}
             </div>
           ))}
         </section>
