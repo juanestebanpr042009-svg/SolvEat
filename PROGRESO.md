@@ -22,5 +22,5 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 ## Notas
 
 - Pantalla principal: Food List (ingredientes → 3 recetas → paso a paso), con fotos reales y micrófono por voz (ElevenLabs).
-- Pendiente: poner ELEVENLABS_API_KEY en Vercel para que funcione el micrófono.
+- Micrófono por voz: clave de ElevenLabs puesta en Vercel (ELEVENLABS_API_KEY).
 
