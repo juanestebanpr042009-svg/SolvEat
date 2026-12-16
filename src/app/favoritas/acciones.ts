@@ -49,7 +49,10 @@ export async function cambiarFavorita(recetaId: string, guardar: boolean): Promi
         .upsert({ user_id: user.id, receta_id: recetaId }, { onConflict: "user_id,receta_id", ignoreDuplicates: true })
     : await db.from("favoritas").delete().eq("user_id", user.id).eq("receta_id", recetaId);
 
-  if (error) return { tipo: "error", mensaje: "No se pudo guardar 😅 Intenta otra vez." };
+  if (error) {
+    console.error("Supabase favoritas:", error.code, error.message);
+    return { tipo: "error", mensaje: "No se pudo guardar 😅 Intenta otra vez." };
+  }
   revalidatePath("/mi-cuenta");
   return { tipo: "ok", ids: await idsFavoritas(user.id) };
 }

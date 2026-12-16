@@ -45,6 +45,9 @@ export async function ponerComida(
         )
     : await db.from("menu_semana").delete().eq("user_id", user.id).eq("dia", dia).eq("comida", comida);
 
-  if (error) return { ok: false, mensaje: "No se pudo guardar 😅 Intenta otra vez." };
+  if (error) {
+    console.error("Supabase menu_semana:", error.code, error.message);
+    return { ok: false, mensaje: "No se pudo guardar 😅 Intenta otra vez." };
+  }
   return { ok: true, menu: await leerMenu(user.id) };
 }
