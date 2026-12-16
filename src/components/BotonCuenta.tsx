@@ -4,11 +4,11 @@ import { connection } from "next/server";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { producto } from "@/content/producto";
 
-// Arriba a la derecha: "Entrar" si no hay sesión, o tu nombre si ya entraste.
+// Arriba a la derecha: "Iniciar sesión" si no hay sesión, o tu nombre si ya entraste.
 // Mientras el portero revisa, se ve un espacio gris del mismo tamaño.
 export function BotonCuenta() {
   return (
-    <Suspense fallback={<span className="block h-9 w-24 animate-pulse rounded-full bg-stone-100" />}>
+    <Suspense fallback={<span className="block h-9 w-32 animate-pulse rounded-full bg-stone-100" />}>
       <EstadoCuenta />
     </Suspense>
   );
@@ -23,10 +23,10 @@ async function EstadoCuenta() {
       // <a> normal (no Link) para que el navegador vaya directo al portero.
       <a
         href="/entrar"
-        className="rounded-full px-5 py-2 text-sm font-semibold text-white boton-vivo"
+        className="whitespace-nowrap rounded-full px-5 py-2 text-sm font-bold text-white boton-vivo"
         style={{ background: producto.colores.principal }}
       >
-        Entrar
+        Iniciar sesión
       </a>
     );
   }

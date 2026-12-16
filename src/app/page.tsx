@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { FotoReceta } from "@/components/FotoReceta";
 import { BotonCuenta } from "@/components/BotonCuenta";
 import { Aparecer } from "@/components/Aparecer";
+import { PortadaSemana } from "@/components/PortadaSemana";
 
 const receta = (id: string) => recetas.find((r) => r.id === id)!;
 
@@ -132,6 +133,9 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        {/* Menú de la semana y lista de mercado */}
+        <PortadaSemana />
 
         {/* Beneficios */}
         <section className="border-t border-border py-16">
