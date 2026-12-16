@@ -35,13 +35,18 @@ export function FotoReceta({
 
 export function CreditoFoto({ receta }: { receta: Receta }) {
   if (!receta.foto) return null;
+  const { autor, licencia, fuente } = receta.foto;
   return (
     <p className="text-xs text-muted">
       Foto:{" "}
-      <a href={receta.foto.fuente} target="_blank" rel="noopener noreferrer" className="underline">
-        {receta.foto.autor}
-      </a>{" "}
-      · {receta.foto.licencia} · Wikimedia Commons
+      {fuente ? (
+        <a href={fuente} target="_blank" rel="noopener noreferrer" className="underline">
+          {autor}
+        </a>
+      ) : (
+        autor
+      )}{" "}
+      · {licencia}
     </p>
   );
 }
