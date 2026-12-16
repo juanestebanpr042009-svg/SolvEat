@@ -10,7 +10,7 @@ import { BotonFavorita } from "./BotonFavorita";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
-  "boton-vivo rounded-full px-7 py-3 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-40";
+  "boton-vivo rounded-full px-7 py-3 text-base font-bold disabled:cursor-not-allowed disabled:opacity-40";
 const BOTON_SECUNDARIO = `${BOTON} border border-border bg-white text-foreground hover:bg-stone-50`;
 const TARJETA = "rounded-2xl border border-border bg-white shadow-[0_8px_30px_rgba(28,25,23,0.06)]";
 
