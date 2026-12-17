@@ -481,6 +481,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/choripan.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "chorizo", detalle: "4 chorizos" },
       { nombre: "pan", detalle: "4 panes franceses o baguette" },
@@ -515,6 +520,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/pao-de-queijo.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "almidón de yuca", detalle: "500 g de almidón de yuca (tapioca)" },
       { nombre: "leche", detalle: "1 taza de leche (240 ml)" },
@@ -546,6 +556,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/brigadeiros.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "leche condensada", detalle: "1 lata de leche condensada (395 g)" },
       { nombre: "cacao", detalle: "2 cucharadas de cacao en polvo sin azúcar" },
@@ -577,6 +592,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/arepa-reina-pepiada.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina de maíz", detalle: "2 tazas de harina de maíz precocida" },
       { nombre: "pollo", detalle: "1 pechuga de pollo grande" },
@@ -612,6 +632,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/pabellon-criollo.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de res", detalle: "800 g de falda de res" },
       { nombre: "frijol", detalle: "2 tazas de frijoles negros cocidos (o 1 lata)" },
@@ -652,6 +677,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/patacones-con-hogao.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "plátano verde", detalle: "2 plátanos verdes" },
       { nombre: "aceite", detalle: "1 1/2 tazas de aceite para freír" },
