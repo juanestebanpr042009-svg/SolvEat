@@ -1778,6 +1778,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/chivito.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de res", detalle: "4 filetes finos de lomo de res" },
       { nombre: "pan", detalle: "4 panes grandes de hamburguesa" },
@@ -1816,6 +1821,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: true,
     porciones: 8,
+    foto: {
+      archivo: "/fotos/alfajores-de-maicena.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "maicena", detalle: "300 g de maicena" },
       { nombre: "harina", detalle: "200 g de harina de trigo" },
@@ -1855,6 +1865,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/arroz-con-leche.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "arroz", detalle: "1 taza de arroz blanco" },
       { nombre: "leche", detalle: "4 tazas de leche (1 litro)" },
@@ -1887,6 +1902,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/bunuelos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "queso", detalle: "2 tazas de queso costeño rallado fino (250 g)" },
       { nombre: "almidón de yuca", detalle: "1/2 taza de almidón de yuca" },
@@ -1920,6 +1940,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/arepa-de-huevo.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina de maíz", detalle: "2 tazas de harina de maíz precocida amarilla" },
       { nombre: "huevo", detalle: "4 huevos" },
@@ -1953,6 +1978,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/tequenos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina", detalle: "2 tazas de harina de trigo" },
       { nombre: "mantequilla", detalle: "3 cucharadas de mantequilla fría" },
@@ -1985,6 +2015,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/cachapas.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "mazorca", detalle: "4 mazorcas tiernas (unas 3 tazas de granos)" },
       { nombre: "harina de maíz", detalle: "3 cucharadas de harina de maíz precocida" },
