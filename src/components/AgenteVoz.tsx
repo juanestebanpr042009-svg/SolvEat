@@ -16,6 +16,39 @@ const NOMBRE = producto.nombreAsistente;
 const AGENTE = process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID || producto.agenteVoz;
 
 type Parametros = Record<string, unknown>;
+type Anotado = { nombre: string; tengo: boolean };
+
+// Textos del botón de Gustove, en español y con su nombre
+const TEXTOS = {
+  main_label: "¿Cocinamos juntos?",
+  start_call: `Llamar a ${NOMBRE}`,
+  new_call: `Llamar a ${NOMBRE}`,
+  resume_call: `Volver con ${NOMBRE}`,
+  end_call: "Colgar",
+  start_chat: `Escribirle a ${NOMBRE}`,
+  end_chat: "Terminar",
+  send_message: "Enviar",
+  listening_status: `${NOMBRE} te escucha…`,
+  speaking_status: `${NOMBRE} está hablando…`,
+  connecting_status: `Llamando a ${NOMBRE}…`,
+  reconnecting_status: "Reconectando…",
+  thinking_status: `${NOMBRE} está pensando…`,
+  chatting_status: `Hablando con ${NOMBRE}`,
+  muted_status: "Micrófono apagado",
+  mute_microphone: "Silenciar micrófono",
+  expand: "Abrir",
+  collapse: "Cerrar",
+};
+
+// El botón en el naranja de SolvEat con letra blanca
+const COLORES_BOTON = {
+  "--el-accent": producto.colores.principal,
+  "--el-accent-hover": "#E66E00",
+  "--el-accent-active": "#CC6200",
+  "--el-accent-border": "#CC6200",
+  "--el-accent-subtle": "#FFF1E3",
+  "--el-accent-primary": "#FFFFFF",
+} as React.CSSProperties;
 
 // Lee lo que mandó el asistente aunque el parámetro tenga otro nombre o mayúsculas
 function leer(parametros: Parametros | undefined, nombre: string): string {
@@ -34,7 +67,9 @@ const lista = (cosas: string[]) => (cosas.length ? cosas.join(", ") : "nada");
 
 function decirPaso(receta: Receta, n: number) {
   const paso = receta.pasos[n];
-  const reloj = paso.min ? ` Este paso tiene un reloj de ${paso.min} minutos: dile que puede tocar Iniciar.` : "";
+  const reloj = paso.min
+    ? ` Este paso tiene un reloj de ${paso.min} minutos: léele el paso, usa iniciar_reloj y dile "Listo, puse el reloj de ${paso.min} minutos".`
+    : "";
   return `Paso ${n + 1} de ${receta.pasos.length}: ${paso.texto}${reloj}`;
 }
 
@@ -52,6 +87,27 @@ export function AgenteVoz() {
     };
     return () => clearTimeout(reloj);
   }, []);
+  // Pestañita "Tu nevera": lo que vas diciendo aparece aquí mientras hablas con Gustove
+  const [nevera, setNevera] = useState<Anotado[]>([]);
+  const [panel, setPanel] = useState<"cerrado" | "abierto" | "saliendo">("cerrado");
+  const neveraRef = useRef<Anotado[]>([]);
+  const cerrarPanel = useRef(() => {});
+  useEffect(() => {
+    neveraRef.current = nevera;
+  }, [nevera]);
+  useEffect(() => {
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    cerrarPanel.current = () => {
+      setPanel((p) => (p === "cerrado" ? p : "saliendo"));
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        setPanel("cerrado");
+        setNevera([]);
+      }, 350);
+    };
+    return () => clearTimeout(espera);
+  }, []);
+  const verRecetasRef = useRef(() => {});
   const router = useRouter();
   const routerRef = useRef(router);
   useEffect(() => {
@@ -69,11 +125,39 @@ export function AgenteVoz() {
       if (!enviarOrden(orden)) routerRef.current.push("/food-list");
     }
 
+    // Con lo que hay en la pestañita "Tu nevera" (si Gustove no mandó la lista)
+    const deLaNevera = () => neveraRef.current.map((a) => a.nombre).join(", ");
+
     const herramientas = {
+      anotar_ingrediente: async (parametros: Parametros) => {
+        contar("asistente_accion", { accion: "anotar_ingrediente" });
+        const dicho = leer(parametros, "ingrediente").trim();
+        if (!dicho) return "No me llegó el ingrediente. Pídele que lo repita.";
+        const { tengo, noTenemos } = await entender(dicho);
+        const nuevos: Anotado[] = [
+          ...tengo.map((nombre) => ({ nombre, tengo: true })),
+          ...noTenemos.map((nombre) => ({ nombre, tengo: false })),
+        ];
+        if (nuevos.length === 0) nuevos.push({ nombre: dicho.toLowerCase(), tengo: false });
+        setNevera((antes) => [...antes, ...nuevos.filter((n) => !antes.some((a) => a.nombre === n.nombre))]);
+        setPanel("abierto");
+        const si = nuevos.filter((n) => n.tengo).map((n) => n.nombre);
+        const no = nuevos.filter((n) => !n.tengo).map((n) => n.nombre);
+        const partes = [
+          si.length ? `Anoté ${juntar(si)} en la lista de la pantalla.` : "",
+          no.length ? `Todavía no tenemos recetas con ${juntar(no)} (quedó en gris).` : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return `${partes} Pregúntale qué más tiene. Cuando diga que ya, que eso es todo o "listo", usa poner_ingredientes.`;
+      },
+
       poner_ingredientes: async (parametros: Parametros) => {
         contar("asistente_accion", { accion: "poner_ingredientes" });
         // Una IA entiende lo que dijo (o la búsqueda de siempre si falla)
-        const { tengo: encontrados, noTenemos } = await entender(leer(parametros, "ingredientes"));
+        const texto = [leer(parametros, "ingredientes"), deLaNevera()].filter((t) => t.trim()).join(", ");
+        cerrarPanel.current();
+        const { tengo: encontrados, noTenemos } = await entender(texto);
         const faltan = noTenemos.length ? `Todavía no tenemos recetas con ${juntar(noTenemos)}. ` : "";
         if (encontrados.length === 0) {
           return `${faltan}No encontré esos ingredientes en el recetario de SolvEat. Pídele que diga otros, por ejemplo pollo, arroz, huevo, tomate o cebolla.`;
@@ -120,6 +204,31 @@ export function AgenteVoz() {
         return `Abrí el modo cocina de ${r.nombre}. ${decirPaso(r, 0)} Cuando diga "listo", usa siguiente_paso.`;
       },
 
+      iniciar_reloj: async () => {
+        contar("asistente_accion", { accion: "iniciar_reloj" });
+        if (!enPantalla.cocinando || enPantalla.terminado) return "El modo cocina no está abierto, así que no hay reloj.";
+        const reloj = enPantalla.reloj;
+        if (!reloj) return "Este paso no tiene reloj: es rápido. Dile que cuando termine diga listo.";
+        enviarOrden({ tipo: "reloj", accion: "iniciar" });
+        const min = Math.ceil(reloj.restanteMs / 60000) || reloj.minutos;
+        return `Listo, el reloj está corriendo (${min} minutos). Dile "Listo, puse el reloj de ${min} minutos". Cuando se acabe, la página suena y dice "¡Tiempo!".`;
+      },
+
+      pausar_reloj: async () => {
+        contar("asistente_accion", { accion: "pausar_reloj" });
+        if (!enPantalla.reloj) return "No hay ningún reloj en pantalla ahora.";
+        enviarOrden({ tipo: "reloj", accion: "pausar" });
+        const quedan = Math.ceil(enPantalla.reloj.restanteMs / 1000);
+        return `Pausé el reloj. Quedan ${Math.floor(quedan / 60)} minutos y ${quedan % 60} segundos. Cuando diga "sigue", usa iniciar_reloj.`;
+      },
+
+      reiniciar_reloj: async () => {
+        contar("asistente_accion", { accion: "reiniciar_reloj" });
+        if (!enPantalla.reloj) return "No hay ningún reloj en pantalla ahora.";
+        enviarOrden({ tipo: "reloj", accion: "reiniciar" });
+        return `Volví a empezar el reloj de ${enPantalla.reloj.minutos} minutos desde el principio y ya está corriendo.`;
+      },
+
       siguiente_paso: async () => {
         contar("asistente_accion", { accion: "siguiente_paso" });
         const r = recetas.find((x) => x.id === enPantalla.recetaId);
@@ -145,6 +254,10 @@ export function AgenteVoz() {
       abrir_receta: `${NOMBRE} está abriendo la receta…`,
       empezar_a_cocinar: `${NOMBRE} abre el modo cocina…`,
       siguiente_paso: `${NOMBRE} pasa al siguiente paso…`,
+      anotar_ingrediente: `${NOMBRE} lo anota en tu nevera…`,
+      iniciar_reloj: `${NOMBRE} pone el reloj…`,
+      pausar_reloj: `${NOMBRE} pausa el reloj…`,
+      reiniciar_reloj: `${NOMBRE} vuelve a empezar el reloj…`,
     };
 
     // Cada herramienta avisa con calma si algo falla, en vez de romper la conversación
@@ -186,6 +299,10 @@ export function AgenteVoz() {
         antes?.(llamada);
       };
     }
+    // El botón "Ver recetas" de la pestañita hace lo mismo que Gustove
+    verRecetasRef.current = () => {
+      void seguras[clave("poner_ingredientes")]({});
+    };
     document.addEventListener("elevenlabs-convai:call", alLlamar);
     return () => document.removeEventListener("elevenlabs-convai:call", alLlamar);
   }, []);
@@ -196,12 +313,56 @@ export function AgenteVoz() {
     language: "es",
     // En el celular se abre como ventanita (no pantalla completa) para no perder la página
     "mobile-fullscreen": "false",
-    "avatar-orb-color-1": producto.colores.principal,
-    "avatar-orb-color-2": producto.colores.secundario,
+    "avatar-image-url": `${window.location.origin}/gustove.svg`,
+    "text-contents": JSON.stringify(TEXTOS),
+    style: COLORES_BOTON,
   });
   return (
     <>
       {widget}
+      {panel !== "cerrado" && (
+        <aside
+          aria-label="Tu nevera"
+          className={`${panel === "saliendo" ? "salir" : "pop"} fixed inset-x-4 top-20 z-[55] max-h-[50vh] overflow-y-auto rounded-3xl border border-black/5 bg-white p-4 shadow-2xl sm:left-auto sm:right-6 sm:w-80`}
+        >
+          <div className="flex items-center gap-2">
+            <img src="/gustove.svg" alt="" className="h-9 w-9" />
+            <h2 className="flex-1 font-serif text-lg font-semibold">Tu nevera</h2>
+            <button
+              type="button"
+              onClick={() => cerrarPanel.current()}
+              aria-label="Cerrar la lista"
+              className="grid h-8 w-8 place-items-center rounded-full bg-black/5 hover:bg-black/10"
+            >
+              <Icono nombre="cerrar" className="h-4 w-4" />
+            </button>
+          </div>
+          <ul className="mt-3 flex flex-col gap-2">
+            {nevera.map((a) => (
+              <li
+                key={a.nombre}
+                className={`pop flex items-center gap-2 rounded-2xl px-3 py-2 text-sm font-semibold ${
+                  a.tengo ? "bg-[#E8F6EE] text-[#1F7A45]" : "bg-black/5 text-black/45"
+                }`}
+              >
+                <Icono nombre={a.tengo ? "check-lleno" : "vacio"} className="h-5 w-5 shrink-0" />
+                <span className="flex-1 capitalize">{a.nombre}</span>
+                {!a.tengo && <span className="text-xs font-normal">no lo tenemos</span>}
+              </li>
+            ))}
+          </ul>
+          {nevera.some((a) => a.tengo) && (
+            <button
+              type="button"
+              onClick={() => verRecetasRef.current()}
+              className="mt-3 w-full rounded-full py-2.5 text-sm font-bold text-white"
+              style={{ background: producto.colores.principal }}
+            >
+              Ver recetas
+            </button>
+          )}
+        </aside>
+      )}
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4">
         {aviso && (
           <span
