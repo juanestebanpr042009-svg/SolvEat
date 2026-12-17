@@ -11,8 +11,8 @@ export const DIAS = [
 ] as const;
 
 export const COMIDAS = [
-  { id: "almuerzo", nombre: "Almuerzo", icono: "☀️" },
-  { id: "cena", nombre: "Cena", icono: "🌙" },
+  { id: "almuerzo", nombre: "Almuerzo", icono: "sol" as const },
+  { id: "cena", nombre: "Cena", icono: "luna" as const },
 ] as const;
 
 // "lunes-almuerzo" → id de la receta

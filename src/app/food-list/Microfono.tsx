@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { producto } from "@/content/producto";
+import { Icono } from "@/components/Iconos";
 
 const { principal } = producto.colores;
 const MAX_SEGUNDOS = 15;
@@ -41,7 +42,7 @@ export function Microfono({
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
-      onError("Necesito permiso para usar el micrófono 🎤 También puedes escribir tus ingredientes.");
+      onError("Necesito permiso para usar el micrófono. También puedes escribir tus ingredientes.");
       return;
     }
     const rec = new MediaRecorder(stream);
@@ -86,12 +87,15 @@ export function Microfono({
       disabled={estado === "entendiendo"}
       aria-label={escuchando ? "Parar de grabar" : "Decir mis ingredientes por voz"}
       aria-pressed={escuchando}
-      className={`absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-xl transition disabled:opacity-60 ${
-        escuchando ? "animate-pulse text-white shadow-[0_0_0_6px_rgba(255,122,0,0.25)]" : "bg-stone-100 hover:bg-stone-200"
+      className={`absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition disabled:opacity-60 ${
+        escuchando ? "animate-pulse text-white shadow-[0_0_0_6px_rgba(255,122,0,0.25)]" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
       }`}
       style={escuchando ? { background: principal } : undefined}
     >
-      {estado === "entendiendo" ? "⏳" : escuchando ? "■" : "🎤"}
+      <Icono
+        nombre={estado === "entendiendo" ? "cargando" : escuchando ? "pausa" : "microfono"}
+        className={`h-6 w-6 ${estado === "entendiendo" ? "animate-spin" : ""}`}
+      />
     </button>
   );
 }

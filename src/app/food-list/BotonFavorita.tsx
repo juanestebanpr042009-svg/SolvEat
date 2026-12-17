@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { cambiarFavorita, misFavoritas, type EstadoFavoritas } from "@/app/favoritas/acciones";
 import { producto } from "@/content/producto";
 import { contar } from "@/lib/metricas";
+import { Icono } from "@/components/Iconos";
 
 const { principal } = producto.colores;
 
@@ -28,7 +29,8 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
         href="/entrar"
         className="boton-vivo inline-flex items-center gap-2 self-start rounded-full border border-border px-5 py-2.5 text-sm font-medium hover:bg-stone-50"
       >
-        🤍 Entra para guardar en favoritas
+        <Icono nombre="corazon" className="h-4 w-4" style={{ color: principal }} />
+        Entra para guardar en favoritas
       </a>
     );
   }
@@ -66,7 +68,7 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
         }
       >
         <span key={fiesta} className={`inline-block ${fiesta > 0 && guardada ? "latido" : ""}`}>
-          {guardada ? "❤️" : "🤍"}
+          <Icono nombre={guardada ? "corazon-lleno" : "corazon"} className="h-4 w-4" />
         </span>
         {guardada ? "Guardada en favoritas" : "Guardar en favoritas"}
       </button>
@@ -75,10 +77,10 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
           {[-34, -18, 0, 16, 32].map((x, i) => (
             <span
               key={x}
-              className="corazoncito text-base"
+              className="corazoncito"
               style={{ "--x": `${x}px`, animationDelay: `${i * 50}ms`, marginLeft: -8 } as React.CSSProperties}
             >
-              ❤️
+              <Icono nombre="corazon-lleno" className="h-4 w-4" style={{ color: principal }} />
             </span>
           ))}
         </span>

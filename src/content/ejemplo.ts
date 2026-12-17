@@ -1,6 +1,6 @@
 import { recetasLatinas } from "./recetas-latinas";
 
-// Recetas de EJEMPLO para el Food List.
+// Recetas de EJEMPLO para "Muéstrame lo que tienes en la nevera".
 // Tienen la misma forma que tendrá el recetario en la base de datos (Capa 3),
 // así después solo cambiamos de dónde salen.
 

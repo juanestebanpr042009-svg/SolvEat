@@ -14,6 +14,7 @@ import { Planes } from "./Planes";
 import { cambiarFavorita } from "@/app/favoritas/acciones";
 import { idsFavoritas, leerMenu } from "@/lib/lecturas";
 import { COMIDAS, DIAS, listaDeCompras, type Menu } from "@/app/mi-semana/semana";
+import { Icono } from "@/components/Iconos";
 
 export const metadata: Metadata = {
   title: "Mi cuenta · SolvEat",
@@ -124,7 +125,8 @@ function Bienvenida({ nombre }: { nombre: string }) {
           className="pop rounded-full bg-white/80 px-4 py-1.5 text-sm font-bold shadow-sm"
           style={{ color: secundario, animationDelay: "200ms" }}
         >
-          {planes.gratis.icono} {planes.gratis.nombre}
+          <Icono nombre={planes.gratis.icono} className="mr-1 inline h-4 w-4 align-[-3px]" />
+          {planes.gratis.nombre}
         </span>
         <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
           ¡Bienvenido a SolvEat, {nombre}! <span className="saludo">👋</span>
@@ -134,10 +136,12 @@ function Bienvenida({ nombre }: { nombre: string }) {
         </p>
         <Link
           href="/food-list"
-          className="boton-vivo mt-2 rounded-full px-8 py-3.5 font-bold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)]"
+          className="boton-vivo mt-2 inline-flex items-center gap-2 rounded-full px-8 py-3.5 font-bold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)]"
           style={{ background: principal }}
         >
-          {producto.botonPrincipal}
+          <Icono nombre="nevera" className="h-5 w-5 shrink-0" />
+          <span className="sm:hidden">{producto.botonCorto}</span>
+          <span className="hidden sm:inline">{producto.botonPrincipal}</span>
         </Link>
       </div>
     </section>
@@ -146,16 +150,16 @@ function Bienvenida({ nombre }: { nombre: string }) {
 
 function Numeros({ favoritas, menu }: { favoritas: Receta[] | null; menu: Menu | null }) {
   const cajas = [
-    { icono: "❤️", valor: favoritas?.length, texto: "favoritas", href: "#favoritas", color: principal },
+    { icono: "corazon-lleno" as const, valor: favoritas?.length, texto: "favoritas", href: "#favoritas", color: principal },
     {
-      icono: "📅",
+      icono: "calendario" as const,
       valor: menu ? Object.keys(menu).length : undefined,
       texto: "de 14 comidas planeadas",
       href: "/mi-semana",
       color: secundario,
     },
     {
-      icono: "🛒",
+      icono: "carrito" as const,
       valor: menu ? listaDeCompras(menu).length : undefined,
       texto: "ingredientes en tu lista",
       href: "/mi-semana/compras",
@@ -172,9 +176,10 @@ function Numeros({ favoritas, menu }: { favoritas: Receta[] | null; menu: Menu |
           style={{ borderColor: `${c.color}33`, background: `${c.color}0F`, animationDelay: `${150 + i * 120}ms` }}
         >
           <span
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+            style={{ color: c.color }}
           >
-            {c.icono}
+            <Icono nombre={c.icono} className="h-7 w-7" />
           </span>
           <span className="flex flex-col">
             <span className="font-serif text-4xl font-bold leading-none" style={{ color: c.color }}>
@@ -200,7 +205,7 @@ function HoyToca({ menu }: { menu: Menu | null }) {
     <Aparecer>
       <section className="flex flex-col gap-4">
         <h2 className="font-serif text-2xl font-semibold">
-          🍽️ Hoy toca <span style={{ color: secundario }}>· {hoy.nombre}</span>
+          <Icono nombre="plato" style={{ color: principal }} className="mr-1 inline h-6 w-6 align-[-4px]" /> Hoy toca <span style={{ color: secundario }}>· {hoy.nombre}</span>
         </h2>
         {menu === null ? (
           <p className="rounded-2xl border border-border bg-card p-5 text-muted">No pudimos cargar tu menú 😅 Intenta en un momento.</p>
@@ -235,10 +240,12 @@ function HoyToca({ menu }: { menu: Menu | null }) {
                   />
                   <div className="flex flex-1 flex-col gap-1.5 p-4">
                     <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: secundario }}>
-                      {comida.icono} {comida.nombre}
+                      <Icono nombre={comida.icono} className="mr-1 inline h-4 w-4 align-[-3px]" />
+                      {comida.nombre}
                     </span>
                     <span className="font-serif text-lg font-semibold leading-tight">{receta.nombre}</span>
-                    <span className="text-sm text-muted">⏱️ {receta.tiempoMin} min · {receta.dificultad}</span>
+                    <span className="text-sm text-muted"><Icono nombre="reloj" className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />
+                      {receta.tiempoMin} min · {receta.dificultad}</span>
                     <Link
                       href={`/food-list?receta=${receta.id}`}
                       className="boton-vivo mt-auto self-start rounded-full px-4 py-2 text-sm font-bold text-white"
@@ -255,7 +262,8 @@ function HoyToca({ menu }: { menu: Menu | null }) {
                   className="flex min-h-32 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-border text-muted transition duration-300 hover:scale-[1.02] hover:border-orange-300 hover:text-orange-500"
                 >
                   <span className="text-sm font-semibold">
-                    {comida.icono} {comida.nombre}
+                    <Icono nombre={comida.icono} className="mr-1 inline h-4 w-4 align-[-3px]" />
+                      {comida.nombre}
                   </span>
                   <span className="text-sm">+ Escoger receta</span>
                 </Link>
@@ -277,12 +285,12 @@ function MisFavoritas({ favoritas }: { favoritas: Receta[] | null }) {
   return (
     <Aparecer>
       <section id="favoritas" className="flex scroll-mt-6 flex-col gap-4">
-        <h2 className="font-serif text-2xl font-semibold">❤️ Tus favoritas</h2>
+        <h2 className="font-serif text-2xl font-semibold"><Icono nombre="corazon-lleno" style={{ color: principal }} className="mr-1 inline h-6 w-6 align-[-4px]" /> Tus favoritas</h2>
         {favoritas === null ? (
           <p className="rounded-2xl border border-border bg-card p-5 text-muted">No pudimos cargar tus favoritas 😅 Intenta en un momento.</p>
         ) : favoritas.length === 0 ? (
           <div className="flex flex-col items-start gap-3 rounded-2xl border border-dashed border-border bg-card p-6">
-            <p className="text-muted">Aún no tienes favoritas. Abre una receta y toca 🤍 Guardar en favoritas.</p>
+            <p className="text-muted">Aún no tienes favoritas. Abre una receta y toca <Icono nombre="corazon" className="mx-0.5 inline h-4 w-4 align-[-3px]" /> Guardar en favoritas.</p>
             <Link href="/food-list" className="text-sm font-semibold" style={{ color: principal }}>
               Buscar recetas →
             </Link>
@@ -303,7 +311,8 @@ function MisFavoritas({ favoritas }: { favoritas: Receta[] | null }) {
                   />
                   <span className="px-4 pt-3 font-serif text-lg font-semibold leading-tight">{r.nombre}</span>
                   <span className="px-4 text-sm text-muted">
-                    ⏱️ {r.tiempoMin} min · {r.dificultad}
+                    <Icono nombre="reloj" className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />
+                    {r.tiempoMin} min · {r.dificultad}
                   </span>
                 </Link>
                 <form action={quitar} className="flex items-center justify-between px-4 pb-3 pt-2">
@@ -330,14 +339,14 @@ function MisFavoritas({ favoritas }: { favoritas: Receta[] | null }) {
 
 function AccesosRapidos() {
   const accesos = [
-    { icono: "🔍", titulo: "Food List", texto: "Busca recetas con lo que tienes", href: "/food-list", fondo: `linear-gradient(135deg, ${principal}, #FFA54D)` },
-    { icono: "📅", titulo: "Mi menú", texto: "Planea tu semana", href: "/mi-semana", fondo: `linear-gradient(135deg, ${secundario}, #5CC285)` },
-    { icono: "🛒", titulo: "Lista de compras", texto: "Lo que necesitas del mercado", href: "/mi-semana/compras", fondo: `linear-gradient(135deg, #F2994A, ${principal})` },
+    { icono: "nevera" as const, titulo: "Mi nevera", texto: "Busca recetas con lo que tienes", href: "/food-list", fondo: `linear-gradient(135deg, ${principal}, #FFA54D)` },
+    { icono: "calendario" as const, titulo: "Mi menú", texto: "Planea tu semana", href: "/mi-semana", fondo: `linear-gradient(135deg, ${secundario}, #5CC285)` },
+    { icono: "carrito" as const, titulo: "Lista de compras", texto: "Lo que necesitas del mercado", href: "/mi-semana/compras", fondo: `linear-gradient(135deg, #F2994A, ${principal})` },
   ];
   return (
     <Aparecer>
       <section className="flex flex-col gap-4">
-        <h2 className="font-serif text-2xl font-semibold">⚡ Accesos rápidos</h2>
+        <h2 className="font-serif text-2xl font-semibold"><Icono nombre="rayo" style={{ color: principal }} className="mr-1 inline h-6 w-6 align-[-4px]" /> Accesos rápidos</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           {accesos.map((a) => (
             <Link
@@ -346,7 +355,9 @@ function AccesosRapidos() {
               className="boton-vivo group flex items-center gap-4 rounded-2xl p-5 text-white shadow-[0_10px_30px_rgba(28,25,23,0.12)]"
               style={{ background: a.fondo }}
             >
-              <span className="text-4xl transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12">{a.icono}</span>
+              <span className="shrink-0 transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12">
+                <Icono nombre={a.icono} className="h-10 w-10" />
+              </span>
               <span className="flex flex-col">
                 <span className="font-serif text-xl font-semibold">{a.titulo}</span>
                 <span className="text-sm text-white/90">{a.texto}</span>

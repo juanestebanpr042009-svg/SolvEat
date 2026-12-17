@@ -5,7 +5,7 @@ import { FoodList } from "./FoodList";
 import { BotonCuenta } from "@/components/BotonCuenta";
 
 export const metadata: Metadata = {
-  title: "Food List · SolvEat",
+  title: "Muéstrame lo que tienes en la nevera · SolvEat",
 };
 
 export default function FoodListPage() {
