@@ -8,6 +8,7 @@ type Eventos = {
   receta_terminada: { receta_id: string; receta: string };
   favorita_guardada: { receta_id: string };
   video_abierto: { receta_id: string; receta: string };
+  filtro_tiempo: { filtro: string };
 };
 
 // Anota un evento en PostHog. Nunca manda datos personales.
