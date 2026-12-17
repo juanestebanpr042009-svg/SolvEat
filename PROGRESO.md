@@ -8,7 +8,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Pantalla principal (tiempo de producto) — `/coding-agent`
 - [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
 - [x] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
-- [ ] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
+- [x] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
 - [ ] Pitch — `/pitch`
 
 ## Link publicado
@@ -23,8 +23,10 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 - Capa 3: tablas `favoritas` y `menu_semana` en Supabase (user_id de WorkOS), con RLS activo y lectura solo desde el servidor.
 
-- Pantalla principal: Food List (ingredientes → 3 recetas → paso a paso), con fotos reales y micrófono por voz (ElevenLabs).
+- Pantalla principal: "Muéstrame lo que tienes en la nevera" (antes Food List; ingredientes → 3 recetas → paso a paso), con fotos reales y micrófono por voz (ElevenLabs).
 - Micrófono por voz: clave de ElevenLabs puesta en Vercel (ELEVENLABS_API_KEY).
 
 - Mejoras de diseño: animaciones (prompt 09), letra Fredoka + Nunito (prompt 10) y portada con vista previa del menú de la semana, lista de mercado y botón "Iniciar sesión" (prompt 11).
 - Capa 4: PostHog (región US) cuenta visitas y clics, y los eventos recetas_buscadas, receta_abierta, modo_cocina_iniciado, receta_terminada y favorita_guardada. Variables NEXT_PUBLIC_POSTHOG_KEY y NEXT_PUBLIC_POSTHOG_HOST en Vercel. Sin datos personales ni grabación de pantalla.
+- Recetario: 62 recetas (50 latinoamericanas virales) con país, descripción, filtro por tiempo y botón "Ver video" (Pro). Íconos propios en SVG (prompt 18).
+- Capa 5: asistente de voz de ElevenLabs (agente agent_7001ma2dvf8veestk0abaspyje82) en todas las páginas, en ventanita en el celular. Base de conocimiento: agente-de-voz.md + agente-recetario.md. Con 4 herramientas del navegador maneja la página: poner_ingredientes, abrir_receta, empezar_a_cocinar y siguiente_paso (prompt 19). Evento asistente_accion en PostHog.
