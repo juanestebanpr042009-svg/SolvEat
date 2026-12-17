@@ -1617,6 +1617,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/churros-con-chocolate.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina", detalle: "1 taza de harina de trigo" },
       { nombre: "mantequilla", detalle: "2 cucharadas de mantequilla" },
@@ -1654,6 +1659,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/arroz-chaufa.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "arroz", detalle: "3 tazas de arroz blanco cocido y frío (mejor del día anterior)" },
       { nombre: "pollo", detalle: "1 pechuga de pollo en cubitos" },
