@@ -10,7 +10,8 @@ import { planes } from "@/content/planes";
 import { FotoReceta } from "@/components/FotoReceta";
 import { Aparecer } from "@/components/Aparecer";
 import { Contador } from "@/components/Contador";
-import { Planes } from "./Planes";
+import { Planes, type PlanVisible } from "./Planes";
+import { leerPlan, LIMITE_FAVORITAS_GRATIS } from "@/lib/planes";
 import { cambiarFavorita } from "@/app/favoritas/acciones";
 import { idsFavoritas, leerMenu } from "@/lib/lecturas";
 import { COMIDAS, DIAS, listaDeCompras, type Menu } from "@/app/mi-semana/semana";
@@ -90,26 +91,29 @@ async function Panel() {
   const nombre = user.firstName || user.email.split("@")[0];
 
   // Siempre con el id de quien entró: cada quien ve solo lo suyo.
-  const [fav, men] = await Promise.allSettled([idsFavoritas(user.id), leerMenu(user.id)]);
+  const [fav, men, pla] = await Promise.allSettled([idsFavoritas(user.id), leerMenu(user.id), leerPlan(user)]);
+  // Si no se puede leer el plan, se muestra como Gratis
+  const miPlan: PlanVisible = pla.status === "fulfilled" ? pla.value : { plan: "gratis", pruebaHasta: null, admin: false };
+  const pro = miPlan.plan === "pro";
   const favoritas =
     fav.status === "fulfilled" ? fav.value.map((id) => recetas.find((r) => r.id === id)!).filter(Boolean) : null;
   const menu = men.status === "fulfilled" ? men.value : null;
 
   return (
     <>
-      <Bienvenida nombre={nombre} />
+      <Bienvenida nombre={nombre} pro={pro} admin={miPlan.admin} />
       <Aparecer>
-        <Planes />
+        <Planes miPlan={miPlan} />
       </Aparecer>
-      <Numeros favoritas={favoritas} menu={menu} />
-      <HoyToca menu={menu} />
+      <Numeros favoritas={favoritas} menu={menu} pro={pro} />
+      {pro && <HoyToca menu={menu} />}
       <MisFavoritas favoritas={favoritas} />
-      <AccesosRapidos />
+      <AccesosRapidos pro={pro} admin={miPlan.admin} />
     </>
   );
 }
 
-function Bienvenida({ nombre }: { nombre: string }) {
+function Bienvenida({ nombre, pro, admin }: { nombre: string; pro: boolean; admin: boolean }) {
   return (
     <section className="entrar relative overflow-hidden rounded-3xl px-7 py-10 md:px-12 md:py-14" style={{ background: DEGRADADO }}>
       {/* Manchas de color que se mueven despacito */}
@@ -123,10 +127,11 @@ function Bienvenida({ nombre }: { nombre: string }) {
       <div className="relative flex flex-col items-start gap-4">
         <span
           className="pop rounded-full bg-white/80 px-4 py-1.5 text-sm font-bold shadow-sm"
-          style={{ color: secundario, animationDelay: "200ms" }}
+          style={{ color: pro ? principal : secundario, animationDelay: "200ms" }}
         >
-          <Icono nombre={planes.gratis.icono} className="mr-1 inline h-4 w-4 align-[-3px]" />
-          {planes.gratis.nombre}
+          <Icono nombre={pro ? planes.pro.icono : planes.gratis.icono} className="mr-1 inline h-4 w-4 align-[-3px]" />
+          {pro ? planes.pro.nombre : planes.gratis.nombre}
+          {admin && " · Administradora"}
         </span>
         <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
           ¡Bienvenido a SolvEat, {nombre}! <span className="saludo">👋</span>
@@ -148,22 +153,24 @@ function Bienvenida({ nombre }: { nombre: string }) {
   );
 }
 
-function Numeros({ favoritas, menu }: { favoritas: Receta[] | null; menu: Menu | null }) {
+function Numeros({ favoritas, menu, pro }: { favoritas: Receta[] | null; menu: Menu | null; pro: boolean }) {
   const cajas = [
-    { icono: "corazon-lleno" as const, valor: favoritas?.length, texto: "favoritas", href: "#favoritas", color: principal },
+    { icono: "corazon-lleno" as const, valor: favoritas?.length, texto: pro ? "favoritas" : `favoritas (de ${LIMITE_FAVORITAS_GRATIS} en el plan Gratis)`, href: "#favoritas", color: principal, bloqueada: false },
     {
       icono: "calendario" as const,
       valor: menu ? Object.keys(menu).length : undefined,
-      texto: "de 14 comidas planeadas",
-      href: "/mi-semana",
+      texto: pro ? "de 14 comidas planeadas" : "Menú de la semana · Pro",
+      href: pro ? "/mi-semana" : "#planes",
       color: secundario,
+      bloqueada: !pro,
     },
     {
       icono: "carrito" as const,
       valor: menu ? listaDeCompras(menu).length : undefined,
-      texto: "ingredientes en tu lista",
-      href: "/mi-semana/compras",
+      texto: pro ? "ingredientes en tu lista" : "Lista de mercado · Pro",
+      href: pro ? "/mi-semana/compras" : "#planes",
       color: principal,
+      bloqueada: !pro,
     },
   ];
   return (
@@ -183,7 +190,13 @@ function Numeros({ favoritas, menu }: { favoritas: Receta[] | null; menu: Menu |
           </span>
           <span className="flex flex-col">
             <span className="font-serif text-4xl font-bold leading-none" style={{ color: c.color }}>
-              {c.valor === undefined ? "–" : <Contador valor={c.valor} />}
+              {c.bloqueada ? (
+                <Icono nombre="candado" className="h-8 w-8" />
+              ) : c.valor === undefined ? (
+                "–"
+              ) : (
+                <Contador valor={c.valor} />
+              )}
             </span>
             <span className="mt-1 text-sm font-medium text-stone-600">{c.texto}</span>
           </span>
@@ -337,11 +350,14 @@ function MisFavoritas({ favoritas }: { favoritas: Receta[] | null }) {
   );
 }
 
-function AccesosRapidos() {
+function AccesosRapidos({ pro, admin }: { pro: boolean; admin: boolean }) {
   const accesos = [
-    { icono: "nevera" as const, titulo: "Mi nevera", texto: "Busca recetas con lo que tienes", href: "/food-list", fondo: `linear-gradient(135deg, ${principal}, #FFA54D)` },
-    { icono: "calendario" as const, titulo: "Mi menú", texto: "Planea tu semana", href: "/mi-semana", fondo: `linear-gradient(135deg, ${secundario}, #5CC285)` },
-    { icono: "carrito" as const, titulo: "Lista de compras", texto: "Lo que necesitas del mercado", href: "/mi-semana/compras", fondo: `linear-gradient(135deg, #F2994A, ${principal})` },
+    { icono: "nevera" as const, titulo: "Mi nevera", texto: "Busca recetas con lo que tienes", href: "/food-list", bloqueado: false, fondo: `linear-gradient(135deg, ${principal}, #FFA54D)` },
+    { icono: "calendario" as const, titulo: "Mi menú", texto: "Planea tu semana", href: "/mi-semana", bloqueado: !pro, fondo: `linear-gradient(135deg, ${secundario}, #5CC285)` },
+    { icono: "carrito" as const, titulo: "Lista de compras", texto: "Lo que necesitas del mercado", href: "/mi-semana/compras", bloqueado: !pro, fondo: `linear-gradient(135deg, #F2994A, ${principal})` },
+    ...(admin
+      ? [{ icono: "portapapeles" as const, titulo: "Administrar", texto: "Quién tiene el Plan Pro", href: "/admin", bloqueado: false, fondo: "linear-gradient(135deg, #44403C, #1C1917)" }]
+      : []),
   ];
   return (
     <Aparecer>
@@ -352,7 +368,7 @@ function AccesosRapidos() {
             <Link
               key={a.href}
               href={a.href}
-              className="boton-vivo group flex items-center gap-4 rounded-2xl p-5 text-white shadow-[0_10px_30px_rgba(28,25,23,0.12)]"
+              className="boton-vivo group relative flex items-center gap-4 rounded-2xl p-5 text-white shadow-[0_10px_30px_rgba(28,25,23,0.12)]"
               style={{ background: a.fondo }}
             >
               <span className="shrink-0 transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12">
@@ -362,6 +378,12 @@ function AccesosRapidos() {
                 <span className="font-serif text-xl font-semibold">{a.titulo}</span>
                 <span className="text-sm text-white/90">{a.texto}</span>
               </span>
+              {a.bloqueado && (
+                <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-white/25 px-2 py-1 text-[10px] font-bold uppercase tracking-wider">
+                  <Icono nombre="candado" className="h-3.5 w-3.5" />
+                  Pro
+                </span>
+              )}
             </Link>
           ))}
         </div>

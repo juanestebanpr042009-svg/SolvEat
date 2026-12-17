@@ -12,6 +12,7 @@ const { principal } = producto.colores;
 export function BotonFavorita({ recetaId }: { recetaId: string }) {
   const [estado, setEstado] = useState<EstadoFavoritas | null>(null);
   const [aviso, setAviso] = useState("");
+  const [limite, setLimite] = useState("");
   const [guardando, empezar] = useTransition();
   const [fiesta, setFiesta] = useState(0); // sube cada vez que se guarda, para lanzar los corazoncitos
 
@@ -40,9 +41,11 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
 
   function tocar() {
     setAviso("");
+    setLimite("");
     empezar(async () => {
       const nuevo = await cambiarFavorita(recetaId, !guardada);
       if (nuevo.tipo === "error") setAviso(nuevo.mensaje);
+      else if (nuevo.tipo === "limite") setLimite(nuevo.mensaje);
       else {
         setEstado(nuevo);
         if (!guardada) {
@@ -86,6 +89,15 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
         </span>
       )}
       </span>
+      {limite && (
+        <span className="pop flex w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-orange-50 px-4 py-3 text-sm text-stone-700">
+          <Icono nombre="candado" className="h-4 w-4 shrink-0" style={{ color: principal }} />
+          {limite}
+          <a href="/mi-cuenta#planes" className="font-bold underline" style={{ color: principal }}>
+            Ver Plan Pro
+          </a>
+        </span>
+      )}
       {(aviso || estado.tipo === "error") && (
         <span className="text-sm text-muted">{aviso || (estado.tipo === "error" ? estado.mensaje : "")}</span>
       )}

@@ -100,6 +100,13 @@ const TRAZOS = {
     </>
   ),
   vacio: <rect x="3.8" y="3.8" width="16.4" height="16.4" rx="5" />,
+  candado: (
+    <>
+      <rect x="4.5" y="10.5" width="15" height="10.5" rx="2.8" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+      <circle cx="12" cy="15.6" r="1.3" fill="currentColor" stroke="none" />
+    </>
+  ),
   cerrar: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
   rayo: <path d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z" fill="currentColor" />,
   estrella: (

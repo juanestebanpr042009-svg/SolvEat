@@ -7,6 +7,8 @@ import { Logo } from "@/components/Logo";
 import { BotonCuenta } from "@/components/BotonCuenta";
 import { producto } from "@/content/producto";
 import { leerMenu } from "@/lib/lecturas";
+import { esPro } from "@/lib/planes";
+import { BloqueoPro } from "@/components/BloqueoPro";
 import { ListaCompras } from "../Semana";
 import { Icono } from "@/components/Iconos";
 
@@ -54,6 +56,7 @@ export default function ComprasPage() {
 async function Lista() {
   await connection(); // se revisa en cada visita
   const { user } = await withAuth({ ensureSignedIn: true });
+  if (!(await esPro(user))) return <BloqueoPro que="tu lista de mercado y tu menú de la semana" />;
   try {
     return <ListaCompras menu={await leerMenu(user.id)} />;
   } catch {
