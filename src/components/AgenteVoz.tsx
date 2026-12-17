@@ -18,6 +18,8 @@ export function AgenteVoz() {
   return createElement("elevenlabs-convai", {
     "agent-id": AGENTE,
     language: "es",
+    // En el celular se abre como ventanita (no pantalla completa) para no perder la página
+    "mobile-fullscreen": "false",
     "avatar-orb-color-1": producto.colores.principal,
     "avatar-orb-color-2": producto.colores.secundario,
   });
