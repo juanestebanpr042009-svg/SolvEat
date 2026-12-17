@@ -71,7 +71,10 @@ Inicia sesión con el botón "Iniciar sesión", abre una receta y toca el coraz�
 Inicia sesión, entra a "Mi cuenta" y abre "Mi menú". Para cada día de lunes a domingo escoges una receta para el almuerzo y otra para la cena (primero salen tus favoritas). Con eso SolvEat arma solita tu lista de compras para el mercado, que puedes marcar con ✓ y copiar.
 
 ### ¿SolvEat es gratis?
-Sí, hoy SolvEat se usa gratis. Hay un Plan Gratis con "Muéstrame lo que tienes en la nevera", el paso a paso y hasta 2 favoritas. Estamos preparando un Plan Pro con menú de la semana, lista de mercado, favoritas infinitas, Nevera guardada (recuerda tus ingredientes) y el botón Ver video en cada receta: costará 9.900 pesos al mes o 79.900 pesos al año, con 6 días de prueba gratis. Por ahora el Plan Pro está "muy pronto" y nadie paga nada.
+Sí. El Plan Gratis es para siempre e incluye "Muéstrame lo que tienes en la nevera", el paso a paso con modo cocina, el botón Ver video y hasta 2 favoritas. El Plan Pro suma menú de la semana, lista de mercado y favoritas infinitas (y pronto Nevera guardada). Cuesta 9.900 pesos al mes o 79.900 pesos al año, con 6 días de prueba gratis.
+
+### ¿Cómo activo el Plan Pro?
+Inicia sesión, entra a "Mi cuenta", baja a los planes y toca "Probar 6 días gratis". Por ahora SolvEat está en modo prueba: no se cobra nada. En el formulario usa la tarjeta de prueba 4242 4242 4242 4242, cualquier fecha de vencimiento futura y cualquier CVC de 3 números. SolvEat no guarda los datos de la tarjeta. Para volver al Plan Gratis, toca "Cancelar Plan Pro" en Mi cuenta.
 
 ### ¿Qué puedo cocinar si tengo poco tiempo?
 Usa el filtro "Hasta 20 min". Las recetas más rápidas de SolvEat son la changua y los huevos pericos (15 minutos), y el gallo pinto, el guacamole con totopos y las quesadillas de queso y champiñones (20 minutos).

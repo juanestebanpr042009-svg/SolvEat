@@ -3,7 +3,7 @@
 
 import type { NombreIcono } from "@/components/Iconos";
 
-export type ItemPlan = { icono: NombreIcono; texto: string };
+export type ItemPlan = { icono: NombreIcono; texto: string; pronto?: boolean };
 
 export const planes = {
   gratis: {
@@ -24,7 +24,7 @@ export const planes = {
       { icono: "calendario", texto: "Menú de la semana" },
       { icono: "carrito", texto: "Lista de mercado" },
       { icono: "corazon-lleno", texto: "Favoritas infinitas" },
-      { icono: "nevera", texto: "Nevera guardada: recuerda tus ingredientes" },
+      { icono: "nevera", texto: "Nevera guardada: recuerda tus ingredientes", pronto: true },
     ] satisfies ItemPlan[],
     precios: {
       mensual: { nombre: "Mensual", valor: "$9.900", periodo: "COP / mes", etiqueta: "" },

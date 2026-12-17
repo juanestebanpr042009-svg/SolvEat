@@ -477,9 +477,6 @@ export function FoodList() {
           >
             <Icono nombre="play" className="h-4 w-4" style={{ color: principal }} />
             Ver video
-            <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white" style={{ background: principal }}>
-              Pro
-            </span>
           </a>
         </div>
       </header>

@@ -256,7 +256,7 @@ function Reloj({ minutos }: { minutos: number }) {
 
 // Lluvia de confeti con los colores de la marca (solo CSS, sin librerías).
 const COLORES_CONFETI = [principal, secundario, "#FFB866", "#7BD3A0", "#FFD23F"];
-function Confeti() {
+export function Confeti() {
   return (
     <div aria-hidden="true">
       {Array.from({ length: 70 }, (_, i) => {

@@ -7,6 +7,8 @@ import { Logo } from "@/components/Logo";
 import { BotonCuenta } from "@/components/BotonCuenta";
 import { producto } from "@/content/producto";
 import { idsFavoritas, leerMenu } from "@/lib/lecturas";
+import { esPro } from "@/lib/planes";
+import { BloqueoPro } from "@/components/BloqueoPro";
 import { Semana } from "./Semana";
 import type { Menu } from "./semana";
 import { Icono } from "@/components/Iconos";
@@ -58,6 +60,7 @@ async function MenuDeLaSemana() {
   await connection(); // se revisa en cada visita
   // Solo entra quien inició sesión; si no, el portero lo manda a entrar.
   const { user } = await withAuth({ ensureSignedIn: true });
+  if (!(await esPro(user))) return <BloqueoPro que="tu menú de la semana y tu lista de mercado" />;
 
   let menu: Menu = {};
   let favoritas: string[] = [];
