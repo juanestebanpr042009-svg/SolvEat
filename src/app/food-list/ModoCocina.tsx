@@ -155,7 +155,7 @@ function PasoActual({ paso, numero, atras }: { paso: Paso; numero: number; atras
         {numero}
       </span>
       <p className="max-w-xl text-2xl font-medium leading-snug md:text-3xl">{paso.texto}</p>
-      {paso.min ? <Reloj minutos={paso.min} /> : <p className="text-muted">Este paso es rápido: cuando termines, toca Listo.</p>}
+      {paso.min ? <Reloj key={paso.texto} minutos={paso.min} /> : <p className="text-muted">Este paso es rápido: cuando termines, toca Listo.</p>}
     </section>
   );
 }
@@ -195,6 +195,36 @@ function Reloj({ minutos }: { minutos: number }) {
     if (acabo) setRestante(totalMs);
     setCorriendo(true);
   }
+
+  // Gustove puede manejar el reloj por voz, igual que tocando los botones
+  const iniciarRef = useRef(iniciar);
+  useEffect(() => {
+    iniciarRef.current = iniciar;
+  });
+  useEffect(
+    () =>
+      escucharAsistente((orden) => {
+        if (orden.tipo !== "reloj") return;
+        if (orden.accion === "pausar") setCorriendo(false);
+        else if (orden.accion === "iniciar") iniciarRef.current();
+        else {
+          finRef.current = Date.now() + totalMs;
+          setRestante(totalMs);
+          setCorriendo(true);
+        }
+      }),
+    [totalMs],
+  );
+  // Le contamos a Gustove cómo va el reloj
+  useEffect(() => {
+    enPantalla.reloj = { minutos, corriendo, restanteMs: restante };
+  }, [minutos, corriendo, restante]);
+  useEffect(
+    () => () => {
+      enPantalla.reloj = null;
+    },
+    [],
+  );
 
   const seg = Math.ceil(restante / 1000);
   const texto = `${String(Math.floor(seg / 60)).padStart(2, "0")}:${String(seg % 60).padStart(2, "0")}`;

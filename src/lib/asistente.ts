@@ -6,7 +6,8 @@ export type Orden =
   | { tipo: "ingredientes"; lista: string[]; noTenemos?: string[] }
   | { tipo: "receta"; id: string }
   | { tipo: "cocinar" }
-  | { tipo: "siguiente" };
+  | { tipo: "siguiente" }
+  | { tipo: "reloj"; accion: "iniciar" | "pausar" | "reiniciar" };
 
 type Oyente = (orden: Orden) => void;
 
@@ -19,6 +20,8 @@ export const enPantalla = {
   cocinando: false,
   paso: 0,
   terminado: false,
+  // Reloj del paso que se está viendo (null si el paso no tiene reloj)
+  reloj: null as null | { minutos: number; corriendo: boolean; restanteMs: number },
 };
 
 // La pantalla se suscribe; devuelve la función para dejar de escuchar.

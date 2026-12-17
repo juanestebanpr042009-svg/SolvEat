@@ -47,6 +47,8 @@ body {
 .entrar { animation: subir .6s cubic-bezier(.22,1,.36,1) backwards; }
 .flotar { animation: flotar 6s ease-in-out infinite; }
 .mancha { animation: mancha 14s ease-in-out infinite; }
+.salir { animation: salir .35s cubic-bezier(.4,0,1,1) forwards; }
+@keyframes salir { to { transform: translateY(-12px) scale(.92); opacity: 0; } }
 .pop { animation: pop .35s cubic-bezier(.34,1.56,.64,1) backwards; }
 .latido { animation: latido .6s ease-in-out; }
 .deslizar { animation: deslizar .4s cubic-bezier(.22,1,.36,1) backwards; }
