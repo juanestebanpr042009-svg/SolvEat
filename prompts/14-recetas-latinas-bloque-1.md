@@ -4,7 +4,7 @@
 
 **I · Instrucciones:**
 1. En `src/content/ejemplo.ts`, agrega a cada receta un campo **país** con su bandera (por ejemplo "🇵🇪 Perú"). A las 12 recetas que ya existen ponles el suyo (las colombianas 🇨🇴 Colombia; las internacionales, su país de origen).
-2. Agrega estas **17 recetas nuevas**, completas como las que ya existen: ingredientes con cantidades exactas, 8 a 11 pasos con tiempo en los pasos que lo necesitan, tiempo total, dificultad, porciones y 3 consejos del chef:
+2. Agrega estas **17 recetas nuevas**, completas como las que ya existen: ingredientes con cantidades exactas, **todos los pasos que necesite cada receta** (sin límite, bien explicados y en orden) con tiempo en los pasos que lo necesitan, tiempo total, dificultad, porciones y 3 consejos del chef:
    - 🇵🇪 Ceviche peruano · Lomo saltado · Ají de gallina · Causa limeña
    - 🇲🇽 Guacamole con totopos · Chilaquiles rojos · Quesadillas de queso y champiñones · Enchiladas verdes de pollo · Pozole rojo
    - 🇦🇷 Empanadas de carne · Milanesa a la napolitana · Choripán con chimichurri
