@@ -1201,6 +1201,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/sopaipillas.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "ahuyama", detalle: "250 g de ahuyama (zapallo)" },
       { nombre: "harina", detalle: "3 tazas de harina de trigo" },
@@ -1234,6 +1239,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/locro.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "maíz pozolero", detalle: "500 g de maíz blanco partido (o maíz pozolero), remojado desde la noche anterior" },
       { nombre: "frijol", detalle: "1 taza de frijoles blancos, remojados desde la noche anterior" },
@@ -1272,6 +1282,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/saltenas.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina", detalle: "4 tazas de harina de trigo" },
       { nombre: "mantequilla", detalle: "100 g de mantequilla" },
@@ -1315,6 +1330,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/encebollado.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "pescado", detalle: "500 g de atún fresco o albacora" },
       { nombre: "yuca", detalle: "500 g de yuca" },
@@ -1393,6 +1413,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 8,
+    foto: {
+      archivo: "/fotos/tamales.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina de maíz", detalle: "4 tazas de harina de maíz para tamales (o harina de maíz precocida)" },
       { nombre: "mantequilla", detalle: "200 g de mantequilla o manteca a temperatura ambiente" },
