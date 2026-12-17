@@ -15,7 +15,7 @@ export function Microfono({
   onError,
   onEstado,
 }: {
-  onTexto: (texto: string) => void;
+  onTexto: (texto: string) => void | Promise<void>;
   onError: (mensaje: string) => void;
   onEstado: (estado: Estado) => void;
 }) {
@@ -59,7 +59,7 @@ export function Microfono({
         const res = await fetch("/api/voz", { method: "POST", body: datos });
         const json = (await res.json()) as { texto?: string; error?: string };
         if (!res.ok) throw new Error(json.error);
-        onTexto(json.texto ?? "");
+        await onTexto(json.texto ?? "");
       } catch {
         onError("Uy, no pude entender el audio 😅 Intenta otra vez o escribe tus ingredientes.");
       } finally {

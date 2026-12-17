@@ -12,13 +12,13 @@ import { Icono } from "@/components/Iconos";
 import {
   FILTROS,
   buscarRecetas,
-  ingredientesEnTexto,
   normalizar,
   todosLosIngredientes,
   type FiltroTiempo,
   type Resultado,
 } from "@/lib/recetario";
 import { enPantalla, escucharAsistente, tomarPendientes, type Orden } from "@/lib/asistente";
+import { entender, juntar } from "@/lib/entender-cliente";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
@@ -82,6 +82,8 @@ export function FoodList() {
   const [aviso, setAviso] = useState<{ texto: string; tipo: "ok" | "error" } | null>(null);
   const [cocinando, setCocinando] = useState(false);
   const [filtro, setFiltro] = useState<FiltroTiempo>("todas");
+  // Lo que la persona dijo que tiene pero no está en el recetario (por ejemplo "pulpo")
+  const [noTenemos, setNoTenemos] = useState<string[]>([]);
   const [estadoVoz, setEstadoVoz] = useState<"listo" | "escuchando" | "entendiendo">("listo");
 
   useEffect(() => {
@@ -105,6 +107,7 @@ export function FoodList() {
     function cumplir(orden: Orden) {
       if (orden.tipo === "ingredientes") {
         setLista(orden.lista);
+        setNoTenemos(orden.noTenemos ?? []);
         setFiltro("todas");
         setElegida(null);
         setCocinando(false);
@@ -151,14 +154,24 @@ export function FoodList() {
     [],
   );
 
-  function agregarPorVoz(dicho: string) {
-    const encontrados = ingredientesEnTexto(dicho);
+  // Lo que se dice por el micrófono pasa por la IA (o la búsqueda de siempre si falla)
+  async function agregarPorVoz(dicho: string) {
+    const { tengo: encontrados, noTenemos: faltan } = await entender(dicho);
+    if (faltan.length) setNoTenemos((antes) => [...new Set([...antes, ...faltan])]);
     if (encontrados.length === 0) {
-      setAviso({ texto: "No reconocí ingredientes 😅 Intenta otra vez o escríbelos.", tipo: "error" });
+      setAviso({
+        texto: faltan.length
+          ? `Todavía no tenemos recetas con ${juntar(faltan)}. Prueba con otro ingrediente como pollo, arroz o huevo.`
+          : "No reconocí ingredientes 😅 Intenta otra vez o escríbelos.",
+        tipo: "error",
+      });
       return;
     }
     setLista((actual) => [...actual, ...encontrados.filter((i) => !actual.includes(i))]);
-    setAviso({ texto: `Agregué: ${encontrados.join(", ")}`, tipo: "ok" });
+    setAviso({
+      texto: `Agregué: ${encontrados.join(", ")}${faltan.length ? `. Todavía no tenemos recetas con ${juntar(faltan)}.` : ""}`,
+      tipo: "ok",
+    });
   }
 
   const sugerencias = useMemo(() => {
@@ -182,6 +195,7 @@ export function FoodList() {
 
   function empezarDeNuevo() {
     setLista([]);
+    setNoTenemos([]);
     setTexto("");
     setElegida(null);
     setPantalla(1);
@@ -304,9 +318,9 @@ export function FoodList() {
         {todas.length === 0 ? (
           <>
             <h1 className="font-serif text-3xl font-semibold md:text-4xl">
-              Ups, aún no tenemos recetas con eso 😅
+              {noTenemos.length ? `Todavía no tenemos recetas con ${juntar(noTenemos)}` : "Ups, aún no tenemos recetas con eso 😅"}
             </h1>
-            <p className="mt-3 text-muted">Prueba agregando otro ingrediente.</p>
+            <p className="mt-3 text-muted">Prueba agregando otro ingrediente como pollo, arroz o huevo.</p>
             <button onClick={() => irA(1)} className={`${BOTON_SECUNDARIO} mt-8`}>
               ← Volver
             </button>
@@ -319,6 +333,12 @@ export function FoodList() {
             >
               <h1 className="font-serif text-4xl font-semibold md:text-5xl">Elige una opción</h1>
               <p className="mt-3 text-stone-600">Las recetas que mejor encajan con tu nevera.</p>
+              {noTenemos.length > 0 && (
+                <p className="pop mx-auto mt-4 max-w-xl rounded-2xl bg-white/90 px-5 py-3 text-sm font-medium text-stone-700 shadow-sm">
+                  Todavía no tenemos recetas con <strong>{juntar(noTenemos)}</strong>, pero con{" "}
+                  <strong>{juntar(lista)}</strong> puedes hacer estas:
+                </p>
+              )}
               <ul className="mt-5 flex flex-wrap justify-center gap-2">
                 {lista.map((i, n) => (
                   <li

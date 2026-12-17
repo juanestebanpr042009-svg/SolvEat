@@ -10,6 +10,7 @@ type Eventos = {
   video_abierto: { receta_id: string; receta: string };
   filtro_tiempo: { filtro: string };
   asistente_accion: { accion: string };
+  ingredientes_entendidos: { con_ia: boolean; cantidad: number; no_tenemos: number };
   plan_pro_activado: { dias_prueba: number; periodo: string };
   plan_pro_cancelado: Record<string, never>;
 };
