@@ -1369,6 +1369,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/llapingachos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "papa", detalle: "1 kg de papa pastusa o amarilla" },
       { nombre: "queso", detalle: "150 g de queso fresco o mozzarella rallado" },
@@ -1455,6 +1460,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/tacos-al-pastor.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de cerdo", detalle: "800 g de lomo o pierna de cerdo en filetes finos" },
       { nombre: "ají", detalle: "3 chiles guajillo secos (o ajíes secos)" },
