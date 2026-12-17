@@ -1,6 +1,6 @@
 # Recetario de SolvEat
 
-Las 46 recetas de SolvEat con su país, ingredientes, cantidades, pasos y consejos. Úsalas para recomendar recetas según los ingredientes de la persona y guiarla paso a paso.
+Las 62 recetas de SolvEat con su país, ingredientes, cantidades, pasos y consejos. Úsalas para recomendar recetas según los ingredientes de la persona y guiarla paso a paso.
 
 ### Arroz con pollo (🇨🇴 Colombia, colombiana, 60 min, media, 4 porciones)
 Ingredientes:
@@ -1130,3 +1130,379 @@ Consejos del chef:
 - Refrigerar las torticas antes de dorarlas es lo que evita que se desarmen.
 - Voltéalas una sola vez, cuando tengan costra dorada.
 - El achiote les da el color amarillo; si no tienes, usa una pizca de cúrcuma.
+
+### Tamales verdes de pollo (🇲🇽 México, latinoamericana, 160 min, media, 8 porciones)
+Ingredientes:
+- 4 tazas de harina de maíz para tamales (o harina de maíz precocida)
+- 200 g de mantequilla o manteca a temperatura ambiente
+- 1 cucharadita de polvo de hornear
+- 2 pechugas de pollo
+- 500 g de tomate verde (tomatillo)
+- 2 jalapeños o ajíes verdes
+- 2 dientes de ajo
+- 1/2 cebolla
+- 20 hojas secas de maíz (o de plátano)
+Pasos:
+1. Pon las hojas de maíz en un recipiente con agua caliente para que se ablanden. (30 min)
+2. Mientras tanto, cocina las pechugas en agua con la cebolla, el ajo y sal. Guarda 3 tazas del caldo y desmecha el pollo. (25 min)
+3. Hierve los tomates verdes y los ajíes hasta que cambien de color. Lícualos con sal y mezcla esta salsa con el pollo. (10 min)
+4. Bate la mantequilla con una cuchara o batidora hasta que esté blanca y esponjosa. (5 min)
+5. Agrega la harina, el polvo de hornear y 1 cucharadita de sal. Ve echando el caldo tibio poco a poco y bate hasta tener una masa suave, como crema espesa. (10 min)
+6. Escurre una hoja, úntale 2 cucharadas de masa en el centro, pon una cucharada de pollo en salsa y dobla los lados y la punta de abajo para cerrarlo.
+7. Acomoda los tamales parados en una olla vaporera (o una olla con una rejilla y agua abajo), con la parte abierta hacia arriba. Tápalos con hojas sobrantes.
+8. Cocina al vapor con la olla tapada. Revisa que no se acabe el agua y agrega más caliente si hace falta. (60 min)
+9. Apaga y deja reposar. Están listos cuando la masa se despega sola de la hoja. (10 min)
+Consejos del chef:
+- Prueba de la masa: echa una bolita en un vaso de agua. Si flota, ya está bien batida.
+- No llenes la vaporera de agua hasta los tamales: el vapor es el que los cocina.
+- Se pueden congelar y recalentar al vapor; quedan como recién hechos.
+
+### Tacos al pastor (🇲🇽 México, latinoamericana, 100 min, media, 4 porciones)
+Ingredientes:
+- 800 g de lomo o pierna de cerdo en filetes finos
+- 3 chiles guajillo secos (o ajíes secos)
+- 1/4 de piña (en trozos) y 1/2 taza de jugo de piña
+- 3 cucharadas de vinagre
+- 3 dientes de ajo
+- 1/2 cucharadita de comino
+- 1 cucharadita de orégano
+- 12 tortillas de maíz pequeñas
+- 1/2 cebolla blanca picada fina
+- 1 puñado de cilantro picado
+- 2 limones en cuartos
+- 2 cucharadas de aceite
+Pasos:
+1. Quita las semillas a los chiles y remójalos en agua caliente para que se hidraten. (15 min)
+2. Licúa los chiles con el ajo, el vinagre, el jugo de piña, el comino, el orégano y sal. Cuela la salsa.
+3. Baña los filetes de cerdo con la salsa, tápalos y déjalos marinar en la nevera. (60 min)
+4. Corta la piña en trocitos.
+5. Calienta un sartén grande a fuego alto con el aceite y dora la carne por tandas, hasta que tenga bordes tostados. (10 min)
+6. En el mismo sartén, dora los trozos de piña. (5 min)
+7. Pica la carne en trocitos pequeños.
+8. Calienta las tortillas en un sartén seco, por los dos lados. (5 min)
+9. Arma los tacos con carne, piña, cebolla y cilantro, y sírvelos con limón.
+Consejos del chef:
+- Mientras más tiempo marine la carne, más sabor tiene: si puedes, déjala desde la noche anterior.
+- Usa dos tortillas por taco, como en las taquerías, para que no se rompan.
+- La piña dorada es el toque dulce que hace único al pastor.
+
+### Elote preparado (🇲🇽 México, latinoamericana, 25 min, fácil, 4 porciones)
+Ingredientes:
+- 4 mazorcas tiernas
+- 2 cucharadas de mantequilla
+- 4 cucharadas de mayonesa
+- 1/2 taza de queso costeño o parmesano rallado
+- 1 cucharadita de ají o chile en polvo
+- 2 limones
+Pasos:
+1. Cocina las mazorcas en agua hirviendo con sal hasta que los granos estén tiernos. (15 min)
+2. Sécalas y ásalas en un sartén, plancha o parrilla, girándolas, hasta que tengan partes doradas. (5 min)
+3. Úntalas calientes con la mantequilla y luego con una capa de mayonesa.
+4. Pásalas por el queso rallado para que quede pegado por todos lados.
+5. Espolvorea el ají en polvo y exprime limón por encima justo antes de comer.
+Consejos del chef:
+- Clava un palito en la base de la mazorca: es más fácil de comer, como en la calle en México.
+- Si no te gusta el picante, cambia el ají por pimentón dulce en polvo.
+- Puedes desgranarlo y servirlo en vaso: así se llama 'esquite'.
+
+### Sopa de tortilla (🇲🇽 México, latinoamericana, 60 min, media, 4 porciones)
+Ingredientes:
+- 8 tortillas de maíz
+- 1 pechuga de pollo (para el caldo)
+- 4 tomates maduros
+- 1/2 cebolla
+- 2 dientes de ajo
+- 2 chiles pasilla o ajíes secos
+- 1 aguacate en cubos
+- 100 g de queso fresco en cubitos
+- 4 cucharadas de crema de leche
+- 1 taza de aceite para freír
+Pasos:
+1. Cocina la pechuga en 6 tazas de agua con sal. Desmecha el pollo y guarda el caldo. (25 min)
+2. Corta las tortillas en tiras finas y fríelas hasta que estén crujientes. Escúrrelas en papel. (8 min)
+3. Asa los tomates, la cebolla y el ajo en un sartén seco hasta que tengan partes negritas. (8 min)
+4. Quítales las semillas a los chiles, córtalos en aros y fríelos unos segundos en el aceite caliente. Guarda la mitad para decorar. (1 min)
+5. Licúa los tomates, la cebolla, el ajo y la otra mitad de los chiles con 1 taza del caldo.
+6. Sofríe esa salsa en una olla con una cucharada de aceite. (5 min)
+7. Agrega el resto del caldo, prueba la sal y deja hervir. (10 min)
+8. En cada plato pon tiras de tortilla, pollo, aguacate y queso. Sirve el caldo caliente encima y decora con crema y los aros de chile frito.
+Consejos del chef:
+- Pon las tiras de tortilla justo antes de servir para que lleguen crujientes a la mesa.
+- Asar los tomates hasta que se tuesten le da un sabor ahumado delicioso.
+- Los chiles fritos se queman en segundos: sácalos apenas cambien de color.
+
+### Torta tres leches (🇲🇽 México, latinoamericana, 190 min, media, 10 porciones)
+Ingredientes:
+- 1 taza de harina de trigo
+- 1 taza de azúcar
+- 5 huevos
+- 1 cucharadita de polvo de hornear
+- 1/3 de taza de leche para la torta
+- 1 cucharadita de esencia de vainilla
+- 1 lata de leche condensada (395 g)
+- 1 lata de leche evaporada (354 ml)
+- 1 taza de crema de leche
+- Canela en polvo para decorar
+Pasos:
+1. Prende el horno a 180 °C y engrasa y enharina un molde de unos 20 x 30 cm.
+2. Separa las claras de las yemas. Bate las claras hasta que estén firmes, como espuma blanca (a punto de nieve). (5 min)
+3. Agrega el azúcar poco a poco sin dejar de batir. (3 min)
+4. Añade las yemas una por una, luego la leche y la vainilla, batiendo suave.
+5. Cierne la harina con el polvo de hornear y agrégala en tres partes, mezclando con una espátula con movimientos envolventes para no bajar la espuma.
+6. Vierte la mezcla en el molde y hornea hasta que al meter un palillo salga limpio. (30 min)
+7. Deja enfriar la torta. (20 min)
+8. Mezcla en una jarra la leche condensada, la leche evaporada y la crema de leche.
+9. Pincha toda la torta con un tenedor y báñala despacio con las tres leches, hasta que las absorba.
+10. Refrigera para que se empape bien y se ponga fría. (120 min)
+11. Espolvorea canela por encima y sirve en cuadros.
+Consejos del chef:
+- Echa las leches despacio y en varias tandas: así la torta las absorbe sin desbaratarse.
+- Es mejor de un día para otro: queda más húmeda y fresquita.
+- Puedes cubrirla con crema batida o merengue para que se vea de fiesta.
+
+### Churros con chocolate (🇲🇽 México, latinoamericana, 40 min, media, 4 porciones)
+Ingredientes:
+- 1 taza de harina de trigo
+- 2 cucharadas de mantequilla
+- 1/2 taza de azúcar (1 cucharada para la masa, el resto para cubrir)
+- 1 cucharadita de canela en polvo
+- Aceite abundante para freír
+- 150 g de chocolate de mesa o chocolate para derretir
+- 2 tazas de leche
+- 1 cucharadita de maicena
+Pasos:
+1. En una olla, hierve 1 taza de agua con la mantequilla, 1 cucharada de azúcar y una pizca de sal. (3 min)
+2. Apaga el fuego, echa la harina de una sola vez y revuelve con fuerza hasta que se forme una bola que se despega de la olla. (2 min)
+3. Deja que la masa se entibie. (10 min)
+4. Mete la masa en una manga pastelera con boquilla de estrella (o una bolsa resistente con la punta cortada en forma de estrella).
+5. Calienta el aceite. Haz churros de unos 15 cm directo sobre el aceite, cortándolos con unas tijeras, y fríelos por tandas hasta que estén dorados. (12 min)
+6. Escúrrelos en papel y pásalos todavía calientes por el azúcar mezclada con la canela.
+7. Para el chocolate, calienta la leche con el chocolate troceado. Disuelve la maicena en un chorrito de leche fría, agrégala y bate hasta que espese. (8 min)
+8. Sirve los churros calientes con el chocolate espeso para untar.
+Consejos del chef:
+- No hagas los churros muy gruesos: por dentro quedan crudos.
+- El aceite no debe humear: si está muy caliente, se doran por fuera antes de cocinarse.
+- Pásalos por el azúcar en caliente, así se pega mejor.
+
+### Arroz chaufa (🇵🇪 Perú, latinoamericana, 25 min, fácil, 4 porciones)
+Ingredientes:
+- 3 tazas de arroz blanco cocido y frío (mejor del día anterior)
+- 1 pechuga de pollo en cubitos
+- 3 huevos
+- 3 tallos de cebolla larga (separa lo blanco de lo verde)
+- 4 cucharadas de salsa de soya
+- 1 cucharada de jengibre rallado
+- 2 dientes de ajo picados
+- 3 cucharadas de aceite
+Pasos:
+1. Sazona el pollo con 1 cucharada de salsa de soya y una pizca de sal.
+2. Bate los huevos con sal. En un sartén con un poco de aceite, haz una tortilla fina, sácala y córtala en tiritas. (2 min)
+3. Calienta el resto del aceite en un sartén grande o wok a fuego muy alto y dora el pollo. (6 min)
+4. Agrega el ajo, el jengibre y la parte blanca de la cebolla y saltea. (1 min)
+5. Añade el arroz frío y saltea sin parar, soltando los grumos, hasta que esté bien caliente. (4 min)
+6. Echa el resto de la salsa de soya por el borde del sartén, agrega el huevo y la parte verde de la cebolla y mezcla. (1 min)
+7. Sirve enseguida, bien caliente.
+Consejos del chef:
+- El arroz frío del día anterior es clave: el recién hecho se pega y queda aguado.
+- Fuego muy alto y sin parar de mover: así toma el sabor tostado del wok.
+- Es la mezcla de la cocina china y la peruana: en Perú se le dice 'chifa'.
+
+### Papa a la huancaína (🇵🇪 Perú, latinoamericana, 40 min, fácil, 4 porciones)
+Ingredientes:
+- 6 papas amarillas o criollas grandes
+- 3 ajíes amarillos (o 4 cucharadas de pasta de ají amarillo)
+- 200 g de queso fresco
+- 1/2 taza de leche evaporada o leche entera
+- 4 galletas de soda
+- 1 diente de ajo
+- 1/4 de taza de aceite
+- 3 huevos
+- Hojas de lechuga para servir
+Pasos:
+1. Cocina las papas con cáscara en agua con sal hasta que estén blandas. En otra olla, cocina los huevos por 10 minutos. (25 min)
+2. Mientras tanto, abre los ajíes, quítales las semillas y las venas, y hiérvelos en agua cambiándola 2 veces para quitarles el picante. (10 min)
+3. Sofríe los ajíes con el ajo en una cucharada de aceite. (3 min)
+4. Licúa los ajíes, el ajo, el queso, la leche, las galletas, el resto del aceite y sal, hasta tener una crema lisa y espesa.
+5. Pela las papas y los huevos. Corta las papas en rodajas gruesas y los huevos en mitades.
+6. Sirve las papas sobre hojas de lechuga, báñalas con la salsa huancaína y pon el huevo encima.
+Consejos del chef:
+- Las galletas son las que le dan cuerpo a la salsa: si queda líquida, agrega una más.
+- Sirve las papas tibias o frías, nunca muy calientes, para que la salsa no se corte.
+- La salsa que sobre es perfecta para untar con papas fritas o pasta.
+
+### Anticuchos (🇵🇪 Perú, latinoamericana, 100 min, media, 4 porciones)
+Ingredientes:
+- 800 g de corazón de res (o lomo de res) en cubos de 3 cm
+- 3 cucharadas de pasta de ají panca (o ají rojo seco licuado)
+- 1/2 taza de vinagre
+- 4 dientes de ajo machacados
+- 1 cucharadita de comino
+- 1 cucharadita de orégano
+- 3 cucharadas de aceite
+- 4 papas
+- 2 mazorcas
+Pasos:
+1. Limpia el corazón quitándole la grasa y los nervios, y córtalo en cubos.
+2. Mezcla el ají, el vinagre, el ajo, el comino, el orégano, el aceite y sal. Baña la carne con esta marinada y déjala en la nevera. Mientras tanto, remoja los palitos de pincho en agua. (60 min)
+3. Cocina las papas y las mazorcas en agua con sal hasta que estén blandas. (25 min)
+4. Ensarta 3 o 4 trozos de carne en cada palito. Guarda la marinada.
+5. Asa los anticuchos en parrilla o plancha a fuego alto, unos 3 minutos por lado, pintándolos con la marinada. (6 min)
+6. Sirve con las papas en rodajas doradas en la plancha y la mazorca en ruedas.
+Consejos del chef:
+- Remojar los palitos evita que se quemen en la parrilla.
+- No los cocines de más: el corazón se pone duro si pasa del término medio.
+- Si no te animas con el corazón, con lomo de res quedan igual de ricos.
+
+### Chivito (🇺🇾 Uruguay, latinoamericana, 30 min, fácil, 4 porciones)
+Ingredientes:
+- 4 filetes finos de lomo de res
+- 4 panes grandes de hamburguesa
+- 4 tajadas de jamón
+- 4 tajadas de queso mozzarella
+- 4 huevos
+- 8 tiras de tocineta
+- 1 tomate en rodajas
+- 4 hojas de lechuga
+- 4 cucharadas de mayonesa
+- Pimienta al gusto
+Pasos:
+1. Lava la lechuga y corta el tomate en rodajas.
+2. Fríe la tocineta en un sartén hasta que esté crujiente. (5 min)
+3. En la grasa que soltó, fríe los huevos. (4 min)
+4. Sazona los filetes con sal y pimienta y cocínalos en una plancha bien caliente, unos 2 minutos por lado. (8 min)
+5. Pon encima de cada filete una tajada de jamón y una de queso, tapa el sartén y deja que el queso se derrita. (1 min)
+6. Abre los panes y tuéstalos en la plancha. (2 min)
+7. Arma el chivito: mayonesa en el pan, lechuga, tomate, la carne con jamón y queso, la tocineta y el huevo frito. Tapa y sirve.
+Consejos del chef:
+- Los filetes deben ser muy finos para que se cocinen rápido y queden tiernos.
+- En Uruguay se sirve con papas fritas y ensalada rusa al lado.
+- Para comerlo fácil, atraviésalo con un palillo largo de lado a lado.
+
+### Alfajores de maicena (🇦🇷 Argentina, latinoamericana, 75 min, fácil, 8 porciones)
+Ingredientes:
+- 300 g de maicena
+- 200 g de harina de trigo
+- 200 g de mantequilla a temperatura ambiente
+- 150 g de azúcar
+- 3 yemas de huevo
+- 2 cucharaditas de polvo de hornear
+- 1 cucharadita de esencia de vainilla
+- La ralladura de 1 limón
+- 400 g de arequipe (dulce de leche)
+- 1/2 taza de coco rallado
+Pasos:
+1. Bate la mantequilla con el azúcar hasta que esté cremosa y clarita. (5 min)
+2. Agrega las yemas una por una, la vainilla y la ralladura de limón.
+3. Cierne la maicena, la harina y el polvo de hornear e intégralos a la mezcla, sin amasar mucho, solo hasta formar una masa.
+4. Envuelve la masa en plástico y refrigérala. (30 min)
+5. Prende el horno a 170 °C. Estira la masa hasta medio centímetro de grosor y corta círculos de unos 5 cm.
+6. Ponlos en una bandeja con papel y hornéalos sin que se doren: deben quedar blancos por encima. (10 min)
+7. Déjalos enfriar por completo (recién salidos se rompen). (20 min)
+8. Une las tapitas de dos en dos con una cucharadita de arequipe y pasa el borde por el coco rallado.
+Consejos del chef:
+- No amases de más: la masa de maicena tiene que quedar arenosa para que se deshagan en la boca.
+- Sácalos del horno cuando estén apenas firmes, aunque parezcan crudos.
+- Guárdalos en un recipiente cerrado: al día siguiente quedan todavía más suaves.
+
+### Arroz con leche (🇨🇴 Colombia, colombiana, 60 min, fácil, 6 porciones)
+Ingredientes:
+- 1 taza de arroz blanco
+- 4 tazas de leche (1 litro)
+- 1/2 lata de leche condensada
+- 1/4 de taza de azúcar
+- 2 astillas de canela, y canela en polvo para decorar
+- 3 clavos de olor
+- 1/4 de taza de uvas pasas
+- 1 cucharada de mantequilla
+Pasos:
+1. Lava el arroz y ponlo en una olla con 2 tazas de agua, las astillas de canela y los clavos. Cocina hasta que el arroz absorba casi toda el agua. (15 min)
+2. Agrega la leche y cocina a fuego bajo, revolviendo seguido para que no se pegue, hasta que el arroz esté blandito y la mezcla espese. (30 min)
+3. Añade la leche condensada, el azúcar y las uvas pasas, y sigue revolviendo. (10 min)
+4. Agrega la mantequilla, apaga el fuego y deja reposar. Saca la canela y los clavos. (5 min)
+5. Sírvelo frío o tibio, con canela en polvo por encima.
+Consejos del chef:
+- Al enfriarse espesa mucho: apágalo cuando todavía se vea un poco líquido.
+- Revuelve siempre desde el fondo con cuchara de palo para que no se pegue.
+- Si te gusta más cremoso, agrega un chorrito de leche al servirlo.
+
+### Buñuelos (🇨🇴 Colombia, colombiana, 30 min, media, 6 porciones)
+Ingredientes:
+- 2 tazas de queso costeño rallado fino (250 g)
+- 1/2 taza de almidón de yuca
+- 1/4 de taza de maicena
+- 1 huevo
+- 2 cucharadas de azúcar
+- 1/2 cucharadita de polvo de hornear
+- 2 o 3 cucharadas de leche
+- Aceite abundante para freír
+Pasos:
+1. Ralla el queso lo más fino que puedas (o aplástalo con un tenedor hasta que parezca arena).
+2. Mezcla el queso con el almidón, la maicena, el azúcar y el polvo de hornear.
+3. Agrega el huevo y amasa. Añade la leche de a poquitos hasta tener una masa suave que no se pegue a las manos. (5 min)
+4. Forma bolitas de unos 4 cm, bien lisas y sin grietas.
+5. Pon las bolitas en el aceite tibio (no muy caliente), sin tocarlas. Ellas solas se voltean cuando están listas por un lado. Cuando estén infladas, sube un poco el fuego para dorarlas. (15 min)
+6. Sácalos a un papel de cocina y sírvelos calientes. Salen unos 15.
+Consejos del chef:
+- El aceite tibio es el secreto: si está muy caliente, se doran por fuera y se revientan.
+- Si tienen grietas, se abren al freír: alísalas bien con las manos.
+- En Navidad no pueden faltar, junto a la natilla.
+
+### Arepa de huevo (🇨🇴 Colombia, colombiana, 30 min, media, 4 porciones)
+Ingredientes:
+- 2 tazas de harina de maíz precocida amarilla
+- 4 huevos
+- Aceite abundante para freír
+Pasos:
+1. Mezcla la harina con 2 tazas de agua tibia y 1 cucharadita de sal. Amasa hasta que esté suave. (3 min)
+2. Deja reposar la masa tapada. (5 min)
+3. Haz 4 bolas y aplánalas en discos delgados, de medio centímetro.
+4. Fríe cada arepa en aceite caliente hasta que se infle y se dore un poco. (3 min)
+5. Sácala, déjala escurrir y ábrele con un cuchillo un bolsillo por un lado, con cuidado de no romperla.
+6. Rompe un huevo en una taza, échale sal y mételo con cuidado dentro del bolsillo.
+7. Cierra la abertura con un poquito de masa cruda, presionando.
+8. Vuelve a freírla hasta que el huevo se cocine por dentro y la arepa quede crujiente. (4 min)
+9. Escúrrela en papel de cocina y sírvela caliente.
+Consejos del chef:
+- Que la masa quede delgada: así se infla bien y se forma el bolsillo.
+- Echar el huevo primero en una taza hace mucho más fácil meterlo sin regarlo.
+- Es la reina de los fritos de la costa Caribe: en Luruaco tiene hasta su propio festival.
+
+### Tequeños (🇻🇪 Venezuela, latinoamericana, 40 min, media, 4 porciones)
+Ingredientes:
+- 2 tazas de harina de trigo
+- 3 cucharadas de mantequilla fría
+- 1 huevo
+- 1 cucharada de azúcar
+- 300 g de queso blanco duro o queso costeño
+- Aceite abundante para freír
+Pasos:
+1. Mezcla la harina con el azúcar y 1 cucharadita de sal. Agrega la mantequilla fría en trocitos y el huevo, y ve echando agua fría de a poquitos (más o menos 1/2 taza) mientras amasas hasta tener una masa lisa. (5 min)
+2. Tápala y déjala reposar. (15 min)
+3. Corta el queso en bastones de 1 cm de grueso y 8 cm de largo.
+4. Estira la masa muy fina y córtala en tiras de 1,5 cm de ancho.
+5. Enrolla una tira en espiral alrededor de cada bastón de queso, sin dejar huecos y cubriendo las puntas para que el queso no se salga.
+6. Fríe los tequeños por tandas en aceite caliente hasta que estén dorados. (10 min)
+7. Sácalos a un papel y sírvelos enseguida. Salen unos 20.
+Consejos del chef:
+- Cubre muy bien las puntas: si el queso encuentra un hueco, se escapa al freír.
+- Puedes congelarlos crudos y freírlos sin descongelar cuando tengas antojo.
+- Son el pasabocas número uno de las fiestas en Venezuela.
+
+### Cachapas (🇻🇪 Venezuela, latinoamericana, 30 min, fácil, 4 porciones)
+Ingredientes:
+- 4 mazorcas tiernas (unas 3 tazas de granos)
+- 3 cucharadas de harina de maíz precocida
+- 2 cucharadas de azúcar
+- 1/4 de taza de leche
+- 2 cucharadas de mantequilla
+- 250 g de queso de mano, quesillo o mozzarella en tajadas
+Pasos:
+1. Desgrana las mazorcas con un cuchillo, de arriba hacia abajo.
+2. Licúa los granos con la leche, el azúcar, la harina y 1/2 cucharadita de sal, hasta tener una mezcla espesa con algunos trocitos.
+3. Calienta un sartén a fuego medio con un poco de mantequilla y vierte un cucharón de mezcla, extendiéndola como un pancake grueso.
+4. Cocina unos 3 minutos por lado, hasta que esté dorada. Repite con el resto de la mezcla. (18 min)
+5. Pon tajadas de queso sobre la mitad de cada cachapa caliente y dóblala para que el queso se derrita. Sirve con mantequilla por encima.
+Consejos del chef:
+- Voltéala solo cuando los bordes se vean secos, o se rompe.
+- Si las mazorcas no son muy tiernas, agrega un poquito más de leche al licuar.
+- El contraste del maíz dulce con el queso salado es lo que la hace irresistible.
