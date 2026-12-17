@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Paso, Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
+import { contar } from "@/lib/metricas";
 
 const { principal, secundario } = producto.colores;
 
@@ -25,7 +26,10 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
   const siguiente = () => {
     setAtras(false);
     if (n + 1 < total) setN(n + 1);
-    else setTerminado(true);
+    else {
+      contar("receta_terminada", { receta_id: receta.id, receta: receta.nombre });
+      setTerminado(true);
+    }
   };
 
   return (

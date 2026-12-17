@@ -6,6 +6,7 @@ import { producto } from "@/content/producto";
 import { FotoReceta, CreditoFoto } from "@/components/FotoReceta";
 import { Microfono } from "./Microfono";
 import { ModoCocina } from "./ModoCocina";
+import { contar } from "@/lib/metricas";
 import { BotonFavorita } from "./BotonFavorita";
 
 const { principal, secundario } = producto.colores;
@@ -114,6 +115,7 @@ export function FoodList() {
     if (receta) {
       setElegida({ receta, tengo: [], falta: receta.ingredientes.map((i) => i.nombre) });
       setPantalla(3);
+      contar("receta_abierta", { receta_id: receta.id, receta: receta.nombre, desde: "enlace" });
     }
   }, []);
 
@@ -242,7 +244,14 @@ export function FoodList() {
         </ul>
 
         <button
-          onClick={() => irA(2)}
+          onClick={() => {
+            contar("recetas_buscadas", {
+              cantidad_ingredientes: lista.length,
+              ingredientes: lista,
+              resultados: resultados.length,
+            });
+            irA(2);
+          }}
           disabled={lista.length === 0}
           className={`${BOTON} mt-6 text-white hover:opacity-90`}
           style={{ background: principal }}
@@ -294,6 +303,7 @@ export function FoodList() {
                   <button
                     onClick={() => {
                       setElegida(r);
+                      contar("receta_abierta", { receta_id: r.receta.id, receta: r.receta.nombre, desde: "resultados" });
                       irA(3);
                     }}
                     className={`group flex h-full w-full flex-col overflow-hidden text-left transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(255,122,0,0.18)] ${TARJETA}`}
@@ -408,7 +418,10 @@ export function FoodList() {
 
         <section>
           <button
-            onClick={() => setCocinando(true)}
+            onClick={() => {
+              contar("modo_cocina_iniciado", { receta_id: receta.id, receta: receta.nombre });
+              setCocinando(true);
+            }}
             className="boton-vivo mb-8 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.3)] hover:shadow-[0_16px_40px_rgba(255,122,0,0.45)]"
             style={{ background: principal }}
           >
