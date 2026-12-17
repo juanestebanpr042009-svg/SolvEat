@@ -84,8 +84,8 @@ export const recetas: Receta[] = [
     especial: false,
     porciones: 2,
     foto: {
-      archivo: "/fotos/bandeja-paisa-carta.jpg",
-      autor: "Carta SolvEat",
+      archivo: "/fotos/bandeja-paisa-gemini.jpg",
+      autor: "SolvEat con Gemini",
       licencia: "Imagen creada con IA",
     },
     ingredientes: [
