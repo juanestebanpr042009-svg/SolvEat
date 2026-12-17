@@ -955,6 +955,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/ropa-vieja.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de res", detalle: "1 kg de falda de res" },
       { nombre: "cebolla", detalle: "2 cebollas (media para cocinar la carne y el resto en tiras)" },
@@ -991,6 +996,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/moros-y-cristianos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "arroz", detalle: "2 tazas de arroz blanco crudo, lavado" },
       { nombre: "frijol", detalle: "2 tazas de frijoles negros cocidos, con 1 taza de su caldo" },
@@ -1026,6 +1036,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/mofongo.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "plátano verde", detalle: "3 plátanos verdes" },
       { nombre: "ajo", detalle: "4 dientes de ajo" },
@@ -1059,6 +1074,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/feijoada.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "frijol", detalle: "500 g de frijoles negros secos, remojados desde la noche anterior" },
       { nombre: "carne de cerdo", detalle: "500 g de costilla de cerdo en trozos" },
@@ -1094,6 +1114,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/coxinha.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "1 pechuga grande de pollo (500 g)" },
       { nombre: "cebolla", detalle: "1 cebolla picada" },
@@ -1132,6 +1157,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/pastel-de-choclo.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "mazorca", detalle: "6 mazorcas tiernas (choclo)" },
       { nombre: "carne molida", detalle: "500 g de carne molida de res" },
