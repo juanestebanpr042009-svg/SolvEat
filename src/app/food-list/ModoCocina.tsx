@@ -5,6 +5,7 @@ import type { Paso, Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
 import { contar } from "@/lib/metricas";
 import { Icono } from "@/components/Iconos";
+import { enPantalla, escucharAsistente } from "@/lib/asistente";
 
 const { principal, secundario } = producto.colores;
 
@@ -32,6 +33,32 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
       setTerminado(true);
     }
   };
+
+  // "Listo" por voz: el asistente pasa al siguiente paso
+  const siguienteRef = useRef(siguiente);
+  useEffect(() => {
+    siguienteRef.current = siguiente;
+  });
+  useEffect(
+    () =>
+      escucharAsistente((orden) => {
+        if (orden.tipo === "siguiente") siguienteRef.current();
+      }),
+    [],
+  );
+
+  // Le contamos al asistente en qué paso vas
+  useEffect(() => {
+    enPantalla.paso = n;
+    enPantalla.terminado = terminado;
+  }, [n, terminado]);
+  useEffect(
+    () => () => {
+      enPantalla.paso = 0;
+      enPantalla.terminado = false;
+    },
+    [],
+  );
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white" role="dialog" aria-label={`Modo cocina: ${receta.nombre}`}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { recetas, type Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
 import { FotoReceta, CreditoFoto } from "@/components/FotoReceta";
@@ -9,20 +9,22 @@ import { ModoCocina } from "./ModoCocina";
 import { contar } from "@/lib/metricas";
 import { BotonFavorita } from "./BotonFavorita";
 import { Icono } from "@/components/Iconos";
+import {
+  FILTROS,
+  buscarRecetas,
+  ingredientesEnTexto,
+  normalizar,
+  todosLosIngredientes,
+  type FiltroTiempo,
+  type Resultado,
+} from "@/lib/recetario";
+import { enPantalla, escucharAsistente, tomarPendientes, type Orden } from "@/lib/asistente";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
   "boton-vivo rounded-full px-7 py-3 text-base font-bold disabled:cursor-not-allowed disabled:opacity-40";
 const BOTON_SECUNDARIO = `${BOTON} border border-border bg-white text-foreground hover:bg-stone-50`;
 const TARJETA = "rounded-2xl border border-border bg-white shadow-[0_8px_30px_rgba(28,25,23,0.06)]";
-
-// "Limón" y "limon" cuentan igual
-const normalizar = (t: string) =>
-  t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
-
-const todosLosIngredientes = Array.from(
-  new Set(recetas.flatMap((r) => r.ingredientes.map((i) => i.nombre))),
-).sort((a, b) => a.localeCompare(b, "es"));
 
 const COLOR_CATEGORIA: Record<Receta["categoria"], string> = {
   Colombiana: secundario,
@@ -34,53 +36,6 @@ const COLOR_CATEGORIA: Record<Receta["categoria"], string> = {
 // Busca la receta en YouTube (no inventamos links de videos).
 const linkVideo = (r: Receta) =>
   `https://www.youtube.com/results?search_query=${encodeURIComponent(`receta ${r.nombre}`).replace(/%20/g, "+")}`;
-
-// Busca en lo que dijo la persona los ingredientes del recetario.
-// Acepta plurales ("tomates", "limones") y nombres de dos palabras ("carne molida").
-function ingredientesEnTexto(texto: string): string[] {
-  let dicho = ` ${normalizar(texto).replace(/[^a-z0-9ñ ]+/g, " ")} `;
-  const encontrados: { ing: string; pos: number }[] = [];
-  const porLargo = [...todosLosIngredientes].sort((a, b) => b.length - a.length);
-  for (const ing of porLargo) {
-    const base = normalizar(ing).replace(/[.*+?^${}()|[\]\\]/g, "");
-    const patron = new RegExp(`\\s${base.split(" ").map((p) => `${p}(?:es|s)?`).join("\\s+")}\\s`);
-    const pos = dicho.search(patron);
-    if (pos >= 0) {
-      encontrados.push({ ing, pos });
-      // Se tapa con espacios (mismo largo) para no contar dos veces y no mover las posiciones
-      dicho = dicho.replace(patron, (m) => " ".repeat(m.length));
-    }
-  }
-  return encontrados.sort((a, b) => a.pos - b.pos).map((e) => e.ing);
-}
-
-type Resultado = { receta: Receta; tengo: string[]; falta: string[] };
-
-// Filtros de tiempo para los resultados
-const FILTROS = [
-  { id: "todas", icono: "rayo" as const, nombre: "Todas", cabe: () => true },
-  { id: "20", icono: "reloj" as const, nombre: "Hasta 20 min", cabe: (r: Receta) => r.tiempoMin <= 20 },
-  { id: "40", icono: "sarten" as const, nombre: "Hasta 40 min", cabe: (r: Receta) => r.tiempoMin <= 40 },
-  { id: "60", icono: "reloj" as const, nombre: "Hasta 1 hora", cabe: (r: Receta) => r.tiempoMin <= 60 },
-  { id: "especiales", icono: "estrella" as const, nombre: "Especiales (+1 hora)", cabe: (r: Receta) => r.tiempoMin > 60 },
-] as const;
-type FiltroTiempo = (typeof FILTROS)[number]["id"];
-
-function buscarRecetas(lista: string[], filtro: FiltroTiempo = "todas"): Resultado[] {
-  const mios = new Set(lista.map(normalizar));
-  const cabe = FILTROS.find((f) => f.id === filtro)!.cabe;
-  return recetas
-    .filter((receta) => cabe(receta))
-    .map((receta) => {
-      const nombres = receta.ingredientes.map((i) => i.nombre);
-      const tengo = nombres.filter((n) => mios.has(normalizar(n)));
-      const falta = nombres.filter((n) => !mios.has(normalizar(n)));
-      return { receta, tengo, falta };
-    })
-    .filter((r) => r.tengo.length > 0)
-    .sort((a, b) => b.tengo.length - a.tengo.length || a.falta.length - b.falta.length)
-    .slice(0, 3);
-}
 
 function Etiquetas({ receta }: { receta: Receta }) {
   return (
@@ -138,6 +93,63 @@ export function FoodList() {
       contar("receta_abierta", { receta_id: receta.id, receta: receta.nombre, desde: "enlace" });
     }
   }, []);
+
+  // Lo último de la lista, para las órdenes del asistente de voz
+  const listaRef = useRef(lista);
+  useEffect(() => {
+    listaRef.current = lista;
+  }, [lista]);
+
+  // El asistente de voz puede poner ingredientes, abrir una receta y empezar a cocinar
+  useEffect(() => {
+    function cumplir(orden: Orden) {
+      if (orden.tipo === "ingredientes") {
+        setLista(orden.lista);
+        setFiltro("todas");
+        setElegida(null);
+        setCocinando(false);
+        setTexto("");
+        setAviso(null);
+        setPantalla(2);
+        window.scrollTo({ top: 0 });
+      } else if (orden.tipo === "receta") {
+        const receta = recetas.find((r) => r.id === orden.id);
+        if (!receta) return;
+        const mios = new Set(listaRef.current.map(normalizar));
+        const nombres = receta.ingredientes.map((i) => i.nombre);
+        setElegida({
+          receta,
+          tengo: nombres.filter((n) => mios.has(normalizar(n))),
+          falta: nombres.filter((n) => !mios.has(normalizar(n))),
+        });
+        setCocinando(false);
+        setPantalla(3);
+        window.scrollTo({ top: 0 });
+        contar("receta_abierta", { receta_id: receta.id, receta: receta.nombre, desde: "asistente" });
+      } else if (orden.tipo === "cocinar") {
+        const receta = recetas.find((r) => r.id === enPantalla.recetaId);
+        if (!receta) return;
+        contar("modo_cocina_iniciado", { receta_id: receta.id, receta: receta.nombre });
+        setCocinando(true);
+      }
+    }
+    const dejar = escucharAsistente(cumplir);
+    tomarPendientes().forEach(cumplir);
+    return dejar;
+  }, []);
+
+  // Le contamos al asistente qué receta se está viendo
+  useEffect(() => {
+    enPantalla.recetaId = pantalla === 3 && elegida ? elegida.receta.id : null;
+    enPantalla.cocinando = cocinando;
+  }, [pantalla, elegida, cocinando]);
+  useEffect(
+    () => () => {
+      enPantalla.recetaId = null;
+      enPantalla.cocinando = false;
+    },
+    [],
+  );
 
   function agregarPorVoz(dicho: string) {
     const encontrados = ingredientesEnTexto(dicho);
