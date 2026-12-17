@@ -4,7 +4,8 @@ import { createElement, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { producto } from "@/content/producto";
 import { recetas, type Receta } from "@/content/ejemplo";
-import { buscarRecetas, ingredientesEnTexto, recetaPorNombre } from "@/lib/recetario";
+import { buscarRecetas, recetaPorNombre } from "@/lib/recetario";
+import { entender, juntar } from "@/lib/entender-cliente";
 import { enPantalla, enviarOrden, type Orden } from "@/lib/asistente";
 import { contar } from "@/lib/metricas";
 import { Icono } from "@/components/Iconos";
@@ -71,14 +72,16 @@ export function AgenteVoz() {
     const herramientas = {
       poner_ingredientes: async (parametros: Parametros) => {
         contar("asistente_accion", { accion: "poner_ingredientes" });
-        const encontrados = ingredientesEnTexto(leer(parametros, "ingredientes"));
+        // Una IA entiende lo que dijo (o la búsqueda de siempre si falla)
+        const { tengo: encontrados, noTenemos } = await entender(leer(parametros, "ingredientes"));
+        const faltan = noTenemos.length ? `Todavía no tenemos recetas con ${juntar(noTenemos)}. ` : "";
         if (encontrados.length === 0) {
-          return "No encontré esos ingredientes en el recetario de SolvEat. Pídele que diga otros, por ejemplo pollo, arroz, huevo, tomate o cebolla.";
+          return `${faltan}No encontré esos ingredientes en el recetario de SolvEat. Pídele que diga otros, por ejemplo pollo, arroz, huevo, tomate o cebolla.`;
         }
-        mandar({ tipo: "ingredientes", lista: encontrados });
+        mandar({ tipo: "ingredientes", lista: encontrados, noTenemos });
         const resultados = buscarRecetas(encontrados);
         if (resultados.length === 0) {
-          return `Puse en pantalla: ${lista(encontrados)}. Pero no hay recetas con esos ingredientes. Pídele que agregue otro ingrediente común.`;
+          return `${faltan}Puse en pantalla: ${lista(encontrados)}. Pero no hay recetas con esos ingredientes. Pídele que agregue otro ingrediente común.`;
         }
         const opciones = resultados
           .map(
@@ -86,7 +89,10 @@ export function AgenteVoz() {
               `${i + 1}. ${r.receta.nombre} (${r.receta.pais.replace(/^\S+\s+/, "")}, ${r.receta.tiempoMin} minutos). Tiene: ${lista(r.tengo)}. Le falta: ${lista(r.falta)}.`,
           )
           .join(" ");
-        return `Puse en pantalla los ingredientes (${lista(encontrados)}) y ahora se ven estas recetas: ${opciones} Dile las opciones y pregúntale cuál quiere.`;
+        const aviso = noTenemos.length
+          ? `Primero dile: "Todavía no tenemos recetas con ${juntar(noTenemos)}, pero con lo demás puedes hacer esto". `
+          : "";
+        return `${aviso}Puse en pantalla los ingredientes (${lista(encontrados)}) y ahora se ven estas recetas: ${opciones} Dile las opciones y pregúntale cuál quiere.`;
       },
 
       abrir_receta: async (parametros: Parametros) => {

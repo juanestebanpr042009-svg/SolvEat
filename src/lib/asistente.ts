@@ -3,7 +3,7 @@
 // También guardamos qué se está viendo, para que el asistente sepa en qué paso vas.
 
 export type Orden =
-  | { tipo: "ingredientes"; lista: string[] }
+  | { tipo: "ingredientes"; lista: string[]; noTenemos?: string[] }
   | { tipo: "receta"; id: string }
   | { tipo: "cocinar" }
   | { tipo: "siguiente" };
