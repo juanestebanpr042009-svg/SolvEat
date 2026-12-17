@@ -1,8 +1,8 @@
 # Recetario de SolvEat
 
-Las 12 recetas de SolvEat con sus ingredientes, cantidades, pasos y consejos. Úsalas para recomendar recetas según los ingredientes de la persona y guiarla paso a paso.
+Las 29 recetas de SolvEat con su país, ingredientes, cantidades, pasos y consejos. Úsalas para recomendar recetas según los ingredientes de la persona y guiarla paso a paso.
 
-### Arroz con pollo (colombiana, 60 min, media, 4 porciones)
+### Arroz con pollo (🇨🇴 Colombia, colombiana, 60 min, media, 4 porciones)
 Ingredientes:
 - 500 g de pechuga de pollo
 - 2 tazas (400 g) de arroz blanco
@@ -28,7 +28,7 @@ Consejos del chef:
 - No revuelvas el arroz después de tapar: así queda suelto y no se pone pegajoso.
 - Un toque de color: agrega 1/2 cucharadita de color (achiote) al sofrito.
 
-### Bandeja paisa sencilla (colombiana, 45 min, media, 2 porciones)
+### Bandeja paisa sencilla (🇨🇴 Colombia, colombiana, 45 min, media, 2 porciones)
 Ingredientes:
 - 2 tazas (400 g) de frijol rojo cocido con su caldo
 - 2 tazas (300 g) de arroz blanco cocido
@@ -54,7 +54,7 @@ Consejos del chef:
 - Mientras más negra esté la cáscara del plátano, más dulces quedan las tajadas.
 - Sirve todo bien caliente; arma la bandeja justo al final.
 
-### Sudado de pollo (colombiana, 60 min, fácil, 4 porciones)
+### Sudado de pollo (🇨🇴 Colombia, colombiana, 60 min, fácil, 4 porciones)
 Ingredientes:
 - 1 kg de pollo en presas (pierna y contramuslo)
 - 4 papas pastusas medianas (600 g)
@@ -80,7 +80,7 @@ Consejos del chef:
 - Si la salsa quedó muy líquida, aplasta un par de trozos de papa dentro de la olla para espesarla.
 - Queda aún más rico al día siguiente: los sabores se mezclan.
 
-### Arepas rellenas de pollo y queso (colombiana, 25 min, fácil, 4 porciones)
+### Arepas rellenas de pollo y queso (🇨🇴 Colombia, colombiana, 25 min, fácil, 4 porciones)
 Ingredientes:
 - 4 arepas blancas medianas
 - 250 g de pechuga cocida y desmechada
@@ -103,7 +103,7 @@ Consejos del chef:
 - Tapar la sartén al final ayuda a que el queso se derrita rápido.
 - Sirve con un poquito de aguacate o hogao para darle frescura.
 
-### Pasta carbonara (internacional, 30 min, media, 2 porciones)
+### Pasta carbonara (🇮🇹 Italia, internacional, 30 min, media, 2 porciones)
 Ingredientes:
 - 200 g de espagueti
 - 2 yemas y 1 huevo entero
@@ -125,7 +125,7 @@ Consejos del chef:
 - El agua de la pasta tiene almidón y es el secreto para que la salsa quede cremosa.
 - La carbonara original no lleva crema de leche: la cremosidad sale del huevo y el queso.
 
-### Pollo teriyaki con arroz (internacional, 25 min, fácil, 2 porciones)
+### Pollo teriyaki con arroz (🇯🇵 Japón, internacional, 25 min, fácil, 2 porciones)
 Ingredientes:
 - 400 g de pechuga de pollo en cubos de 3 cm
 - 4 cucharadas (60 ml) de salsa de soya
@@ -149,7 +149,7 @@ Consejos del chef:
 - No llenes demasiado la sartén: si hay mucho pollo, dóralo en dos tandas.
 - Acompaña con brócoli al vapor para un plato más completo.
 
-### Tacos de carne (internacional, 25 min, fácil, 3 porciones)
+### Tacos de carne (🇲🇽 México, internacional, 25 min, fácil, 3 porciones)
 Ingredientes:
 - 6 tortillas de maíz pequeñas
 - 400 g de carne molida de res
@@ -174,7 +174,7 @@ Consejos del chef:
 - Deja que la carne se dore sin moverla mucho: así toma más sabor.
 - El limón en el aguacate evita que se ponga negro.
 
-### Lasaña de pollo (internacional, 60 min, media, 6 porciones)
+### Lasaña de pollo (🇮🇹 Italia, internacional, 60 min, media, 6 porciones)
 Ingredientes:
 - 12 láminas de lasaña precocida (250 g)
 - 500 g de pechuga cocida y desmechada
@@ -201,7 +201,7 @@ Consejos del chef:
 - Si la salsa blanca hace grumos, bátela con un batidor de mano y desaparecen.
 - Reposar 5 minutos es clave: si la cortas de una, se desarma.
 
-### Shakshuka (internacional, 35 min, fácil, 2 porciones)
+### Shakshuka (🇹🇳 Túnez, internacional, 35 min, fácil, 2 porciones)
 Ingredientes:
 - 4 huevos
 - 4 tomates maduros (600 g) picados
@@ -226,7 +226,7 @@ Consejos del chef:
 - La salsa debe estar espesa antes de los huevos; si está aguada, los huevos se esparcen.
 - Un poco de queso campesino desmoronado encima le queda delicioso.
 
-### Bowl de quinoa con aguacate (ligera, 30 min, fácil, 2 porciones)
+### Bowl de quinoa con aguacate (🇺🇸 Estados Unidos, ligera, 30 min, fácil, 2 porciones)
 Ingredientes:
 - 1 taza (180 g) de quinoa
 - 1 aguacate grande
@@ -250,7 +250,7 @@ Consejos del chef:
 - Dorar los garbanzos los vuelve crocantes y les da mucho más sabor.
 - Si lo vas a llevar al colegio o al trabajo, lleva el aderezo aparte.
 
-### Ensalada César con pollo (ligera, 25 min, fácil, 2 porciones)
+### Ensalada César con pollo (🇲🇽 México, ligera, 25 min, fácil, 2 porciones)
 Ingredientes:
 - 1 lechuga romana grande (400 g)
 - 1 pechuga de pollo (300 g)
@@ -276,7 +276,7 @@ Consejos del chef:
 - Reposar el pollo 3 minutos hace que quede jugoso al cortarlo.
 - Mezcla el aderezo justo antes de servir para que la lechuga siga crocante.
 
-### Ajiaco santafereño (colombiana, 90 min, media, especial, 6 porciones)
+### Ajiaco santafereño (🇨🇴 Colombia, colombiana, 90 min, media, 6 porciones)
 Ingredientes:
 - 1 kg de pechuga de pollo con hueso
 - 1,5 kg de papa: 500 g criolla, 500 g pastusa y 500 g sabanera
@@ -302,3 +302,424 @@ Consejos del chef:
 - Las papas sabanera y pastusa se deshacen y son las que le dan lo espeso al ajiaco.
 - La papa criolla va al final para que quede entera y amarillita.
 - Las guascas son el sabor secreto del ajiaco: no las cambies por otra hierba.
+
+### Ceviche peruano (🇵🇪 Perú, latinoamericana, 40 min, media, 4 porciones)
+Ingredientes:
+- 500 g de pescado blanco fresco (corvina, tilapia o merluza)
+- 10 limones jugosos
+- 1 cebolla morada grande
+- 1 ají amarillo o ají limo (o 1/2 si no te gusta el picante)
+- 1 diente de ajo rallado
+- 1 puñado de cilantro picado
+- 1 batata (camote) mediana
+- 1 mazorca
+Pasos:
+1. Pon a hervir la batata entera con cáscara y la mazorca en agua con sal hasta que estén blandas. (25 min)
+2. Mientras tanto, seca el pescado con papel de cocina y córtalo en cubos de unos 2 cm. Guárdalo en la nevera mientras preparas lo demás. (5 min)
+3. Corta la cebolla en plumas muy finas y déjala en agua con hielo para que pierda lo fuerte. (5 min)
+4. Quita las semillas y las venas del ají y pícalo muy fino. Pica también el cilantro.
+5. Exprime los limones a mano, sin apretar hasta el final, para que el jugo no salga amargo.
+6. En un bol de vidrio, sazona el pescado con sal, el ajo rallado y el ají. Mezcla con cuidado un minuto.
+7. Agrega el jugo de limón hasta cubrir el pescado, revuelve y deja que se 'cocine' en el limón. (3 min)
+8. Escurre la cebolla, agrégala con el cilantro y prueba la sal.
+9. Pela la batata, córtala en rodajas y desgrana o corta la mazorca en ruedas.
+10. Sirve el ceviche de inmediato, con su jugo (la 'leche de tigre'), la batata y la mazorca al lado.
+Consejos del chef:
+- El pescado debe estar muy fresco y frío: el truco es mantenerlo en la nevera hasta el último momento.
+- No lo dejes mucho tiempo en el limón: con 2 o 3 minutos queda jugoso por dentro.
+- El jugo que sobra se llama leche de tigre: sírvelo en un vasito, ¡es lo mejor!
+
+### Lomo saltado (🇵🇪 Perú, latinoamericana, 40 min, media, 4 porciones)
+Ingredientes:
+- 500 g de lomo o solomito de res en tiras
+- 1 cebolla morada en gajos gruesos
+- 2 tomates en gajos, sin semillas
+- 1 ají amarillo en tiras
+- 3 dientes de ajo picados
+- 3 cucharadas de salsa de soya
+- 2 cucharadas de vinagre
+- 1 puñado de cilantro picado
+- 4 papas grandes para freír
+- 2 tazas de arroz blanco
+- Aceite para freír y saltear
+- 1/2 cucharadita de comino
+- Pimienta al gusto
+Pasos:
+1. Cocina el arroz blanco como de costumbre y déjalo tapado. (20 min)
+2. Mientras tanto, pela las papas, córtalas en bastones y sécalas muy bien con un trapo limpio.
+3. Fríe las papas en aceite caliente hasta que estén doradas y crujientes. Sácalas a un papel y échales sal. (8 min)
+4. Sazona la carne con sal, pimienta y comino.
+5. Calienta un sartén grande a fuego muy alto con un poco de aceite. Sella la carne por tandas, sin amontonarla, para que se dore y no suelte agua. (3 min)
+6. Devuelve toda la carne al sartén, agrega el ajo y el ají y saltea. (1 min)
+7. Añade la cebolla y saltea sin dejar de mover: debe quedar un poco crocante. (2 min)
+8. Agrega el tomate, la salsa de soya y el vinagre por el borde del sartén. Mezcla rápido. (1 min)
+9. Apaga el fuego, incorpora las papas fritas y el cilantro y mezcla con cuidado.
+10. Sirve enseguida con el arroz blanco al lado.
+Consejos del chef:
+- El secreto es el fuego muy alto: así la carne se dora en vez de cocinarse en su jugo.
+- Ten todo picado antes de empezar a saltear: esta receta se hace en 5 minutos.
+- Agrega las papas al final para que no pierdan lo crujiente.
+
+### Ají de gallina (🇵🇪 Perú, latinoamericana, 50 min, media, 4 porciones)
+Ingredientes:
+- 2 pechugas de pollo
+- 4 tajadas de pan tajado (sin corteza)
+- 1 taza de leche (240 ml)
+- 1 cebolla picada fina
+- 3 dientes de ajo picados
+- 2 ajíes amarillos (o 3 cucharadas de pasta de ají amarillo)
+- 1/2 taza de queso parmesano rallado
+- 1/4 de taza de nueces
+- 4 papas amarillas o criollas
+- 2 huevos
+- 2 tazas de arroz blanco para acompañar
+- 3 cucharadas de aceite
+- 1/2 cucharadita de comino
+Pasos:
+1. Cocina las pechugas en una olla con agua y sal. Guarda 1 taza del caldo. (25 min)
+2. Mientras el pollo se cocina, remoja el pan en la leche, cocina las papas y los huevos en otra olla y prepara el arroz.
+3. Desmecha el pollo en hilos finos con dos tenedores.
+4. Licúa el pan remojado con la leche, el ají y las nueces hasta tener una crema lisa.
+5. En una olla, sofríe la cebolla y el ajo en el aceite con el comino hasta que estén transparentes. (5 min)
+6. Agrega la crema de la licuadora y cocina revolviendo sin parar para que no se pegue. Si queda muy espesa, añade caldo poco a poco. (5 min)
+7. Incorpora el pollo desmechado y el queso parmesano. Cocina a fuego bajo hasta que quede cremoso y prueba la sal. (5 min)
+8. Pela las papas y los huevos y córtalos en mitades.
+9. Sirve el ají de gallina sobre las papas, con medio huevo encima y el arroz al lado.
+Consejos del chef:
+- Revuelve siempre la crema: el pan y el queso se pegan fácil al fondo de la olla.
+- Si no consigues ají amarillo, usa pimentón amarillo con una pizca de ají en polvo.
+- Queda aún mejor con unas aceitunas negras encima, como lo sirven en Lima.
+
+### Causa limeña (🇵🇪 Perú, latinoamericana, 75 min, media, 6 porciones)
+Ingredientes:
+- 1 kg de papa amarilla o criolla
+- 2 cucharadas de pasta de ají amarillo
+- 3 limones
+- 1/4 de taza de aceite
+- 1 pechuga de pollo
+- 4 cucharadas de mayonesa
+- 1 aguacate maduro
+- 2 huevos
+- 2 cucharadas de cebolla picada muy fina
+Pasos:
+1. Cocina las papas con cáscara en agua con sal hasta que estén muy blandas. (25 min)
+2. Al mismo tiempo, cocina la pechuga en agua con sal y los huevos en otra olla. Deja enfriar.
+3. Pela las papas en caliente y aplástalas o pásalas por un prensapuré hasta que no queden grumos. Deja enfriar. (10 min)
+4. Agrega a la papa el ají, el jugo de 2 limones, el aceite y sal. Amasa con las manos hasta tener una masa suave y amarilla.
+5. Desmecha el pollo y mézclalo con la mayonesa, la cebolla y un poco de sal.
+6. Corta el aguacate en láminas y báñalo con el jugo del otro limón para que no se ponga negro.
+7. Arma la causa en un molde forrado con plástico: una capa de papa, el pollo, el aguacate y otra capa de papa. Aprieta suave.
+8. Refrigera para que tome forma. (30 min)
+9. Desmolda con cuidado, decora con rodajas de huevo duro y corta en porciones.
+Consejos del chef:
+- Aplasta la papa en caliente: fría se pone chiclosa.
+- Pruébala antes de armar: la masa debe saber a limón y a ají, no solo a papa.
+- Puedes cambiar el pollo por atún de lata con mayonesa: queda igual de rica.
+
+### Guacamole con totopos (🇲🇽 México, latinoamericana, 20 min, fácil, 4 porciones)
+Ingredientes:
+- 3 aguacates maduros
+- 1 tomate sin semillas, en cubitos
+- 1/2 cebolla blanca picada fina
+- 1 puñado de cilantro picado
+- 2 limones
+- 1 jalapeño o ají picado sin semillas (opcional)
+- 6 tortillas de maíz
+- 1 taza de aceite para freír
+Pasos:
+1. Corta cada tortilla en 6 triángulos, como una pizza.
+2. Fríe los triángulos por tandas en aceite caliente hasta que estén dorados y crujientes (también puedes hornearlos a 180 °C). (8 min)
+3. Sácalos a un papel de cocina y échales sal mientras están calientes.
+4. Pica la cebolla, el tomate, el cilantro y el ají.
+5. Parte los aguacates, saca la pulpa y aplástala con un tenedor junto con el jugo de limón y sal. Déjala con algunos trocitos.
+6. Mezcla el aguacate con la cebolla, el tomate, el cilantro y el ají. Prueba y ajusta sal y limón.
+7. Sirve el guacamole en un bol con los totopos alrededor.
+Consejos del chef:
+- Un aguacate está listo cuando cede un poquito al apretarlo, sin estar blando.
+- Si lo vas a guardar, deja la semilla dentro y tápalo con plástico pegado al guacamole.
+- Agrega el tomate sin semillas para que el guacamole no se ponga aguado.
+
+### Chilaquiles rojos (🇲🇽 México, latinoamericana, 35 min, fácil, 4 porciones)
+Ingredientes:
+- 8 tortillas de maíz
+- 4 tomates maduros
+- 1 cebolla (media para la salsa, media para decorar)
+- 2 dientes de ajo
+- 1 chile guajillo o ají seco (sin semillas)
+- 1 taza de aceite para freír
+- 100 g de queso fresco desmoronado
+- 4 cucharadas de crema de leche
+- 4 huevos
+- Un poco de cilantro picado
+Pasos:
+1. Corta las tortillas en triángulos y fríelas por tandas hasta que estén crujientes. Escúrrelas en papel. (8 min)
+2. Hierve los tomates y el ají en agua hasta que el tomate se ablande. (10 min)
+3. Licúa los tomates y el ají con el ajo, media cebolla, un poco del agua de cocción y sal.
+4. Calienta una cucharada de aceite en un sartén grande, vierte la salsa y cocínala hasta que espese un poco. (8 min)
+5. En otro sartén, fríe los huevos a tu gusto. (4 min)
+6. Agrega los totopos a la salsa y mezcla rápido para que se cubran sin ablandarse del todo. (1 min)
+7. Sirve enseguida con crema, queso, cebolla en aros, cilantro y un huevo frito encima.
+Consejos del chef:
+- Mezcla los totopos con la salsa justo antes de servir para que no queden blandos.
+- Si no tienes tortillas, unos totopos de paquete sin sal también sirven.
+- Para chilaquiles verdes, cambia el tomate rojo por tomate verde.
+
+### Quesadillas de queso y champiñones (🇲🇽 México, latinoamericana, 20 min, fácil, 2 porciones)
+Ingredientes:
+- 4 tortillas de harina o de maíz
+- 200 g de queso que se derrita (mozzarella o doble crema)
+- 200 g de champiñones
+- 1/2 cebolla picada
+- 1 diente de ajo picado
+- 1 cucharada de mantequilla
+- Un poco de cilantro picado
+- Pimienta al gusto
+Pasos:
+1. Limpia los champiñones con un trapo húmedo (no los laves bajo el chorro) y córtalos en láminas.
+2. Derrite la mantequilla en un sartén y sofríe la cebolla y el ajo. (3 min)
+3. Agrega los champiñones y cocina a fuego medio-alto hasta que suelten su agua y se doren. Sazona con sal, pimienta y cilantro. (6 min)
+4. Calienta una tortilla en un sartén limpio, pon queso en una mitad, encima los champiñones y un poco más de queso. (1 min)
+5. Dobla la tortilla y dora por cada lado hasta que el queso se derrita. (4 min)
+6. Repite con las demás, corta en triángulos y sirve con guacamole o salsa.
+Consejos del chef:
+- Pon queso abajo y arriba del relleno: funciona como pegante y la quesadilla no se desarma.
+- No eches sal a los champiñones al inicio: sueltan más agua y no se doran.
+- Puedes agregar pollo desmechado o maíz para hacerla más completa.
+
+### Enchiladas verdes de pollo (🇲🇽 México, latinoamericana, 55 min, media, 4 porciones)
+Ingredientes:
+- 2 pechugas de pollo
+- 500 g de tomate verde (tomatillo)
+- 2 jalapeños o ajíes verdes
+- 1 cebolla (media para la salsa, media para decorar)
+- 2 dientes de ajo
+- 1 manojo de cilantro
+- 12 tortillas de maíz
+- 1/2 taza de aceite
+- 1/2 taza de crema de leche
+- 150 g de queso fresco o mozzarella rallado
+Pasos:
+1. Cocina las pechugas en agua con sal. Guarda 1 taza del caldo y desmecha el pollo. (25 min)
+2. Hierve los tomates verdes, los ajíes, media cebolla y el ajo hasta que el tomate cambie de color. (10 min)
+3. Licúa todo con el cilantro, media taza de caldo y sal hasta que quede una salsa lisa.
+4. Cocina la salsa en una olla con una cucharada de aceite. (5 min)
+5. Prende el horno a 180 °C. Pasa cada tortilla unos segundos por aceite caliente para que se ablande y no se rompa.
+6. Rellena cada tortilla con pollo, enróllala y acomódala en una fuente para horno.
+7. Baña las enchiladas con la salsa verde, agrega la crema y el queso por encima.
+8. Hornea hasta que el queso se derrita. (10 min)
+9. Sirve con aros de cebolla y cilantro picado por encima.
+Consejos del chef:
+- Pasar las tortillas por aceite caliente es el truco para que no se rompan al enrollarlas.
+- Si te gusta menos picante, quítale las semillas a los ajíes antes de hervirlos.
+- Puedes armarlas con anticipación y hornearlas justo antes de comer.
+
+### Pozole rojo (🇲🇽 México, latinoamericana, 150 min, media, 6 porciones)
+Ingredientes:
+- 1 kg de carne de cerdo (pierna o espinazo) en trozos
+- 1 kg de maíz pozolero cocido (o mote), escurrido
+- 6 chiles guajillo secos (o ajíes secos)
+- 6 dientes de ajo
+- 1 cebolla (media para el caldo, media para decorar)
+- 1 cucharada de orégano seco
+- 1/4 de lechuga en tiras finas
+- 6 rábanos en rodajas
+- 3 limones en cuartos
+- 6 tostadas de maíz para acompañar
+- 1 cucharada de aceite
+Pasos:
+1. Pon la carne en una olla grande con 3 litros de agua, media cebolla, 3 dientes de ajo y sal. Cocina a fuego medio, quitando la espuma, hasta que esté muy suave. (90 min)
+2. Mientras tanto, quítales las semillas a los chiles y remójalos en agua caliente para que se hidraten. (15 min)
+3. Licúa los chiles con 3 dientes de ajo y un poco del agua del remojo. Cuela la salsa para que quede suave.
+4. Sofríe la salsa en una cucharada de aceite hasta que cambie a un rojo más oscuro. (5 min)
+5. Saca la carne, desmenúzala en trozos grandes y devuélvela a la olla. Agrega el maíz, la salsa y la mitad del orégano. (30 min)
+6. Prueba la sal. Mientras termina, corta la lechuga, los rábanos, la cebolla y los limones.
+7. Sirve el pozole bien caliente y que cada quien le ponga lechuga, rábano, cebolla, orégano y limón al gusto, con tostadas al lado.
+Consejos del chef:
+- El maíz pozolero se 'abre' como una flor cuando está listo: así sabes que está en su punto.
+- Colar la salsa de chile hace que el caldo quede suave y sin pedacitos de cáscara.
+- Es un plato de fiesta: sabe todavía mejor al día siguiente.
+
+### Empanadas de carne (🇦🇷 Argentina, latinoamericana, 100 min, media, 6 porciones)
+Ingredientes:
+- 500 g de harina de trigo
+- 100 g de mantequilla derretida
+- 500 g de carne molida de res
+- 2 cebollas picadas
+- 1 pimentón rojo picado
+- 3 huevos (2 duros para el relleno y 1 para pintar)
+- 1 cucharadita de comino
+- 2 cucharadas de aceite
+Pasos:
+1. Mezcla la harina con 1 cucharadita de sal, la mantequilla derretida y 1 taza de agua tibia. Amasa hasta que la masa esté suave y lisa. (5 min)
+2. Envuelve la masa en plástico y déjala reposar en la nevera. (30 min)
+3. Mientras reposa, cocina 2 huevos en agua hirviendo por 10 minutos, enfríalos y pícalos.
+4. En un sartén con aceite, sofríe la cebolla y el pimentón hasta que estén blandos. (8 min)
+5. Agrega la carne, el comino y sal. Cocina desmenuzando con la cuchara hasta que la carne ya no esté roja. (10 min)
+6. Pasa el relleno a un plato y déjalo enfriar por completo (si está caliente, rompe la masa). (20 min)
+7. Prende el horno a 200 °C. Estira la masa fina y corta círculos de unos 12 cm con un plato o tapa.
+8. Pon una cucharada de relleno y un poco de huevo picado en cada círculo. Moja el borde con agua, cierra y haz el repulgue doblando el borde como un cordón.
+9. Pon las empanadas en una bandeja y píntalas con el huevo batido.
+10. Hornea hasta que estén doradas. (20 min)
+Consejos del chef:
+- El relleno siempre frío: así la masa no se ablanda y no se rompe al cerrarla.
+- Si el repulgue te cuesta, ciérralas presionando el borde con un tenedor.
+- Puedes congelarlas crudas y hornearlas directo del congelador unos minutos más.
+
+### Milanesa a la napolitana (🇦🇷 Argentina, latinoamericana, 40 min, media, 4 porciones)
+Ingredientes:
+- 4 filetes finos de res (para milanesa)
+- 2 huevos
+- 2 tazas de pan rallado
+- 1 diente de ajo picado
+- 1 cucharada de perejil picado
+- 1 taza de salsa de tomate
+- 4 tajadas de jamón
+- 200 g de queso mozzarella en tajadas
+- 1 cucharadita de orégano
+- 1 taza de aceite para freír
+Pasos:
+1. Pon los filetes entre dos plásticos y aplánalos con un rodillo o el fondo de una olla hasta que queden de medio centímetro.
+2. Bate los huevos en un plato hondo con el ajo, el perejil y sal.
+3. Pasa cada filete por el huevo y luego por el pan rallado, presionando con las manos para que se pegue bien.
+4. Prende el horno a 200 °C. Fríe las milanesas en aceite caliente unos 3 minutos por lado hasta que estén doradas. (12 min)
+5. Sácalas a un papel de cocina para quitar el exceso de aceite.
+6. Ponlas en una bandeja y cubre cada una con salsa de tomate, una tajada de jamón, queso y una pizca de orégano.
+7. Hornea hasta que el queso se derrita y empiece a dorarse. (8 min)
+8. Sirve con papas fritas o puré y una ensalada.
+Consejos del chef:
+- Mientras más fina la carne, más tierna queda la milanesa.
+- Para un apanado extra crujiente, pásala dos veces por huevo y pan.
+- El aceite debe estar caliente: si al poner la milanesa no burbujea, espera un poco más.
+
+### Choripán con chimichurri (🇦🇷 Argentina, latinoamericana, 40 min, fácil, 4 porciones)
+Ingredientes:
+- 4 chorizos
+- 4 panes franceses o baguette
+- 1 taza de perejil picado fino
+- 3 dientes de ajo picados
+- 1 cucharada de orégano seco
+- 1 cucharadita de ají seco en hojuelas
+- 3 cucharadas de vinagre
+- 1/2 taza de aceite
+Pasos:
+1. Prepara el chimichurri: mezcla en un frasco el perejil, el ajo, el orégano, el ají, el vinagre, el aceite y sal. Déjalo reposar para que suelte el sabor. (15 min)
+2. Mientras tanto, cocina los chorizos en un sartén o parrilla a fuego medio, girándolos para que se doren por todos lados. (20 min)
+3. Ábrelos por la mitad a lo largo (en mariposa) y dóralos un poco más por dentro. (2 min)
+4. Abre los panes y tuéstalos en el mismo sartén o parrilla. (2 min)
+5. Pon un chorizo dentro de cada pan y báñalo con una buena cucharada de chimichurri.
+Consejos del chef:
+- No pinches los chorizos al cocinarlos: así se quedan jugosos por dentro.
+- El chimichurri es mejor si lo haces desde la noche anterior.
+- Fuego medio, no alto: el chorizo se tiene que cocinar por dentro antes de quemarse por fuera.
+
+### Pão de queijo (🇧🇷 Brasil, latinoamericana, 50 min, fácil, 6 porciones)
+Ingredientes:
+- 500 g de almidón de yuca (tapioca)
+- 1 taza de leche (240 ml)
+- 1/2 taza de aceite
+- 2 huevos
+- 200 g de queso costeño o parmesano rallado
+Pasos:
+1. Pon en una olla la leche, el aceite y 1 cucharadita de sal. Calienta hasta que hierva. (5 min)
+2. Vierte el líquido caliente sobre el almidón de yuca y mezcla con una cuchara de palo: quedará como grumos pegajosos.
+3. Deja que la mezcla se entibie para que no cocine los huevos. (10 min)
+4. Prende el horno a 180 °C. Agrega los huevos uno por uno, amasando con las manos.
+5. Añade el queso rallado y amasa hasta que la masa esté suave y se despegue de las manos. (3 min)
+6. Con las manos untadas de aceite, forma bolitas de unos 3 cm y ponlas en una bandeja, separadas.
+7. Hornea hasta que estén infladas y doradas por debajo. (25 min)
+Consejos del chef:
+- Si la masa queda muy pegajosa, agrega una cucharada más de almidón.
+- Puedes congelar las bolitas crudas y hornearlas cuando quieras, sin descongelar.
+- Cómelos calientes: por fuera crujientes y por dentro elásticos, ¡esa es la magia!
+
+### Brigadeiros (🇧🇷 Brasil, latinoamericana, 50 min, fácil, 6 porciones)
+Ingredientes:
+- 1 lata de leche condensada (395 g)
+- 2 cucharadas de cacao en polvo sin azúcar
+- 1 cucharada de mantequilla, y un poco más para las manos
+- 1/2 taza de chispitas o granas de chocolate
+Pasos:
+1. En una olla, fuera del fuego, mezcla la leche condensada, el cacao y la mantequilla hasta que no haya grumos.
+2. Cocina a fuego medio-bajo sin dejar de revolver hasta que la mezcla espese y se despegue del fondo al pasar la cuchara. (12 min)
+3. Pásala a un plato untado con mantequilla y déjala enfriar por completo. (30 min)
+4. Úntate las manos con un poco de mantequilla y forma bolitas del tamaño de una uva grande.
+5. Pasa cada bolita por las chispitas de chocolate hasta cubrirla.
+6. Ponlas en capacillos de papel y sírvelas. Salen unas 20.
+Consejos del chef:
+- Fuego bajo y paciencia: si lo subes, la leche condensada se quema en el fondo.
+- El punto está listo cuando al inclinar la olla la mezcla se mueve en bloque.
+- Si quieres que queden más firmes, mete la mezcla 15 minutos en la nevera antes de armar.
+
+### Arepas reina pepiada (🇻🇪 Venezuela, latinoamericana, 50 min, media, 4 porciones)
+Ingredientes:
+- 2 tazas de harina de maíz precocida
+- 1 pechuga de pollo grande
+- 2 aguacates maduros
+- 3 cucharadas de mayonesa
+- 1/2 cebolla picada muy fina
+- 1 diente de ajo picado
+- 1 puñado de cilantro picado
+- 1 limón
+Pasos:
+1. Cocina la pechuga en agua con sal hasta que esté cocida. Déjala enfriar y desmenúzala en hilos. (25 min)
+2. Para las arepas, pon 2 1/2 tazas de agua tibia con 1 cucharadita de sal en un bol. Agrega la harina poco a poco mientras mezclas con la mano. (3 min)
+3. Amasa hasta que no tenga grumos y déjala reposar para que la harina se hidrate. (5 min)
+4. Forma 4 bolas y aplánalas hasta que tengan 1,5 cm de grosor. Si se agrietan los bordes, moja tus manos.
+5. Cocina las arepas en un sartén o plancha a fuego medio, unos 6 minutos por lado, hasta que tengan costra y suenen huecas al tocarlas. (12 min)
+6. Aplasta los aguacates con el jugo de limón, la mayonesa, la cebolla, el ajo, el cilantro y sal.
+7. Mezcla el pollo desmechado con la crema de aguacate.
+8. Abre las arepas calientes por un lado, como un bolsillo, y rellénalas bien llenas.
+Consejos del chef:
+- La masa debe sentirse como plastilina suave: si se pega, agrega harina; si se agrieta, agua.
+- La arepa está lista cuando suena hueca al darle golpecitos.
+- Se llama 'reina pepiada' en honor a una reina de belleza venezolana de los años 50.
+
+### Pabellón criollo (🇻🇪 Venezuela, latinoamericana, 160 min, media, 4 porciones)
+Ingredientes:
+- 800 g de falda de res
+- 2 tazas de frijoles negros cocidos (o 1 lata)
+- 2 tazas de arroz blanco
+- 2 plátanos maduros
+- 2 cebollas (1 para cocinar la carne, 1 para el guiso)
+- 4 dientes de ajo picados
+- 1 pimentón rojo picado
+- 2 tomates picados
+- 1 cucharadita de comino
+- Aceite para sofreír y freír
+Pasos:
+1. Pon la carne en una olla con agua que la cubra, media cebolla y sal. Cocina a fuego medio hasta que se deshaga con un tenedor. (90 min)
+2. Mientras tanto, calienta los frijoles con un poco de su líquido, un diente de ajo y sal hasta que espesen. (15 min)
+3. Saca la carne, guarda una taza del caldo y desmecha la carne en hilos finos.
+4. Sofríe la otra cebolla, el resto del ajo y el pimentón en aceite. (6 min)
+5. Agrega el tomate y el comino y cocina hasta que se forme una salsa. (5 min)
+6. Incorpora la carne desmechada y media taza de caldo. Cocina a fuego bajo hasta que absorba el sabor. (15 min)
+7. Prepara el arroz blanco como de costumbre. (20 min)
+8. Pela los plátanos, córtalos en tajadas diagonales y fríelos hasta que estén dorados. (8 min)
+9. Sirve en un plato el arroz, la carne mechada, los frijoles y las tajadas de plátano, cada uno en su espacio.
+Consejos del chef:
+- Mientras más madura la cáscara del plátano (casi negra), más dulces quedan las tajadas.
+- El caldo de la carne es oro: úsalo para cocinar el arroz y darle más sabor.
+- Si le pones un huevo frito encima, en Venezuela se llama 'pabellón a caballo'.
+
+### Patacones con hogao (🇨🇴 Colombia, colombiana, 30 min, fácil, 4 porciones)
+Ingredientes:
+- 2 plátanos verdes
+- 1 1/2 tazas de aceite para freír
+- 3 tomates maduros picados
+- 2 tallos de cebolla larga picada
+- 1 diente de ajo picado
+- Una pizca de comino
+Pasos:
+1. Pela los plátanos: corta las puntas, haz un corte a lo largo de la cáscara y retírala con el dedo.
+2. Córtalos en trozos de unos 4 cm de grosor.
+3. Fríelos en aceite a fuego medio hasta que estén blandos y apenas doraditos. (5 min)
+4. Sácalos y aplástalos uno por uno con una tabla, un plato o una 'patacona', hasta dejarlos de medio centímetro.
+5. Vuelve a freírlos a fuego alto hasta que estén dorados y crujientes. (3 min)
+6. Escúrrelos en papel de cocina y échales sal enseguida.
+7. Para el hogao, sofríe la cebolla larga y el ajo en una cucharada de aceite. (5 min)
+8. Agrega el tomate, el comino y sal. Cocina a fuego bajo, revolviendo, hasta que quede una salsa espesa. (10 min)
+9. Sirve los patacones calientes con el hogao encima.
+Consejos del chef:
+- Moja los plátanos aplastados en agua con sal antes de la segunda fritura: quedan más crujientes.
+- El plátano debe ser bien verde: el maduro no sirve para patacón.
+- Si te sobra hogao, guárdalo en la nevera: sirve para arepas, huevos y arroz.
