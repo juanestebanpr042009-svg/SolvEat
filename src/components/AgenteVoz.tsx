@@ -1,17 +1,118 @@
 "use client";
 
-import { createElement, useEffect, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { producto } from "@/content/producto";
+import { recetas, type Receta } from "@/content/ejemplo";
+import { buscarRecetas, ingredientesEnTexto, recetaPorNombre } from "@/lib/recetario";
+import { enPantalla, enviarOrden, type Orden } from "@/lib/asistente";
+import { contar } from "@/lib/metricas";
 
 // Botón flotante del asistente de voz de SolvEat (ElevenLabs).
 // El id del agente no es secreto: es público como el link de la página.
 const AGENTE = process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID || producto.agenteVoz;
 
+type Parametros = Record<string, unknown>;
+
+const lista = (cosas: string[]) => (cosas.length ? cosas.join(", ") : "nada");
+
+function decirPaso(receta: Receta, n: number) {
+  const paso = receta.pasos[n];
+  const reloj = paso.min ? ` Este paso tiene un reloj de ${paso.min} minutos: dile que puede tocar Iniciar.` : "";
+  return `Paso ${n + 1} de ${receta.pasos.length}: ${paso.texto}${reloj}`;
+}
+
 export function AgenteVoz() {
   const [listo, setListo] = useState(false);
+  const router = useRouter();
+  const routerRef = useRef(router);
+  useEffect(() => {
+    routerRef.current = router;
+  }, [router]);
 
   useEffect(() => {
     import("@elevenlabs/convai-widget-embed").then(() => setListo(true));
+  }, []);
+
+  // Herramientas que el asistente puede usar mientras habla (client tools de ElevenLabs)
+  useEffect(() => {
+    // Manda la orden; si la pantalla de recetas no está abierta, va hasta allá sin recargar.
+    function mandar(orden: Orden) {
+      if (!enviarOrden(orden)) routerRef.current.push("/food-list");
+    }
+
+    const herramientas = {
+      poner_ingredientes: async ({ ingredientes }: Parametros) => {
+        contar("asistente_accion", { accion: "poner_ingredientes" });
+        const encontrados = ingredientesEnTexto(String(ingredientes ?? ""));
+        if (encontrados.length === 0) {
+          return "No encontré esos ingredientes en el recetario de SolvEat. Pídele que diga otros, por ejemplo pollo, arroz, huevo, tomate o cebolla.";
+        }
+        mandar({ tipo: "ingredientes", lista: encontrados });
+        const resultados = buscarRecetas(encontrados);
+        if (resultados.length === 0) {
+          return `Puse en pantalla: ${lista(encontrados)}. Pero no hay recetas con esos ingredientes. Pídele que agregue otro ingrediente común.`;
+        }
+        const opciones = resultados
+          .map(
+            (r, i) =>
+              `${i + 1}. ${r.receta.nombre} (${r.receta.pais.replace(/^\S+\s+/, "")}, ${r.receta.tiempoMin} minutos). Tiene: ${lista(r.tengo)}. Le falta: ${lista(r.falta)}.`,
+          )
+          .join(" ");
+        return `Puse en pantalla los ingredientes (${lista(encontrados)}) y ahora se ven estas recetas: ${opciones} Dile las opciones y pregúntale cuál quiere.`;
+      },
+
+      abrir_receta: async ({ receta }: Parametros) => {
+        contar("asistente_accion", { accion: "abrir_receta" });
+        const r = recetaPorNombre(String(receta ?? ""));
+        if (!r) {
+          return "No encontré esa receta en el recetario de SolvEat. Pídele que repita el nombre o que escoja una de las opciones.";
+        }
+        mandar({ tipo: "receta", id: r.id });
+        enPantalla.recetaId = r.id;
+        const ingredientes = r.ingredientes.map((i) => i.detalle).join("; ");
+        return `Abrí en pantalla la receta ${r.nombre} (${r.tiempoMin} minutos, ${r.porciones} porciones, ${r.pasos.length} pasos). Ingredientes: ${ingredientes}. Díselos y pregúntale si los tiene listos para empezar a cocinar.`;
+      },
+
+      empezar_a_cocinar: async () => {
+        contar("asistente_accion", { accion: "empezar_a_cocinar" });
+        const r = recetas.find((x) => x.id === enPantalla.recetaId);
+        if (!r) {
+          return "No hay ninguna receta abierta. Primero pregúntale qué receta quiere y usa abrir_receta.";
+        }
+        enviarOrden({ tipo: "cocinar" });
+        enPantalla.cocinando = true;
+        enPantalla.paso = 0;
+        enPantalla.terminado = false;
+        return `Abrí el modo cocina de ${r.nombre}. ${decirPaso(r, 0)} Cuando diga "listo", usa siguiente_paso.`;
+      },
+
+      siguiente_paso: async () => {
+        contar("asistente_accion", { accion: "siguiente_paso" });
+        const r = recetas.find((x) => x.id === enPantalla.recetaId);
+        if (!r || !enPantalla.cocinando) {
+          return "El modo cocina no está abierto. Si ya escogió una receta, usa empezar_a_cocinar.";
+        }
+        if (enPantalla.terminado) {
+          return `Ya terminó ${r.nombre}. Felicítala y deséale buen provecho.`;
+        }
+        const n = enPantalla.paso + 1;
+        enviarOrden({ tipo: "siguiente" });
+        if (n >= r.pasos.length) {
+          enPantalla.terminado = true;
+          return `Ese era el último paso: en pantalla sale "¡Buen provecho!". Felicítala y dale este consejo del chef: ${r.consejos[0] ?? "sírvelo calientico"}.`;
+        }
+        enPantalla.paso = n;
+        return decirPaso(r, n);
+      },
+    };
+
+    function alLlamar(evento: Event) {
+      const detalle = (evento as CustomEvent<{ config: { clientTools?: object } }>).detail;
+      if (detalle?.config) detalle.config.clientTools = { ...detalle.config.clientTools, ...herramientas };
+    }
+    document.addEventListener("elevenlabs-convai:call", alLlamar);
+    return () => document.removeEventListener("elevenlabs-convai:call", alLlamar);
   }, []);
 
   if (!listo || !AGENTE) return null;
