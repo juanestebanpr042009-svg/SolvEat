@@ -1,6 +1,6 @@
 # Recetario de SolvEat
 
-Las 29 recetas de SolvEat con su país, ingredientes, cantidades, pasos y consejos. Úsalas para recomendar recetas según los ingredientes de la persona y guiarla paso a paso.
+Las 46 recetas de SolvEat con su país, ingredientes, cantidades, pasos y consejos. Úsalas para recomendar recetas según los ingredientes de la persona y guiarla paso a paso.
 
 ### Arroz con pollo (🇨🇴 Colombia, colombiana, 60 min, media, 4 porciones)
 Ingredientes:
@@ -723,3 +723,410 @@ Consejos del chef:
 - Moja los plátanos aplastados en agua con sal antes de la segunda fritura: quedan más crujientes.
 - El plátano debe ser bien verde: el maduro no sirve para patacón.
 - Si te sobra hogao, guárdalo en la nevera: sirve para arepas, huevos y arroz.
+
+### Sancocho de gallina (🇨🇴 Colombia, colombiana, 120 min, media, 6 porciones)
+Ingredientes:
+- 1 gallina o pollo campesino en presas (1,5 kg)
+- 4 papas pastusas medianas
+- 500 g de yuca
+- 2 plátanos verdes
+- 2 mazorcas
+- 3 tallos de cebolla larga
+- 3 dientes de ajo machacados
+- 1 manojo de cilantro picado
+- 1/2 cucharadita de comino
+- 2 tazas de arroz blanco para acompañar
+- 1 aguacate para acompañar
+Pasos:
+1. Lava las presas y ponlas en una olla grande con 4 litros de agua, la cebolla larga entera, el ajo, el comino y sal. Cuando hierva, quita la espuma que sube. (10 min)
+2. Tapa y cocina a fuego medio hasta que la gallina empiece a ablandar (si usas pollo normal, bastan 30 minutos). (60 min)
+3. Mientras tanto, pela los plátanos y pártelos con la mano en trozos (así sueltan almidón y espesan el caldo). Corta las mazorcas en ruedas.
+4. Agrega el plátano y la mazorca a la olla. (15 min)
+5. Pela la yuca, córtala en trozos y quítale la vena del centro. Pela las papas y córtalas por la mitad. Agrégalas a la olla. (20 min)
+6. Mientras se cocina, prepara el arroz blanco.
+7. Saca la cebolla larga, prueba la sal y agrega el cilantro picado. (5 min)
+8. Sirve el caldo bien caliente con una presa, papa, yuca, plátano y mazorca. Al lado, arroz y aguacate.
+Consejos del chef:
+- Partir el plátano con la mano y no con cuchillo hace que el caldo quede más espeso y rico.
+- Agrega la yuca de últimas: se deshace si la cocinas demasiado.
+- Es todavía mejor hecho en leña, como en los paseos de olla.
+
+### Changua (🇨🇴 Colombia, colombiana, 15 min, fácil, 2 porciones)
+Ingredientes:
+- 2 tazas de leche (480 ml)
+- 2 huevos
+- 1 tallo de cebolla larga picado
+- 1 cucharada de cilantro picado
+- 2 calados o tostadas
+Pasos:
+1. Pica la cebolla larga y el cilantro.
+2. En una olla pon la leche, 1 taza de agua, la cebolla y sal. Deja que hierva. (5 min)
+3. Baja el fuego. Rompe los huevos uno por uno dentro de la leche, sin revolver, y deja que se cocinen hasta que la clara esté blanca. (4 min)
+4. Sirve en platos hondos con un huevo en cada uno, el cilantro por encima y el calado partido en trocitos dentro de la sopa.
+Consejos del chef:
+- Rompe cada huevo primero en una taza y luego échalo a la olla: así no se rompe la yema.
+- No dejes que la leche hierva fuerte con los huevos dentro, o se riega la clara.
+- Es el desayuno clásico de Bogotá y Boyacá: perfecto para un día frío.
+
+### Huevos pericos (🇨🇴 Colombia, colombiana, 15 min, fácil, 2 porciones)
+Ingredientes:
+- 4 huevos
+- 2 tomates maduros picados
+- 2 tallos de cebolla larga picados
+- 1 cucharada de mantequilla
+- 2 cucharadas de leche
+- 2 arepas para acompañar
+Pasos:
+1. Pica el tomate en cubitos y la cebolla larga en rodajas finas.
+2. Derrite la mantequilla en un sartén a fuego medio y sofríe la cebolla. (2 min)
+3. Agrega el tomate y una pizca de sal y cocina hasta que se ablande. (4 min)
+4. Bate los huevos con la leche y sal. Mientras tanto, pon a asar las arepas.
+5. Vierte los huevos en el sartén, baja el fuego y revuelve suave con una cuchara hasta que estén cremosos. (3 min)
+6. Sirve enseguida con las arepas calientes.
+Consejos del chef:
+- Apaga el fuego cuando el huevo todavía se vea un poquito húmedo: termina de cocinarse solo.
+- La leche hace que queden más suaves y esponjosos.
+- Con un chocolate caliente y queso es el desayuno colombiano perfecto.
+
+### Pupusas de queso (🇸🇻 El Salvador, latinoamericana, 55 min, media, 4 porciones)
+Ingredientes:
+- 2 tazas de harina de maíz precocida
+- 250 g de quesillo o mozzarella rallado
+- 1/4 de repollo en tiras finas
+- 1 zanahoria rallada
+- 1/2 cebolla (en plumas para el curtido y un trozo para la salsa)
+- 1/2 taza de vinagre
+- 1 cucharadita de orégano seco
+- 3 tomates para la salsa
+- 1 ají picado (opcional)
+- 2 cucharadas de aceite para las manos y la plancha
+Pasos:
+1. Para el curtido, pon en un bol el repollo, la zanahoria y la cebolla en plumas. Échales agua hirviendo, espera 1 minuto y escurre. (1 min)
+2. Mezcla las verduras con el vinagre, el orégano, el ají y sal. Déjalo reposar mientras haces lo demás. (20 min)
+3. Para la salsa, licúa los tomates con un trocito de cebolla y sal, y cocínala en una olla hasta que espese un poco. (10 min)
+4. Para la masa, mezcla la harina con 2 tazas de agua tibia y 1 cucharadita de sal. Amasa hasta que quede suave. (3 min)
+5. Deja reposar la masa tapada. (5 min)
+6. Úntate las manos con aceite. Toma una bola de masa del tamaño de un huevo, hazle un hueco con el pulgar y rellénala con una cucharada de queso.
+7. Cierra la bola, y aplánala pasándola de una mano a otra hasta que quede como una tortilla gruesa.
+8. Cocina las pupusas en una plancha o sartén a fuego medio, unos 4 minutos por lado, hasta que estén doradas y el queso se derrita. (12 min)
+9. Sírvelas calientes con el curtido y la salsa de tomate encima.
+Consejos del chef:
+- Si la masa se agrieta al aplanar, mójate las manos y agrégale un poquito de agua.
+- No importa si sale un poco de queso: esas partes tostadas son las más ricas.
+- En El Salvador se comen con la mano, ¡y el curtido no puede faltar!
+
+### Gallo pinto (🇨🇷 Costa Rica, latinoamericana, 20 min, fácil, 4 porciones)
+Ingredientes:
+- 2 tazas de arroz blanco cocido (mejor del día anterior)
+- 2 tazas de frijoles negros cocidos con un poco de su caldo
+- 1/2 cebolla picada fina
+- 1/2 pimentón rojo picado fino
+- 1 puñado de cilantro picado
+- 2 cucharadas de salsa inglesa (o salsa Lizano)
+- 2 cucharadas de aceite
+Pasos:
+1. Pica la cebolla, el pimentón y el cilantro.
+2. En un sartén grande, sofríe la cebolla y el pimentón en el aceite hasta que estén blandos. (4 min)
+3. Agrega los frijoles con media taza de su caldo y la salsa inglesa. Deja que hierva un poco. (3 min)
+4. Añade el arroz y mezcla con suavidad, levantando desde abajo, hasta que el arroz se 'pinte' con el caldo de los frijoles. (5 min)
+5. Prueba la sal, agrega el cilantro y sirve con huevo frito, plátano maduro o natilla.
+Consejos del chef:
+- El arroz del día anterior es el secreto: el recién hecho se vuelve masa.
+- El caldo de los frijoles es lo que le da el color; no los escurras del todo.
+- Es el desayuno típico de Costa Rica y Nicaragua: ¡los dos países dicen que es suyo!
+
+### Mangú con los tres golpes (🇩🇴 República Dominicana, latinoamericana, 40 min, fácil, 4 porciones)
+Ingredientes:
+- 4 plátanos verdes
+- 3 cucharadas de mantequilla
+- 1 cebolla morada en aros
+- 3 cucharadas de vinagre
+- 250 g de queso para freír (o queso campesino firme)
+- 250 g de salami
+- 4 huevos
+- 1/2 taza de aceite para freír
+Pasos:
+1. Pon la cebolla en aros en un plato con el vinagre y una pizca de sal. Déjala reposar mientras cocinas.
+2. Pela los plátanos, córtalos en 4 trozos y hiérvelos en agua con sal hasta que estén muy blandos. (20 min)
+3. Mientras tanto, corta el salami y el queso en rodajas de 1 cm.
+4. Fríe el salami en un sartén con aceite hasta que esté dorado por los dos lados. (5 min)
+5. En el mismo sartén, fríe el queso hasta que tenga una costra dorada. (4 min)
+6. Fríe los huevos a tu gusto. (4 min)
+7. Escurre los plátanos, guarda 1 taza del agua y aplástalos con un tenedor junto con la mantequilla. Agrega agua de a poquitos hasta que el puré quede suave.
+8. Pasa la cebolla con su vinagre por el sartén caliente un momento, solo para que se ablande. (2 min)
+9. Sirve el mangú con la cebolla encima y al lado los 'tres golpes': salami, queso y huevo frito.
+Consejos del chef:
+- Usa agua fría al aplastar el plátano: el mangú queda más suave y cremoso.
+- Aplasta el plátano en caliente, frío se pone duro.
+- Remoja el queso en agua 5 minutos antes de freírlo para que no se pegue.
+
+### Ropa vieja (🇨🇺 Cuba, latinoamericana, 145 min, media, 4 porciones)
+Ingredientes:
+- 1 kg de falda de res
+- 2 cebollas (media para cocinar la carne y el resto en tiras)
+- 2 pimentones (uno rojo y uno verde) en tiras
+- 4 dientes de ajo picados
+- 3 tomates maduros rallados (o 1 taza de salsa de tomate)
+- 1 cucharadita de comino
+- 1 cucharadita de orégano
+- 3 cucharadas de aceite
+- 2 tazas de arroz blanco para acompañar
+Pasos:
+1. Pon la carne en una olla con agua que la cubra, media cebolla, un diente de ajo y sal. Cocina a fuego medio hasta que se deshaga con un tenedor. (90 min)
+2. Saca la carne, guarda 1 taza del caldo y deja enfriar un poco. Desmecha la carne en hilos largos, como si fueran tiras de tela. (10 min)
+3. Corta la cebolla restante y los pimentones en tiras delgadas.
+4. En un sartén grande, sofríe la cebolla, los pimentones y el resto del ajo en el aceite. (8 min)
+5. Agrega el tomate, el comino y el orégano. Cocina hasta que se forme una salsa espesa. (10 min)
+6. Incorpora la carne desmechada y el caldo. Cocina a fuego bajo, revolviendo de vez en cuando, hasta que la carne absorba la salsa. (20 min)
+7. Mientras tanto, prepara el arroz blanco.
+8. Sirve la ropa vieja con arroz blanco y, si quieres, tajadas de plátano maduro.
+Consejos del chef:
+- Desmecha la carne a lo largo de la fibra: así quedan las tiras largas que le dan el nombre.
+- Puedes cocinar la carne en olla a presión en 35 minutos.
+- Como muchos guisos, sabe mejor al día siguiente.
+
+### Moros y cristianos (🇨🇺 Cuba, latinoamericana, 50 min, fácil, 4 porciones)
+Ingredientes:
+- 2 tazas de arroz blanco crudo, lavado
+- 2 tazas de frijoles negros cocidos, con 1 taza de su caldo
+- 100 g de tocineta picada
+- 1 cebolla picada
+- 1 pimentón verde picado
+- 3 dientes de ajo picados
+- 1 cucharadita de comino
+- 1 cucharada de aceite
+Pasos:
+1. En una olla, dora la tocineta con el aceite hasta que suelte la grasa. (5 min)
+2. Agrega la cebolla, el pimentón y el ajo y sofríe hasta que estén blandos. (5 min)
+3. Añade los frijoles con su caldo y el comino y mezcla. (3 min)
+4. Agrega el arroz lavado y agua hasta completar 3 1/2 tazas de líquido en total (contando el caldo). Echa sal y deja hervir sin tapar hasta que el líquido baje al nivel del arroz. (8 min)
+5. Baja el fuego al mínimo, tapa la olla y cocina sin destapar. (20 min)
+6. Apaga, deja reposar tapado y luego suelta el arroz con un tenedor. (5 min)
+Consejos del chef:
+- Lava el arroz hasta que el agua salga clara: así queda suelto.
+- No destapes la olla mientras se cocina: el vapor es lo que termina el arroz.
+- El nombre viene de los colores: los frijoles negros (moros) y el arroz blanco (cristianos).
+
+### Mofongo (🇵🇷 Puerto Rico, latinoamericana, 35 min, media, 2 porciones)
+Ingredientes:
+- 3 plátanos verdes
+- 4 dientes de ajo
+- 150 g de chicharrón de cerdo o tocineta
+- 2 cucharadas de mantequilla
+- 1 taza de aceite para freír, y 2 cucharadas para el mojo
+Pasos:
+1. Pela los plátanos, córtalos en rodajas de 2 cm y déjalos en agua con sal para que no se pongan negros. (10 min)
+2. Mientras tanto, machaca los dientes de ajo con una pizca de sal y 2 cucharadas de aceite hasta formar una pasta (el 'mojo').
+3. Fríe la tocineta hasta que esté bien crujiente y pícala en trocitos (si usas chicharrón, solo pícalo). (5 min)
+4. Seca bien los plátanos y fríelos a fuego medio hasta que estén dorados y blandos por dentro. (8 min)
+5. En un pilón o un bol firme, aplasta los plátanos calientes por tandas junto con el mojo de ajo, la mantequilla y el chicharrón.
+6. Aprieta la mezcla dentro de una taza para darle forma de cúpula y desmóldala en el plato.
+7. Sírvelo enseguida, solo o con un caldo de pollo, camarones o carne guisada encima.
+Consejos del chef:
+- Aplasta los plátanos recién fritos: si se enfrían, el mofongo queda duro.
+- Si queda muy seco, agrégale un chorrito de caldo de pollo mientras lo aplastas.
+- El pilón de madera es tradicional, pero un bol firme y un vaso funcionan igual.
+
+### Feijoada (🇧🇷 Brasil, latinoamericana, 170 min, media, 6 porciones)
+Ingredientes:
+- 500 g de frijoles negros secos, remojados desde la noche anterior
+- 500 g de costilla de cerdo en trozos
+- 2 chorizos en rodajas
+- 150 g de tocineta en cubos
+- 2 cebollas picadas
+- 4 dientes de ajo picados
+- 2 tazas de arroz blanco para acompañar
+Pasos:
+1. Escurre los frijoles remojados, ponlos en una olla grande con 3 litros de agua y cocina a fuego medio. (60 min)
+2. En un sartén, dora la tocineta hasta que suelte su grasa. (5 min)
+3. Agrega el chorizo y dóralo. (5 min)
+4. Sala la costilla y dórala por todos los lados en la misma grasa. (8 min)
+5. Saca las carnes y en esa grasa sofríe la cebolla y el ajo. (5 min)
+6. Pasa las carnes y el sofrito a la olla de los frijoles. Cocina a fuego bajo, revolviendo de vez en cuando, hasta que la carne esté muy suave. Si se seca, agrega agua caliente. (60 min)
+7. Saca un cucharón de frijoles, aplástalos con un tenedor y devuélvelos a la olla para espesar el caldo. Prueba la sal. (10 min)
+8. Mientras tanto, prepara el arroz blanco.
+9. Sirve la feijoada con arroz blanco y, si tienes, gajos de naranja y col salteada.
+Consejos del chef:
+- Remojar los frijoles la noche anterior acorta la cocción y los hace más suaves.
+- Los gajos de naranja no son decoración: ayudan a que el plato no se sienta tan pesado.
+- En Brasil es el almuerzo de los sábados con toda la familia.
+
+### Coxinha (🇧🇷 Brasil, latinoamericana, 80 min, media, 6 porciones)
+Ingredientes:
+- 1 pechuga grande de pollo (500 g)
+- 1 cebolla picada
+- 2 dientes de ajo picados
+- 100 g de queso crema
+- 2 tazas de harina de trigo
+- 1 cucharada de mantequilla
+- 2 huevos batidos
+- 2 tazas de pan rallado
+- Aceite abundante para freír
+Pasos:
+1. Cocina la pechuga en 3 tazas de agua con media cebolla, un diente de ajo y sal. Guarda 2 tazas del caldo. (25 min)
+2. Desmecha el pollo muy fino. Sofríe el resto de la cebolla y el ajo, agrega el pollo y el queso crema y mezcla. (5 min)
+3. Para la masa, hierve las 2 tazas de caldo con la mantequilla. Echa la harina de una sola vez y revuelve con fuerza hasta que la masa se despegue de la olla. (3 min)
+4. Pasa la masa a la mesa y deja que se entibie. Luego amásala hasta que esté lisa. (15 min)
+5. Toma una bola de masa, aplánala en la mano, pon una cucharada de relleno en el centro y ciérrala dándole forma de gota (como un muslito de pollo).
+6. Pasa cada coxinha por el huevo batido y después por el pan rallado.
+7. Fríelas por tandas en aceite bien caliente hasta que estén doradas. (15 min)
+8. Sácalas a un papel de cocina y sírvelas calientes. Salen unas 20.
+Consejos del chef:
+- Amasa la masa todavía tibia: si se enfría del todo, se cuartea.
+- Úntate las manos con un poquito de aceite para que la masa no se pegue al formarlas.
+- Su nombre significa 'muslito' en portugués, por su forma.
+
+### Pastel de choclo (🇨🇱 Chile, latinoamericana, 90 min, media, 6 porciones)
+Ingredientes:
+- 6 mazorcas tiernas (choclo)
+- 500 g de carne molida de res
+- 1 pechuga de pollo
+- 2 cebollas picadas
+- 2 huevos
+- 1/2 taza de leche
+- 2 cucharadas de mantequilla
+- 6 hojas de albahaca
+- 1 cucharadita de comino
+- 2 cucharadas de azúcar
+- 2 cucharadas de aceite
+Pasos:
+1. Cocina la pechuga en agua con sal y, en otra olla, los huevos por 10 minutos. Desmecha el pollo y corta los huevos en rodajas. (20 min)
+2. Para el 'pino', sofríe la cebolla en el aceite hasta que esté transparente. (8 min)
+3. Agrega la carne molida, el comino y sal. Cocina desmenuzando hasta que esté dorada. (10 min)
+4. Desgrana las mazorcas y licúa los granos con la leche y la albahaca hasta tener una pasta espesa.
+5. Cocina la pasta de mazorca en una olla con la mantequilla y sal, revolviendo sin parar, hasta que espese. (10 min)
+6. Prende el horno a 200 °C. En una fuente, pon una capa de pino, encima el pollo y las rodajas de huevo.
+7. Cubre todo con la pasta de mazorca y espolvorea el azúcar por encima.
+8. Hornea hasta que la superficie esté dorada. (30 min)
+9. Deja reposar unos minutos antes de servir. (5 min)
+Consejos del chef:
+- El azúcar encima no es un error: hace la costra dorada y el contraste dulce-salado es la gracia.
+- Revuelve siempre la pasta de mazorca: se pega muy fácil.
+- En Chile lo hacen en platos de greda individuales, pero en una fuente queda igual de rico.
+
+### Sopaipillas (🇨🇱 Chile, latinoamericana, 55 min, fácil, 6 porciones)
+Ingredientes:
+- 250 g de ahuyama (zapallo)
+- 3 tazas de harina de trigo
+- 3 cucharadas de mantequilla derretida
+- 1 cucharadita de polvo de hornear
+- Aceite abundante para freír
+Pasos:
+1. Pela la ahuyama, córtala en cubos y cocínala en agua hasta que esté muy blanda. (15 min)
+2. Escúrrela y aplástala hasta hacer un puré. Mézclala caliente con la mantequilla y 1 cucharadita de sal.
+3. Agrega la harina con el polvo de hornear poco a poco y amasa hasta tener una masa suave que no se pegue. (5 min)
+4. Tapa la masa y déjala reposar. (10 min)
+5. Estírala hasta medio centímetro de grosor, corta círculos de unos 8 cm con un vaso y pínchalos con un tenedor.
+6. Fríe las sopaipillas por tandas en aceite caliente hasta que se inflen y estén doradas. (12 min)
+7. Sácalas a un papel de cocina. Sírvelas calientes con pebre (salsa de tomate, cebolla y cilantro) o espolvoreadas con azúcar.
+Consejos del chef:
+- Pinchar la masa con el tenedor evita que se inflen como globos.
+- Si la masa se pega, agrega harina de a cucharadas, sin pasarte.
+- En Chile se comen sobre todo en días de lluvia, ¡son su comida reconfortante!
+
+### Locro (🇦🇷 Argentina, latinoamericana, 180 min, media, 6 porciones)
+Ingredientes:
+- 500 g de maíz blanco partido (o maíz pozolero), remojado desde la noche anterior
+- 1 taza de frijoles blancos, remojados desde la noche anterior
+- 500 g de ahuyama (zapallo) en cubos
+- 500 g de carne de res en cubos
+- 300 g de carne de cerdo en cubos
+- 2 chorizos en rodajas
+- 150 g de tocineta en cubos
+- 4 tallos de cebolla larga picados
+- 1 cucharada de pimentón rojo en polvo (paprika)
+- 1 cucharadita de ají seco en hojuelas
+- 1 cucharadita de comino
+- 1/2 taza de aceite
+Pasos:
+1. Escurre el maíz y los frijoles remojados. Ponlos en una olla grande con 4 litros de agua y cocina a fuego medio. (60 min)
+2. Agrega la carne de res, la de cerdo, el chorizo y la tocineta. Cocina a fuego bajo, revolviendo de vez en cuando para que no se pegue. (45 min)
+3. Añade la ahuyama y cocina revolviendo hasta que se deshaga y el locro quede espeso. Si se seca mucho, agrega agua caliente. Prueba la sal. (45 min)
+4. Para la salsa ('quiquirimichi'), calienta el aceite y sofríe la cebolla larga. Apaga y agrega el pimentón en polvo, el ají y el comino. (5 min)
+5. Sirve el locro bien caliente con una cucharada de la salsa roja por encima.
+Consejos del chef:
+- Revuelve seguido con cuchara de palo: el locro es espeso y se pega fácil.
+- Agrega el pimentón en polvo con el fuego apagado, porque se quema muy rápido.
+- En Argentina es el plato de las fiestas patrias del 25 de mayo.
+
+### Salteñas (🇧🇴 Bolivia, latinoamericana, 190 min, media, 6 porciones)
+Ingredientes:
+- 4 tazas de harina de trigo
+- 100 g de mantequilla
+- 3 cucharadas de azúcar
+- 2 huevos (1 para la masa y 1 para pintar)
+- 500 g de carne de res en cubitos pequeños
+- 2 papas en cubitos pequeños
+- 1/2 taza de arveja
+- 4 tallos de cebolla larga picados
+- 2 cucharadas de ají amarillo molido o pasta de ají
+- 1 cucharadita de comino
+- 1 cucharadita de orégano
+- 1 sobre de gelatina sin sabor (7 g)
+- 3 cucharadas de aceite
+Pasos:
+1. Para el relleno ('jigote'), sofríe la cebolla en el aceite con el ají, el comino y el orégano. (8 min)
+2. Agrega la carne y cocina hasta que cambie de color. (10 min)
+3. Añade 2 tazas de agua, la papa y la arveja. Cocina hasta que la papa esté blanda. Agrega sal y una cucharadita de azúcar. (15 min)
+4. Disuelve la gelatina en media taza de agua fría y mézclala con el relleno caliente.
+5. Pasa el relleno a un recipiente y refrigéralo hasta que cuaje como gelatina (así el jugo queda adentro). (120 min)
+6. Mientras se enfría, prepara la masa: mezcla la harina, el resto del azúcar y 1 cucharadita de sal. Agrega la mantequilla derretida caliente, 1 huevo y agua tibia de a poquitos. Amasa hasta que esté suave. (8 min)
+7. Divide la masa en 12 bolas y estira cada una en un círculo de unos 14 cm.
+8. Prende el horno a 220 °C. Pon dos cucharadas de relleno cuajado en cada círculo, cierra en forma de media luna y haz el repulgue en la parte de arriba, para que quede parada.
+9. Pinta las salteñas con el huevo batido y hornéalas hasta que estén doradas. (20 min)
+Consejos del chef:
+- La gelatina es el truco: el relleno se vuelve jugo dentro del horno.
+- Cómelas paradas y desde arriba, con cuidado, para no derramar el jugo.
+- En Bolivia se comen a media mañana, ¡nunca en la noche!
+
+### Encebollado (🇪🇨 Ecuador, latinoamericana, 60 min, media, 4 porciones)
+Ingredientes:
+- 500 g de atún fresco o albacora
+- 500 g de yuca
+- 2 cebollas moradas
+- 2 tomates
+- 2 dientes de ajo
+- 1 cucharadita de comino
+- 1 manojo de cilantro
+- 3 limones
+- 1 ají picado (opcional)
+Pasos:
+1. En una olla, hierve 6 tazas de agua con 1 tomate, media cebolla, el ajo, el comino, unas ramas de cilantro y sal. (10 min)
+2. Agrega el pescado entero y cocínalo. Sácalo y desmenúzalo en trozos. (15 min)
+3. Cuela el caldo y vuelve a ponerlo en la olla. Pela la yuca, córtala en trozos y cocínala en el caldo hasta que esté blanda. (25 min)
+4. Mientras tanto, prepara el curtido: corta la cebolla restante en plumas finas y el otro tomate en cubitos. Mézclalos con el jugo de los limones, sal y cilantro picado.
+5. Saca algunos trozos de yuca, aplástalos y devuélvelos al caldo para espesarlo. Agrega el pescado. (5 min)
+6. Sirve en platos hondos con bastante curtido encima, limón y ají al gusto. Si tienes, acompaña con chifles (tostones de plátano).
+Consejos del chef:
+- Lava la cebolla del curtido con agua y sal: pierde lo fuerte y queda crocante.
+- Agrega el curtido justo al servir para que la cebolla no se cocine.
+- En Ecuador es el plato favorito para recuperar fuerzas después de una fiesta.
+
+### Llapingachos (🇪🇨 Ecuador, latinoamericana, 90 min, media, 4 porciones)
+Ingredientes:
+- 1 kg de papa pastusa o amarilla
+- 150 g de queso fresco o mozzarella rallado
+- 3 tallos de cebolla larga picados
+- 2 cucharadas de mantequilla
+- 1 cucharadita de achiote (color)
+- 1/2 taza de maní tostado sin sal
+- 1/2 taza de leche
+- 4 huevos
+- 4 chorizos
+- 1 aguacate en tajadas
+- Hojas de lechuga para servir
+- 3 cucharadas de aceite
+Pasos:
+1. Pela las papas y cocínalas en agua con sal hasta que estén blandas. (25 min)
+2. Mientras tanto, sofríe la mitad de la cebolla en la mantequilla con el achiote. (4 min)
+3. Escurre las papas, aplástalas en caliente hasta hacer un puré sin grumos y mézclalas con el sofrito y sal. Deja que se enfríe un poco. (10 min)
+4. Forma bolitas del tamaño de un huevo, hazles un hueco, rellénalas con queso, ciérralas y aplánalas como torticas gruesas.
+5. Refrigéralas para que tomen firmeza y no se rompan al dorarlas. (15 min)
+6. Para la salsa de maní, licúa el maní con la leche, el resto de la cebolla y sal. Cocínala revolviendo hasta que espese. (5 min)
+7. Dora las torticas en un sartén con aceite, unos 4 minutos por lado, sin moverlas mucho. (10 min)
+8. En otro sartén, fríe los chorizos y luego los huevos. (12 min)
+9. Sirve 2 o 3 llapingachos por plato con huevo frito, chorizo, aguacate, lechuga y la salsa de maní por encima.
+Consejos del chef:
+- Refrigerar las torticas antes de dorarlas es lo que evita que se desarmen.
+- Voltéalas una sola vez, cuando tengan costra dorada.
+- El achiote les da el color amarillo; si no tienes, usa una pizca de cúrcuma.
