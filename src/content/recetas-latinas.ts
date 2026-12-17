@@ -102,6 +102,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/aji-de-gallina.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "2 pechugas de pollo" },
       { nombre: "pan", detalle: "4 tajadas de pan tajado (sin corteza)" },
@@ -143,6 +148,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/causa-limena.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "papa", detalle: "1 kg de papa amarilla o criolla" },
       { nombre: "ají", detalle: "2 cucharadas de pasta de ají amarillo" },
@@ -182,6 +192,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/guacamole-con-totopos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "aguacate", detalle: "3 aguacates maduros" },
       { nombre: "tomate", detalle: "1 tomate sin semillas, en cubitos" },
@@ -216,6 +231,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/chilaquiles-rojos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "tortilla", detalle: "8 tortillas de maíz" },
       { nombre: "tomate", detalle: "4 tomates maduros" },
@@ -252,6 +272,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/quesadillas-champinones.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "tortilla", detalle: "4 tortillas de harina o de maíz" },
       { nombre: "queso", detalle: "200 g de queso que se derrita (mozzarella o doble crema)" },
@@ -285,6 +310,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/enchiladas-verdes.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "2 pechugas de pollo" },
       { nombre: "tomate verde", detalle: "500 g de tomate verde (tomatillo)" },
@@ -323,6 +353,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/pozole-rojo.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de cerdo", detalle: "1 kg de carne de cerdo (pierna o espinazo) en trozos" },
       { nombre: "maíz pozolero", detalle: "1 kg de maíz pozolero cocido (o mote), escurrido" },
@@ -362,6 +397,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/empanadas-de-carne.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina", detalle: "500 g de harina de trigo" },
       { nombre: "mantequilla", detalle: "100 g de mantequilla derretida" },
@@ -399,6 +439,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/milanesa-napolitana.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de res", detalle: "4 filetes finos de res (para milanesa)" },
       { nombre: "huevo", detalle: "2 huevos" },
