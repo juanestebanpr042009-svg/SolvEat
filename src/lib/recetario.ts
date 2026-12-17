@@ -26,6 +26,21 @@ export function ingredientesEnTexto(texto: string): string[] {
       dicho = dicho.replace(patron, (m) => " ".repeat(m.length));
     }
   }
+  // Palabras sueltas como "carne" o "crema": cuentan todas sus versiones
+  // ("carne de res", "carne molida"…) si la persona no dijo cuál.
+  const yaEsta = new Set(encontrados.map((e) => normalizar(e.ing).split(" ")[0]));
+  const porPrimeraPalabra = new Map<string, string[]>();
+  for (const ing of todosLosIngredientes) {
+    const partes = normalizar(ing).split(" ");
+    if (partes.length > 1 && partes[0].length > 3) {
+      porPrimeraPalabra.set(partes[0], [...(porPrimeraPalabra.get(partes[0]) ?? []), ing]);
+    }
+  }
+  for (const [palabra, variantes] of porPrimeraPalabra) {
+    if (yaEsta.has(palabra) || variantes.length > 3) continue;
+    const pos = dicho.search(new RegExp(`\\s${palabra.replace(/[.*+?^${}()|[\]\\]/g, "")}(?:es|s)?\\s`));
+    if (pos >= 0) variantes.forEach((ing, i) => encontrados.push({ ing, pos: pos + i / 10 }));
+  }
   return encontrados.sort((a, b) => a.pos - b.pos).map((e) => e.ing);
 }
 

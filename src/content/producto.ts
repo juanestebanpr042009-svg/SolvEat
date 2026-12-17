@@ -20,6 +20,7 @@ export const producto = {
     { icono: "sonrisa" as const, titulo: "Fácil para todos", texto: "No necesitas saber de cocina." },
   ],
   // Asistente de voz en ElevenLabs (id público del agente)
+  nombreAsistente: "Gustove",
   agenteVoz: "agent_7001ma2dvf8veestk0abaspyje82",
   colores: {
     principal: "#FF7A00", // naranja
