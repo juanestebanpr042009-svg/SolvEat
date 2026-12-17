@@ -13,6 +13,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/ceviche-peruano.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "pescado", detalle: "500 g de pescado blanco fresco (corvina, tilapia o merluza)" },
       { nombre: "limón", detalle: "10 limones jugosos" },
@@ -50,6 +55,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/lomo-saltado.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de res", detalle: "500 g de lomo o solomito de res en tiras" },
       { nombre: "cebolla", detalle: "1 cebolla morada en gajos gruesos" },
