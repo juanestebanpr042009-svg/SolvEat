@@ -19,6 +19,8 @@ export const producto = {
     { icono: "reciclar" as const, titulo: "Sin desperdicio", texto: "Usas lo que ya tienes en casa." },
     { icono: "sonrisa" as const, titulo: "Fácil para todos", texto: "No necesitas saber de cocina." },
   ],
+  // Asistente de voz en ElevenLabs (id público del agente)
+  agenteVoz: "agent_7001ma2dvf8veestk0abaspyje82",
   colores: {
     principal: "#FF7A00", // naranja
     secundario: "#2E9E5B", // verde

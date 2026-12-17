@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito, Fredoka } from "next/font/google";
 import "./globals.css";
 import { producto } from "@/content/producto";
+import { AgenteVoz } from "@/components/AgenteVoz";
 
 // Títulos: Fredoka (redondita y divertida).
 const fredoka = Fredoka({
@@ -25,7 +26,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${nunito.variable} ${fredoka.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <AgenteVoz />
+      </body>
     </html>
   );
 }
