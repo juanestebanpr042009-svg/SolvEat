@@ -14,6 +14,19 @@ const AGENTE = process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID || producto.agenteVoz
 
 type Parametros = Record<string, unknown>;
 
+// Lee lo que mandó el asistente aunque el parámetro tenga otro nombre o mayúsculas
+function leer(parametros: Parametros | undefined, nombre: string): string {
+  if (!parametros || typeof parametros !== "object") return typeof parametros === "string" ? parametros : "";
+  const valor =
+    parametros[nombre] ??
+    Object.entries(parametros).find(([k]) => k.toLowerCase().includes(nombre.slice(0, 5)))?.[1] ??
+    Object.values(parametros).find((v) => typeof v === "string" || Array.isArray(v));
+  return Array.isArray(valor) ? valor.join(", ") : String(valor ?? "");
+}
+
+// "Poner ingredientes", "poner_ingredientes" y "ponerIngredientes" cuentan igual
+const clave = (nombre: string) => nombre.toLowerCase().replace(/[^a-z]/g, "");
+
 const lista = (cosas: string[]) => (cosas.length ? cosas.join(", ") : "nada");
 
 function decirPaso(receta: Receta, n: number) {
@@ -42,9 +55,9 @@ export function AgenteVoz() {
     }
 
     const herramientas = {
-      poner_ingredientes: async ({ ingredientes }: Parametros) => {
+      poner_ingredientes: async (parametros: Parametros) => {
         contar("asistente_accion", { accion: "poner_ingredientes" });
-        const encontrados = ingredientesEnTexto(String(ingredientes ?? ""));
+        const encontrados = ingredientesEnTexto(leer(parametros, "ingredientes"));
         if (encontrados.length === 0) {
           return "No encontré esos ingredientes en el recetario de SolvEat. Pídele que diga otros, por ejemplo pollo, arroz, huevo, tomate o cebolla.";
         }
@@ -62,9 +75,9 @@ export function AgenteVoz() {
         return `Puse en pantalla los ingredientes (${lista(encontrados)}) y ahora se ven estas recetas: ${opciones} Dile las opciones y pregúntale cuál quiere.`;
       },
 
-      abrir_receta: async ({ receta }: Parametros) => {
+      abrir_receta: async (parametros: Parametros) => {
         contar("asistente_accion", { accion: "abrir_receta" });
-        const r = recetaPorNombre(String(receta ?? ""));
+        const r = recetaPorNombre(leer(parametros, "receta"));
         if (!r) {
           return "No encontré esa receta en el recetario de SolvEat. Pídele que repita el nombre o que escoja una de las opciones.";
         }
@@ -107,9 +120,33 @@ export function AgenteVoz() {
       },
     };
 
+    // Cada herramienta avisa con calma si algo falla, en vez de romper la conversación
+    type Herramienta = (parametros: Parametros) => Promise<string>;
+    const seguras: Record<string, Herramienta> = {};
+    for (const [nombre, hacer] of Object.entries(herramientas) as [string, Herramienta][]) {
+      seguras[clave(nombre)] = async (parametros) => {
+        try {
+          return await hacer(parametros ?? {});
+        } catch (error) {
+          console.error(`[SolvEat] Falló la herramienta ${nombre}:`, error);
+          return "Hubo un problema en la página. Pídele que lo intente otra vez o que lo haga tocando la pantalla.";
+        }
+      };
+    }
+    // El widget busca la herramienta por su nombre exacto: aceptamos cualquier forma de escribirlo
+    const buscar = (nombre: string | symbol) => (typeof nombre === "string" ? seguras[clave(nombre)] : undefined);
+    const caja = new Proxy(seguras, {
+      get: (_, nombre) => buscar(nombre),
+      has: (_, nombre) => !!buscar(nombre),
+      getOwnPropertyDescriptor: (_, nombre) => {
+        const valor = buscar(nombre);
+        return valor ? { value: valor, writable: true, enumerable: true, configurable: true } : undefined;
+      },
+    });
+
     function alLlamar(evento: Event) {
       const detalle = (evento as CustomEvent<{ config: { clientTools?: object } }>).detail;
-      if (detalle?.config) detalle.config.clientTools = { ...detalle.config.clientTools, ...herramientas };
+      if (detalle?.config) detalle.config.clientTools = caja;
     }
     document.addEventListener("elevenlabs-convai:call", alLlamar);
     return () => document.removeEventListener("elevenlabs-convai:call", alLlamar);
