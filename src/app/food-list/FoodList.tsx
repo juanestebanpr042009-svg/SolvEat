@@ -27,7 +27,12 @@ const COLOR_CATEGORIA: Record<Receta["categoria"], string> = {
   Colombiana: secundario,
   Internacional: principal,
   Ligera: "#0E9F9A",
+  Latinoamericana: "#8B5CF6",
 };
+
+// Busca la receta en YouTube (no inventamos links de videos).
+const linkVideo = (r: Receta) =>
+  `https://www.youtube.com/results?search_query=${encodeURIComponent(`receta ${r.nombre}`).replace(/%20/g, "+")}`;
 
 // Busca en lo que dijo la persona los ingredientes del recetario.
 // Acepta plurales ("tomates", "limones") y nombres de dos palabras ("carne molida").
@@ -331,6 +336,7 @@ export function FoodList() {
                       aria-hidden="true"
                     />
                     <span className="flex flex-1 flex-col gap-2 p-5">
+                      <span className="text-sm font-semibold text-muted">{r.receta.pais}</span>
                       <span className="font-serif text-2xl font-semibold leading-tight">{r.receta.nombre}</span>
                       <Etiquetas receta={r.receta} />
                       <span className="mt-auto flex flex-col gap-2 pt-3">
@@ -392,12 +398,25 @@ export function FoodList() {
       <header className="mt-6 flex flex-col gap-3">
         <span className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest" style={{ color: secundario }}>
           {receta.categoria}
+          <span className="normal-case tracking-normal text-sm text-muted">{receta.pais}</span>
           <Especial receta={receta} />
         </span>
         <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">{receta.nombre}</h1>
         <Etiquetas receta={receta} />
-        <div className="mt-2">
+        <div className="mt-2 flex flex-wrap items-center gap-3">
           <BotonFavorita key={receta.id} recetaId={receta.id} />
+          <a
+            href={linkVideo(receta)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => contar("video_abierto", { receta_id: receta.id, receta: receta.nombre })}
+            className="boton-vivo inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-sm font-bold text-foreground hover:bg-stone-50"
+          >
+            🎬 Ver video
+            <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white" style={{ background: principal }}>
+              Pro
+            </span>
+          </a>
         </div>
       </header>
 

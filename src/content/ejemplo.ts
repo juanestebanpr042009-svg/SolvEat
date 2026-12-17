@@ -1,3 +1,5 @@
+import { recetasLatinas } from "./recetas-latinas";
+
 // Recetas de EJEMPLO para el Food List.
 // Tienen la misma forma que tendrá el recetario en la base de datos (Capa 3),
 // así después solo cambiamos de dónde salen.
@@ -22,7 +24,8 @@ export type Foto = {
 export type Receta = {
   id: string;
   nombre: string;
-  categoria: "Colombiana" | "Internacional" | "Ligera";
+  categoria: "Colombiana" | "Internacional" | "Ligera" | "Latinoamericana";
+  pais: string; // bandera y país de origen: "🇵🇪 Perú"
   tiempoMin: number;
   dificultad: "Fácil" | "Media";
   especial: boolean; // preparaciones especiales de más de 1 hora
@@ -38,6 +41,7 @@ export const recetas: Receta[] = [
     id: "arroz-con-pollo",
     nombre: "Arroz con pollo",
     categoria: "Colombiana",
+    pais: "🇨🇴 Colombia",
     tiempoMin: 60,
     dificultad: "Media",
     especial: false,
@@ -79,6 +83,7 @@ export const recetas: Receta[] = [
     id: "bandeja-paisa",
     nombre: "Bandeja paisa sencilla",
     categoria: "Colombiana",
+    pais: "🇨🇴 Colombia",
     tiempoMin: 45,
     dificultad: "Media",
     especial: false,
@@ -120,6 +125,7 @@ export const recetas: Receta[] = [
     id: "sudado-de-pollo",
     nombre: "Sudado de pollo",
     categoria: "Colombiana",
+    pais: "🇨🇴 Colombia",
     tiempoMin: 60,
     dificultad: "Fácil",
     especial: false,
@@ -161,6 +167,7 @@ export const recetas: Receta[] = [
     id: "arepas-rellenas",
     nombre: "Arepas rellenas de pollo y queso",
     categoria: "Colombiana",
+    pais: "🇨🇴 Colombia",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -199,6 +206,7 @@ export const recetas: Receta[] = [
     id: "pasta-carbonara",
     nombre: "Pasta carbonara",
     categoria: "Internacional",
+    pais: "🇮🇹 Italia",
     tiempoMin: 30,
     dificultad: "Media",
     especial: false,
@@ -236,6 +244,7 @@ export const recetas: Receta[] = [
     id: "pollo-teriyaki",
     nombre: "Pollo teriyaki con arroz",
     categoria: "Internacional",
+    pais: "🇯🇵 Japón",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -275,6 +284,7 @@ export const recetas: Receta[] = [
     id: "tacos-de-carne",
     nombre: "Tacos de carne",
     categoria: "Internacional",
+    pais: "🇲🇽 México",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -315,6 +325,7 @@ export const recetas: Receta[] = [
     id: "lasana-de-pollo",
     nombre: "Lasaña de pollo",
     categoria: "Internacional",
+    pais: "🇮🇹 Italia",
     tiempoMin: 60,
     dificultad: "Media",
     especial: false,
@@ -357,6 +368,7 @@ export const recetas: Receta[] = [
     id: "shakshuka",
     nombre: "Shakshuka",
     categoria: "Internacional",
+    pais: "🇹🇳 Túnez",
     tiempoMin: 35,
     dificultad: "Fácil",
     especial: false,
@@ -397,6 +409,7 @@ export const recetas: Receta[] = [
     id: "bowl-de-quinoa",
     nombre: "Bowl de quinoa con aguacate",
     categoria: "Ligera",
+    pais: "🇺🇸 Estados Unidos",
     tiempoMin: 30,
     dificultad: "Fácil",
     especial: false,
@@ -436,6 +449,7 @@ export const recetas: Receta[] = [
     id: "ensalada-cesar",
     nombre: "Ensalada César con pollo",
     categoria: "Ligera",
+    pais: "🇲🇽 México",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -477,6 +491,7 @@ export const recetas: Receta[] = [
     id: "ajiaco",
     nombre: "Ajiaco santafereño",
     categoria: "Colombiana",
+    pais: "🇨🇴 Colombia",
     tiempoMin: 90,
     dificultad: "Media",
     especial: true,
@@ -515,4 +530,5 @@ export const recetas: Receta[] = [
       "Las guascas son el sabor secreto del ajiaco: no las cambies por otra hierba.",
     ],
   },
+  ...recetasLatinas,
 ];
