@@ -55,9 +55,21 @@ function ingredientesEnTexto(texto: string): string[] {
 
 type Resultado = { receta: Receta; tengo: string[]; falta: string[] };
 
-function buscarRecetas(lista: string[]): Resultado[] {
+// Filtros de tiempo para los resultados
+const FILTROS = [
+  { id: "todas", icono: "⚡", nombre: "Todas", cabe: () => true },
+  { id: "20", icono: "⏱️", nombre: "Hasta 20 min", cabe: (r: Receta) => r.tiempoMin <= 20 },
+  { id: "40", icono: "🍳", nombre: "Hasta 40 min", cabe: (r: Receta) => r.tiempoMin <= 40 },
+  { id: "60", icono: "🕐", nombre: "Hasta 1 hora", cabe: (r: Receta) => r.tiempoMin <= 60 },
+  { id: "especiales", icono: "⭐", nombre: "Especiales (+1 hora)", cabe: (r: Receta) => r.tiempoMin > 60 },
+] as const;
+type FiltroTiempo = (typeof FILTROS)[number]["id"];
+
+function buscarRecetas(lista: string[], filtro: FiltroTiempo = "todas"): Resultado[] {
   const mios = new Set(lista.map(normalizar));
+  const cabe = FILTROS.find((f) => f.id === filtro)!.cabe;
   return recetas
+    .filter((receta) => cabe(receta))
     .map((receta) => {
       const nombres = receta.ingredientes.map((i) => i.nombre);
       const tengo = nombres.filter((n) => mios.has(normalizar(n)));
@@ -112,6 +124,7 @@ export function FoodList() {
   const [elegida, setElegida] = useState<Resultado | null>(null);
   const [aviso, setAviso] = useState<{ texto: string; tipo: "ok" | "error" } | null>(null);
   const [cocinando, setCocinando] = useState(false);
+  const [filtro, setFiltro] = useState<FiltroTiempo>("todas");
   const [estadoVoz, setEstadoVoz] = useState<"listo" | "escuchando" | "entendiendo">("listo");
 
   useEffect(() => {
@@ -142,7 +155,8 @@ export function FoodList() {
       .slice(0, 6);
   }, [texto, lista]);
 
-  const resultados = useMemo(() => buscarRecetas(lista), [lista]);
+  const todas = useMemo(() => buscarRecetas(lista), [lista]);
+  const resultados = useMemo(() => buscarRecetas(lista, filtro), [lista, filtro]);
 
   function agregar(ingrediente: string) {
     const limpio = ingrediente.trim().toLowerCase();
@@ -253,8 +267,9 @@ export function FoodList() {
             contar("recetas_buscadas", {
               cantidad_ingredientes: lista.length,
               ingredientes: lista,
-              resultados: resultados.length,
+              resultados: todas.length,
             });
+            setFiltro("todas");
             irA(2);
           }}
           disabled={lista.length === 0}
@@ -272,7 +287,7 @@ export function FoodList() {
     return (
       <section className="entrar mx-auto flex w-full max-w-5xl flex-col items-center text-center">
         <Pasos actual={2} />
-        {resultados.length === 0 ? (
+        {todas.length === 0 ? (
           <>
             <h1 className="font-serif text-3xl font-semibold md:text-4xl">
               Ups, aún no tenemos recetas con eso 😅
@@ -302,7 +317,38 @@ export function FoodList() {
                 ))}
               </ul>
             </div>
-            <ul className="mt-10 grid w-full gap-6 text-left md:grid-cols-3">
+            <div
+              className="-mx-4 mt-8 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:w-full md:flex-wrap md:justify-center md:overflow-visible md:px-0"
+              role="group"
+              aria-label="Filtrar por tiempo"
+            >
+              {FILTROS.map((f) => {
+                const activo = filtro === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    onClick={() => {
+                      if (activo) return;
+                      setFiltro(f.id);
+                      contar("filtro_tiempo", { filtro: f.nombre });
+                    }}
+                    aria-pressed={activo}
+                    className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-bold transition duration-200 hover:-translate-y-0.5 ${
+                      activo ? "pop text-white shadow-md" : "border-border bg-white text-stone-700 hover:bg-stone-50"
+                    }`}
+                    style={activo ? { background: principal, borderColor: principal } : undefined}
+                  >
+                    {f.icono} {f.nombre}
+                  </button>
+                );
+              })}
+            </div>
+            {resultados.length === 0 ? (
+              <p className="entrar mt-10 max-w-md rounded-2xl bg-orange-50 px-6 py-5 text-stone-700">
+                Con ese tiempo no encontramos recetas con tus ingredientes. Prueba con más tiempo ⏱️
+              </p>
+            ) : (
+            <ul key={filtro} className="mt-8 grid w-full gap-6 text-left md:grid-cols-3">
               {resultados.map((r, n) => (
                 <li key={r.receta.id} className="entrar" style={{ animationDelay: `${150 + n * 120}ms` }}>
                   <button
@@ -338,6 +384,7 @@ export function FoodList() {
                     <span className="flex flex-1 flex-col gap-2 p-5">
                       <span className="text-sm font-semibold text-muted">{r.receta.pais}</span>
                       <span className="font-serif text-2xl font-semibold leading-tight">{r.receta.nombre}</span>
+                      <span className="text-sm leading-relaxed text-stone-500">{r.receta.descripcion}</span>
                       <Etiquetas receta={r.receta} />
                       <span className="mt-auto flex flex-col gap-2 pt-3">
                         <span className="flex items-center justify-between text-sm font-semibold">
@@ -369,6 +416,7 @@ export function FoodList() {
                 </li>
               ))}
             </ul>
+            )}
             <button onClick={() => irA(1)} className={`${BOTON_SECUNDARIO} mt-10`}>
               ← Cambiar ingredientes
             </button>
@@ -481,6 +529,12 @@ export function FoodList() {
                 </li>
               ))}
             </ul>
+          </aside>
+
+          <aside className="mt-6 rounded-2xl border border-border bg-white p-6">
+            <h3 className="mb-2 font-serif text-xl font-semibold">🍽️ Sobre este plato</h3>
+            <p className="leading-relaxed text-stone-700">{receta.descripcion}</p>
+            <p className="mt-3 text-sm font-semibold text-muted">{receta.pais}</p>
           </aside>
         </section>
       </div>

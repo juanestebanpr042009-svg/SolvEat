@@ -26,6 +26,7 @@ export type Receta = {
   nombre: string;
   categoria: "Colombiana" | "Internacional" | "Ligera" | "Latinoamericana";
   pais: string; // bandera y país de origen: "🇵🇪 Perú"
+  descripcion: string; // 1 o 2 frases cortas sobre el plato
   tiempoMin: number;
   dificultad: "Fácil" | "Media";
   especial: boolean; // preparaciones especiales de más de 1 hora
@@ -42,6 +43,7 @@ export const recetas: Receta[] = [
     nombre: "Arroz con pollo",
     categoria: "Colombiana",
     pais: "🇨🇴 Colombia",
+    descripcion: "El almuerzo de domingo en casa colombiana: arroz amarillito, jugoso y lleno de pollo y verduras en una sola olla.",
     tiempoMin: 60,
     dificultad: "Media",
     especial: false,
@@ -84,6 +86,7 @@ export const recetas: Receta[] = [
     nombre: "Bandeja paisa sencilla",
     categoria: "Colombiana",
     pais: "🇨🇴 Colombia",
+    descripcion: "El plato más famoso de Antioquia: un festín de fríjoles, arroz, carne, huevo, plátano y arepa para recargar energía.",
     tiempoMin: 45,
     dificultad: "Media",
     especial: false,
@@ -126,6 +129,7 @@ export const recetas: Receta[] = [
     nombre: "Sudado de pollo",
     categoria: "Colombiana",
     pais: "🇨🇴 Colombia",
+    descripcion: "Pollo cocinado lento en un guiso de tomate y cebolla con papa: comida casera que sabe a abuela.",
     tiempoMin: 60,
     dificultad: "Fácil",
     especial: false,
@@ -168,6 +172,7 @@ export const recetas: Receta[] = [
     nombre: "Arepas rellenas de pollo y queso",
     categoria: "Colombiana",
     pais: "🇨🇴 Colombia",
+    descripcion: "La arepa de siempre convertida en un bolsillo calientito lleno de pollo y queso derretido.",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -207,6 +212,7 @@ export const recetas: Receta[] = [
     nombre: "Pasta carbonara",
     categoria: "Internacional",
     pais: "🇮🇹 Italia",
+    descripcion: "La receta romana original: pasta cremosa hecha solo con huevo, queso y tocineta, sin una gota de crema.",
     tiempoMin: 30,
     dificultad: "Media",
     especial: false,
@@ -245,6 +251,7 @@ export const recetas: Receta[] = [
     nombre: "Pollo teriyaki con arroz",
     categoria: "Internacional",
     pais: "🇯🇵 Japón",
+    descripcion: "Pollo brillante y dulce-salado con la salsa más famosa de Japón, sobre una cama de arroz.",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -285,6 +292,7 @@ export const recetas: Receta[] = [
     nombre: "Tacos de carne",
     categoria: "Internacional",
     pais: "🇲🇽 México",
+    descripcion: "Tortillas calientes con carne jugosa, cebolla, cilantro y limón: la comida callejera favorita de México.",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -326,6 +334,7 @@ export const recetas: Receta[] = [
     nombre: "Lasaña de pollo",
     categoria: "Internacional",
     pais: "🇮🇹 Italia",
+    descripcion: "Capas de pasta, pollo y salsa cremosa gratinadas con queso: perfecta para compartir en familia.",
     tiempoMin: 60,
     dificultad: "Media",
     especial: false,
@@ -369,6 +378,7 @@ export const recetas: Receta[] = [
     nombre: "Shakshuka",
     categoria: "Internacional",
     pais: "🇹🇳 Túnez",
+    descripcion: "Huevos pochados en una salsa especiada de tomate y pimentón, el desayuno estrella del norte de África.",
     tiempoMin: 35,
     dificultad: "Fácil",
     especial: false,
@@ -410,6 +420,7 @@ export const recetas: Receta[] = [
     nombre: "Bowl de quinoa con aguacate",
     categoria: "Ligera",
     pais: "🇺🇸 Estados Unidos",
+    descripcion: "Un bowl fresco y colorido con quinoa, aguacate y verduras: ligero, lleno de energía y listo en minutos.",
     tiempoMin: 30,
     dificultad: "Fácil",
     especial: false,
@@ -450,6 +461,7 @@ export const recetas: Receta[] = [
     nombre: "Ensalada César con pollo",
     categoria: "Ligera",
     pais: "🇲🇽 México",
+    descripcion: "Nació en Tijuana en los años 20: lechuga crocante, pollo, crutones y su famosa salsa cremosa.",
     tiempoMin: 25,
     dificultad: "Fácil",
     especial: false,
@@ -492,6 +504,7 @@ export const recetas: Receta[] = [
     nombre: "Ajiaco santafereño",
     categoria: "Colombiana",
     pais: "🇨🇴 Colombia",
+    descripcion: "El tesoro de Bogotá: sopa espesa de tres papas, pollo, mazorca y guascas, con crema y alcaparras.",
     tiempoMin: 90,
     dificultad: "Media",
     especial: true,

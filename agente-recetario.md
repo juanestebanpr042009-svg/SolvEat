@@ -3,6 +3,7 @@
 Las 62 recetas de SolvEat con su país, ingredientes, cantidades, pasos y consejos. Úsalas para recomendar recetas según los ingredientes de la persona y guiarla paso a paso.
 
 ### Arroz con pollo (🇨🇴 Colombia, colombiana, 60 min, media, 4 porciones)
+El almuerzo de domingo en casa colombiana: arroz amarillito, jugoso y lleno de pollo y verduras en una sola olla.
 Ingredientes:
 - 500 g de pechuga de pollo
 - 2 tazas (400 g) de arroz blanco
@@ -29,6 +30,7 @@ Consejos del chef:
 - Un toque de color: agrega 1/2 cucharadita de color (achiote) al sofrito.
 
 ### Bandeja paisa sencilla (🇨🇴 Colombia, colombiana, 45 min, media, 2 porciones)
+El plato más famoso de Antioquia: un festín de fríjoles, arroz, carne, huevo, plátano y arepa para recargar energía.
 Ingredientes:
 - 2 tazas (400 g) de frijol rojo cocido con su caldo
 - 2 tazas (300 g) de arroz blanco cocido
@@ -55,6 +57,7 @@ Consejos del chef:
 - Sirve todo bien caliente; arma la bandeja justo al final.
 
 ### Sudado de pollo (🇨🇴 Colombia, colombiana, 60 min, fácil, 4 porciones)
+Pollo cocinado lento en un guiso de tomate y cebolla con papa: comida casera que sabe a abuela.
 Ingredientes:
 - 1 kg de pollo en presas (pierna y contramuslo)
 - 4 papas pastusas medianas (600 g)
@@ -81,6 +84,7 @@ Consejos del chef:
 - Queda aún más rico al día siguiente: los sabores se mezclan.
 
 ### Arepas rellenas de pollo y queso (🇨🇴 Colombia, colombiana, 25 min, fácil, 4 porciones)
+La arepa de siempre convertida en un bolsillo calientito lleno de pollo y queso derretido.
 Ingredientes:
 - 4 arepas blancas medianas
 - 250 g de pechuga cocida y desmechada
@@ -104,6 +108,7 @@ Consejos del chef:
 - Sirve con un poquito de aguacate o hogao para darle frescura.
 
 ### Pasta carbonara (🇮🇹 Italia, internacional, 30 min, media, 2 porciones)
+La receta romana original: pasta cremosa hecha solo con huevo, queso y tocineta, sin una gota de crema.
 Ingredientes:
 - 200 g de espagueti
 - 2 yemas y 1 huevo entero
@@ -126,6 +131,7 @@ Consejos del chef:
 - La carbonara original no lleva crema de leche: la cremosidad sale del huevo y el queso.
 
 ### Pollo teriyaki con arroz (🇯🇵 Japón, internacional, 25 min, fácil, 2 porciones)
+Pollo brillante y dulce-salado con la salsa más famosa de Japón, sobre una cama de arroz.
 Ingredientes:
 - 400 g de pechuga de pollo en cubos de 3 cm
 - 4 cucharadas (60 ml) de salsa de soya
@@ -150,6 +156,7 @@ Consejos del chef:
 - Acompaña con brócoli al vapor para un plato más completo.
 
 ### Tacos de carne (🇲🇽 México, internacional, 25 min, fácil, 3 porciones)
+Tortillas calientes con carne jugosa, cebolla, cilantro y limón: la comida callejera favorita de México.
 Ingredientes:
 - 6 tortillas de maíz pequeñas
 - 400 g de carne molida de res
@@ -175,6 +182,7 @@ Consejos del chef:
 - El limón en el aguacate evita que se ponga negro.
 
 ### Lasaña de pollo (🇮🇹 Italia, internacional, 60 min, media, 6 porciones)
+Capas de pasta, pollo y salsa cremosa gratinadas con queso: perfecta para compartir en familia.
 Ingredientes:
 - 12 láminas de lasaña precocida (250 g)
 - 500 g de pechuga cocida y desmechada
@@ -202,6 +210,7 @@ Consejos del chef:
 - Reposar 5 minutos es clave: si la cortas de una, se desarma.
 
 ### Shakshuka (🇹🇳 Túnez, internacional, 35 min, fácil, 2 porciones)
+Huevos pochados en una salsa especiada de tomate y pimentón, el desayuno estrella del norte de África.
 Ingredientes:
 - 4 huevos
 - 4 tomates maduros (600 g) picados
@@ -227,6 +236,7 @@ Consejos del chef:
 - Un poco de queso campesino desmoronado encima le queda delicioso.
 
 ### Bowl de quinoa con aguacate (🇺🇸 Estados Unidos, ligera, 30 min, fácil, 2 porciones)
+Un bowl fresco y colorido con quinoa, aguacate y verduras: ligero, lleno de energía y listo en minutos.
 Ingredientes:
 - 1 taza (180 g) de quinoa
 - 1 aguacate grande
@@ -251,6 +261,7 @@ Consejos del chef:
 - Si lo vas a llevar al colegio o al trabajo, lleva el aderezo aparte.
 
 ### Ensalada César con pollo (🇲🇽 México, ligera, 25 min, fácil, 2 porciones)
+Nació en Tijuana en los años 20: lechuga crocante, pollo, crutones y su famosa salsa cremosa.
 Ingredientes:
 - 1 lechuga romana grande (400 g)
 - 1 pechuga de pollo (300 g)
@@ -277,6 +288,7 @@ Consejos del chef:
 - Mezcla el aderezo justo antes de servir para que la lechuga siga crocante.
 
 ### Ajiaco santafereño (🇨🇴 Colombia, colombiana, 90 min, media, 6 porciones)
+El tesoro de Bogotá: sopa espesa de tres papas, pollo, mazorca y guascas, con crema y alcaparras.
 Ingredientes:
 - 1 kg de pechuga de pollo con hueso
 - 1,5 kg de papa: 500 g criolla, 500 g pastusa y 500 g sabanera
@@ -304,6 +316,7 @@ Consejos del chef:
 - Las guascas son el sabor secreto del ajiaco: no las cambies por otra hierba.
 
 ### Ceviche peruano (🇵🇪 Perú, latinoamericana, 40 min, media, 4 porciones)
+El clásico de Lima: pescado fresco 'cocinado' en limón, con el toque picante del ají.
 Ingredientes:
 - 500 g de pescado blanco fresco (corvina, tilapia o merluza)
 - 10 limones jugosos
@@ -330,6 +343,7 @@ Consejos del chef:
 - El jugo que sobra se llama leche de tigre: sírvelo en un vasito, ¡es lo mejor!
 
 ### Lomo saltado (🇵🇪 Perú, latinoamericana, 40 min, media, 4 porciones)
+Carne salteada a fuego alto con salsa de soya y papas fritas: la mezcla perfecta de Perú y China.
 Ingredientes:
 - 500 g de lomo o solomito de res en tiras
 - 1 cebolla morada en gajos gruesos
@@ -361,6 +375,7 @@ Consejos del chef:
 - Agrega las papas al final para que no pierdan lo crujiente.
 
 ### Ají de gallina (🇵🇪 Perú, latinoamericana, 50 min, media, 4 porciones)
+Pollo desmechado en una crema suave de ají amarillo, pan y queso: el abrazo de la cocina limeña.
 Ingredientes:
 - 2 pechugas de pollo
 - 4 tajadas de pan tajado (sin corteza)
@@ -391,6 +406,7 @@ Consejos del chef:
 - Queda aún mejor con unas aceitunas negras encima, como lo sirven en Lima.
 
 ### Causa limeña (🇵🇪 Perú, latinoamericana, 75 min, media, 6 porciones)
+Capas de puré de papa amarilla con limón y ají, rellenas de pollo y aguacate. Fresca y llena de color.
 Ingredientes:
 - 1 kg de papa amarilla o criolla
 - 2 cucharadas de pasta de ají amarillo
@@ -417,6 +433,7 @@ Consejos del chef:
 - Puedes cambiar el pollo por atún de lata con mayonesa: queda igual de rica.
 
 ### Guacamole con totopos (🇲🇽 México, latinoamericana, 20 min, fácil, 4 porciones)
+El dip más famoso de México: aguacate machacado con limón, tomate y cilantro, con totopos crujientes.
 Ingredientes:
 - 3 aguacates maduros
 - 1 tomate sin semillas, en cubitos
@@ -440,6 +457,7 @@ Consejos del chef:
 - Agrega el tomate sin semillas para que el guacamole no se ponga aguado.
 
 ### Chilaquiles rojos (🇲🇽 México, latinoamericana, 35 min, fácil, 4 porciones)
+El desayuno mexicano para empezar con todo: totopos bañados en salsa roja con huevo, crema y queso.
 Ingredientes:
 - 8 tortillas de maíz
 - 4 tomates maduros
@@ -465,6 +483,7 @@ Consejos del chef:
 - Para chilaquiles verdes, cambia el tomate rojo por tomate verde.
 
 ### Quesadillas de queso y champiñones (🇲🇽 México, latinoamericana, 20 min, fácil, 2 porciones)
+Tortillas doradas con queso que se estira y champiñones salteados: listas en un ratico.
 Ingredientes:
 - 4 tortillas de harina o de maíz
 - 200 g de queso que se derrita (mozzarella o doble crema)
@@ -487,6 +506,7 @@ Consejos del chef:
 - Puedes agregar pollo desmechado o maíz para hacerla más completa.
 
 ### Enchiladas verdes de pollo (🇲🇽 México, latinoamericana, 55 min, media, 4 porciones)
+Tortillas rellenas de pollo, bañadas en salsa verde de tomatillo y gratinadas con queso y crema.
 Ingredientes:
 - 2 pechugas de pollo
 - 500 g de tomate verde (tomatillo)
@@ -514,6 +534,7 @@ Consejos del chef:
 - Puedes armarlas con anticipación y hornearlas justo antes de comer.
 
 ### Pozole rojo (🇲🇽 México, latinoamericana, 150 min, media, 6 porciones)
+Caldo de fiesta mexicano con maíz gigante y cerdo, que cada quien decora con lechuga, rábano y limón.
 Ingredientes:
 - 1 kg de carne de cerdo (pierna o espinazo) en trozos
 - 1 kg de maíz pozolero cocido (o mote), escurrido
@@ -540,6 +561,7 @@ Consejos del chef:
 - Es un plato de fiesta: sabe todavía mejor al día siguiente.
 
 ### Empanadas de carne (🇦🇷 Argentina, latinoamericana, 100 min, media, 6 porciones)
+Horneadas, doradas y con su repulgue trenzado: las empanadas que no faltan en ninguna reunión argentina.
 Ingredientes:
 - 500 g de harina de trigo
 - 100 g de mantequilla derretida
@@ -566,6 +588,7 @@ Consejos del chef:
 - Puedes congelarlas crudas y hornearlas directo del congelador unos minutos más.
 
 ### Milanesa a la napolitana (🇦🇷 Argentina, latinoamericana, 40 min, media, 4 porciones)
+Milanesa crocante cubierta de salsa de tomate, jamón y queso gratinado. Un clásico de Buenos Aires.
 Ingredientes:
 - 4 filetes finos de res (para milanesa)
 - 2 huevos
@@ -592,6 +615,7 @@ Consejos del chef:
 - El aceite debe estar caliente: si al poner la milanesa no burbujea, espera un poco más.
 
 ### Choripán con chimichurri (🇦🇷 Argentina, latinoamericana, 40 min, fácil, 4 porciones)
+Pan crujiente con chorizo a la parrilla y chimichurri: el sabor de los asados argentinos.
 Ingredientes:
 - 4 chorizos
 - 4 panes franceses o baguette
@@ -613,6 +637,7 @@ Consejos del chef:
 - Fuego medio, no alto: el chorizo se tiene que cocinar por dentro antes de quemarse por fuera.
 
 ### Pão de queijo (🇧🇷 Brasil, latinoamericana, 50 min, fácil, 6 porciones)
+Bolitas brasileñas de almidón de yuca y queso: crocantes por fuera y elásticas por dentro.
 Ingredientes:
 - 500 g de almidón de yuca (tapioca)
 - 1 taza de leche (240 ml)
@@ -633,6 +658,7 @@ Consejos del chef:
 - Cómelos calientes: por fuera crujientes y por dentro elásticos, ¡esa es la magia!
 
 ### Brigadeiros (🇧🇷 Brasil, latinoamericana, 50 min, fácil, 6 porciones)
+El dulce de todas las fiestas en Brasil: bolitas de chocolate cremoso cubiertas de chispitas.
 Ingredientes:
 - 1 lata de leche condensada (395 g)
 - 2 cucharadas de cacao en polvo sin azúcar
@@ -651,6 +677,7 @@ Consejos del chef:
 - Si quieres que queden más firmes, mete la mezcla 15 minutos en la nevera antes de armar.
 
 ### Arepas reina pepiada (🇻🇪 Venezuela, latinoamericana, 50 min, media, 4 porciones)
+La arepa más famosa de Venezuela, rellena de una ensalada cremosa de pollo y aguacate.
 Ingredientes:
 - 2 tazas de harina de maíz precocida
 - 1 pechuga de pollo grande
@@ -675,6 +702,7 @@ Consejos del chef:
 - Se llama 'reina pepiada' en honor a una reina de belleza venezolana de los años 50.
 
 ### Pabellón criollo (🇻🇪 Venezuela, latinoamericana, 160 min, media, 4 porciones)
+El plato nacional de Venezuela: carne mechada, caraotas negras, arroz y tajadas de plátano maduro.
 Ingredientes:
 - 800 g de falda de res
 - 2 tazas de frijoles negros cocidos (o 1 lata)
@@ -702,6 +730,7 @@ Consejos del chef:
 - Si le pones un huevo frito encima, en Venezuela se llama 'pabellón a caballo'.
 
 ### Patacones con hogao (🇨🇴 Colombia, colombiana, 30 min, fácil, 4 porciones)
+Plátano verde frito dos veces y bien crocante, con el hogao de tomate y cebolla de toda la vida.
 Ingredientes:
 - 2 plátanos verdes
 - 1 1/2 tazas de aceite para freír
@@ -725,6 +754,7 @@ Consejos del chef:
 - Si te sobra hogao, guárdalo en la nevera: sirve para arepas, huevos y arroz.
 
 ### Sancocho de gallina (🇨🇴 Colombia, colombiana, 120 min, media, 6 porciones)
+La sopa de los paseos de olla: caldo dorado con gallina, yuca, papa, plátano y mazorca.
 Ingredientes:
 - 1 gallina o pollo campesino en presas (1,5 kg)
 - 4 papas pastusas medianas
@@ -752,6 +782,7 @@ Consejos del chef:
 - Es todavía mejor hecho en leña, como en los paseos de olla.
 
 ### Changua (🇨🇴 Colombia, colombiana, 15 min, fácil, 2 porciones)
+El desayuno de los Andes colombianos: caldo de leche con huevo, cilantro y calado. Perfecto para el frío.
 Ingredientes:
 - 2 tazas de leche (480 ml)
 - 2 huevos
@@ -769,6 +800,7 @@ Consejos del chef:
 - Es el desayuno clásico de Bogotá y Boyacá: perfecto para un día frío.
 
 ### Huevos pericos (🇨🇴 Colombia, colombiana, 15 min, fácil, 2 porciones)
+Huevos revueltos con tomate y cebolla larga, el desayuno colombiano que nunca falla.
 Ingredientes:
 - 4 huevos
 - 2 tomates maduros picados
@@ -789,6 +821,7 @@ Consejos del chef:
 - Con un chocolate caliente y queso es el desayuno colombiano perfecto.
 
 ### Pupusas de queso (🇸🇻 El Salvador, latinoamericana, 55 min, media, 4 porciones)
+El orgullo de El Salvador: tortillas gruesas de maíz rellenas de queso, con curtido y salsa.
 Ingredientes:
 - 2 tazas de harina de maíz precocida
 - 250 g de quesillo o mozzarella rallado
@@ -816,6 +849,7 @@ Consejos del chef:
 - En El Salvador se comen con la mano, ¡y el curtido no puede faltar!
 
 ### Gallo pinto (🇨🇷 Costa Rica, latinoamericana, 20 min, fácil, 4 porciones)
+Arroz y frijoles negros salteados juntos: el desayuno de cada día en Costa Rica.
 Ingredientes:
 - 2 tazas de arroz blanco cocido (mejor del día anterior)
 - 2 tazas de frijoles negros cocidos con un poco de su caldo
@@ -836,6 +870,7 @@ Consejos del chef:
 - Es el desayuno típico de Costa Rica y Nicaragua: ¡los dos países dicen que es suyo!
 
 ### Mangú con los tres golpes (🇩🇴 República Dominicana, latinoamericana, 40 min, fácil, 4 porciones)
+Puré suave de plátano verde con cebolla encurtida, salami, queso frito y huevo: el desayuno dominicano.
 Ingredientes:
 - 4 plátanos verdes
 - 3 cucharadas de mantequilla
@@ -861,6 +896,7 @@ Consejos del chef:
 - Remoja el queso en agua 5 minutos antes de freírlo para que no se pegue.
 
 ### Ropa vieja (🇨🇺 Cuba, latinoamericana, 145 min, media, 4 porciones)
+Carne deshilachada en salsa de tomate y pimentones. Se llama así porque parece tela, ¡pero es puro sabor cubano!
 Ingredientes:
 - 1 kg de falda de res
 - 2 cebollas (media para cocinar la carne y el resto en tiras)
@@ -886,6 +922,7 @@ Consejos del chef:
 - Como muchos guisos, sabe mejor al día siguiente.
 
 ### Moros y cristianos (🇨🇺 Cuba, latinoamericana, 50 min, fácil, 4 porciones)
+Arroz cocinado con frijoles negros: un clásico cubano que acompaña cualquier plato.
 Ingredientes:
 - 2 tazas de arroz blanco crudo, lavado
 - 2 tazas de frijoles negros cocidos, con 1 taza de su caldo
@@ -908,6 +945,7 @@ Consejos del chef:
 - El nombre viene de los colores: los frijoles negros (moros) y el arroz blanco (cristianos).
 
 ### Mofongo (🇵🇷 Puerto Rico, latinoamericana, 35 min, media, 2 porciones)
+Plátano verde frito y machacado con ajo y chicharrón, en forma de cúpula. El rey de Puerto Rico.
 Ingredientes:
 - 3 plátanos verdes
 - 4 dientes de ajo
@@ -928,6 +966,7 @@ Consejos del chef:
 - El pilón de madera es tradicional, pero un bol firme y un vaso funcionan igual.
 
 ### Feijoada (🇧🇷 Brasil, latinoamericana, 170 min, media, 6 porciones)
+El plato nacional de Brasil: frijoles negros cocinados lento con carnes, servidos con arroz y naranja.
 Ingredientes:
 - 500 g de frijoles negros secos, remojados desde la noche anterior
 - 500 g de costilla de cerdo en trozos
@@ -952,6 +991,7 @@ Consejos del chef:
 - En Brasil es el almuerzo de los sábados con toda la familia.
 
 ### Coxinha (🇧🇷 Brasil, latinoamericana, 80 min, media, 6 porciones)
+Croquetas brasileñas en forma de gota, rellenas de pollo cremoso. El pasabocas más pedido de Brasil.
 Ingredientes:
 - 1 pechuga grande de pollo (500 g)
 - 1 cebolla picada
@@ -977,6 +1017,7 @@ Consejos del chef:
 - Su nombre significa 'muslito' en portugués, por su forma.
 
 ### Pastel de choclo (🇨🇱 Chile, latinoamericana, 90 min, media, 6 porciones)
+Pastel chileno de carne, pollo y huevo cubierto con una crema de maíz dorada y caramelizada.
 Ingredientes:
 - 6 mazorcas tiernas (choclo)
 - 500 g de carne molida de res
@@ -1005,6 +1046,7 @@ Consejos del chef:
 - En Chile lo hacen en platos de greda individuales, pero en una fuente queda igual de rico.
 
 ### Sopaipillas (🇨🇱 Chile, latinoamericana, 55 min, fácil, 6 porciones)
+Discos de masa de zapallo fritos, el antojo chileno de los días de lluvia.
 Ingredientes:
 - 250 g de ahuyama (zapallo)
 - 3 tazas de harina de trigo
@@ -1025,6 +1067,7 @@ Consejos del chef:
 - En Chile se comen sobre todo en días de lluvia, ¡son su comida reconfortante!
 
 ### Locro (🇦🇷 Argentina, latinoamericana, 180 min, media, 6 porciones)
+Guiso espeso de maíz, zapallo, frijoles y carnes: el plato de las fiestas patrias argentinas.
 Ingredientes:
 - 500 g de maíz blanco partido (o maíz pozolero), remojado desde la noche anterior
 - 1 taza de frijoles blancos, remojados desde la noche anterior
@@ -1050,6 +1093,7 @@ Consejos del chef:
 - En Argentina es el plato de las fiestas patrias del 25 de mayo.
 
 ### Salteñas (🇧🇴 Bolivia, latinoamericana, 190 min, media, 6 porciones)
+Empanadas bolivianas horneadas con relleno jugoso de carne. Se comen paradas para no derramar el caldo.
 Ingredientes:
 - 4 tazas de harina de trigo
 - 100 g de mantequilla
@@ -1080,6 +1124,7 @@ Consejos del chef:
 - En Bolivia se comen a media mañana, ¡nunca en la noche!
 
 ### Encebollado (🇪🇨 Ecuador, latinoamericana, 60 min, media, 4 porciones)
+La sopa más famosa de Ecuador: pescado y yuca coronados con mucha cebolla y limón.
 Ingredientes:
 - 500 g de atún fresco o albacora
 - 500 g de yuca
@@ -1103,6 +1148,7 @@ Consejos del chef:
 - En Ecuador es el plato favorito para recuperar fuerzas después de una fiesta.
 
 ### Llapingachos (🇪🇨 Ecuador, latinoamericana, 90 min, media, 4 porciones)
+Torticas de papa rellenas de queso, doradas en la plancha y servidas con salsa de maní, al estilo ecuatoriano.
 Ingredientes:
 - 1 kg de papa pastusa o amarilla
 - 150 g de queso fresco o mozzarella rallado
@@ -1132,6 +1178,7 @@ Consejos del chef:
 - El achiote les da el color amarillo; si no tienes, usa una pizca de cúrcuma.
 
 ### Tamales verdes de pollo (🇲🇽 México, latinoamericana, 160 min, media, 8 porciones)
+Masa suave de maíz con pollo en salsa verde, cocida al vapor en hojas de maíz. Comida de celebración en México.
 Ingredientes:
 - 4 tazas de harina de maíz para tamales (o harina de maíz precocida)
 - 200 g de mantequilla o manteca a temperatura ambiente
@@ -1158,6 +1205,7 @@ Consejos del chef:
 - Se pueden congelar y recalentar al vapor; quedan como recién hechos.
 
 ### Tacos al pastor (🇲🇽 México, latinoamericana, 100 min, media, 4 porciones)
+Cerdo marinado en chiles con piña dorada: los tacos más famosos de las taquerías mexicanas.
 Ingredientes:
 - 800 g de lomo o pierna de cerdo en filetes finos
 - 3 chiles guajillo secos (o ajíes secos)
@@ -1187,6 +1235,7 @@ Consejos del chef:
 - La piña dorada es el toque dulce que hace único al pastor.
 
 ### Elote preparado (🇲🇽 México, latinoamericana, 25 min, fácil, 4 porciones)
+Mazorca asada con mayonesa, queso, chile y limón: el antojo callejero de México.
 Ingredientes:
 - 4 mazorcas tiernas
 - 2 cucharadas de mantequilla
@@ -1206,6 +1255,7 @@ Consejos del chef:
 - Puedes desgranarlo y servirlo en vaso: así se llama 'esquite'.
 
 ### Sopa de tortilla (🇲🇽 México, latinoamericana, 60 min, media, 4 porciones)
+Caldo de tomate y chile con tiras crocantes de tortilla, aguacate, queso y crema.
 Ingredientes:
 - 8 tortillas de maíz
 - 1 pechuga de pollo (para el caldo)
@@ -1232,6 +1282,7 @@ Consejos del chef:
 - Los chiles fritos se queman en segundos: sácalos apenas cambien de color.
 
 ### Torta tres leches (🇲🇽 México, latinoamericana, 190 min, media, 10 porciones)
+Bizcocho esponjoso empapado en tres tipos de leche: uno de los postres más queridos de Latinoamérica.
 Ingredientes:
 - 1 taza de harina de trigo
 - 1 taza de azúcar
@@ -1261,6 +1312,7 @@ Consejos del chef:
 - Puedes cubrirla con crema batida o merengue para que se vea de fiesta.
 
 ### Churros con chocolate (🇲🇽 México, latinoamericana, 40 min, media, 4 porciones)
+Churros dorados con azúcar y canela para untar en chocolate caliente y espeso.
 Ingredientes:
 - 1 taza de harina de trigo
 - 2 cucharadas de mantequilla
@@ -1285,6 +1337,7 @@ Consejos del chef:
 - Pásalos por el azúcar en caliente, así se pega mejor.
 
 ### Arroz chaufa (🇵🇪 Perú, latinoamericana, 25 min, fácil, 4 porciones)
+Arroz frito con pollo, huevo y salsa de soya: el plato estrella de la cocina chino-peruana (chifa).
 Ingredientes:
 - 3 tazas de arroz blanco cocido y frío (mejor del día anterior)
 - 1 pechuga de pollo en cubitos
@@ -1308,6 +1361,7 @@ Consejos del chef:
 - Es la mezcla de la cocina china y la peruana: en Perú se le dice 'chifa'.
 
 ### Papa a la huancaína (🇵🇪 Perú, latinoamericana, 40 min, fácil, 4 porciones)
+Papas bañadas en una salsa cremosa de queso y ají amarillo: la entrada favorita de Perú.
 Ingredientes:
 - 6 papas amarillas o criollas grandes
 - 3 ajíes amarillos (o 4 cucharadas de pasta de ají amarillo)
@@ -1331,6 +1385,7 @@ Consejos del chef:
 - La salsa que sobre es perfecta para untar con papas fritas o pasta.
 
 ### Anticuchos (🇵🇪 Perú, latinoamericana, 100 min, media, 4 porciones)
+Pinchos de carne marinada en ají y asados a la parrilla, tradición callejera de Lima.
 Ingredientes:
 - 800 g de corazón de res (o lomo de res) en cubos de 3 cm
 - 3 cucharadas de pasta de ají panca (o ají rojo seco licuado)
@@ -1354,6 +1409,7 @@ Consejos del chef:
 - Si no te animas con el corazón, con lomo de res quedan igual de ricos.
 
 ### Chivito (🇺🇾 Uruguay, latinoamericana, 30 min, fácil, 4 porciones)
+El sándwich gigante de Uruguay: carne, jamón, queso, tocineta y huevo frito, todo en un pan.
 Ingredientes:
 - 4 filetes finos de lomo de res
 - 4 panes grandes de hamburguesa
@@ -1379,6 +1435,7 @@ Consejos del chef:
 - Para comerlo fácil, atraviésalo con un palillo largo de lado a lado.
 
 ### Alfajores de maicena (🇦🇷 Argentina, latinoamericana, 75 min, fácil, 8 porciones)
+Galletas que se deshacen en la boca, rellenas de arequipe y con borde de coco: un clásico argentino.
 Ingredientes:
 - 300 g de maicena
 - 200 g de harina de trigo
@@ -1405,6 +1462,7 @@ Consejos del chef:
 - Guárdalos en un recipiente cerrado: al día siguiente quedan todavía más suaves.
 
 ### Arroz con leche (🇨🇴 Colombia, colombiana, 60 min, fácil, 6 porciones)
+Postre cremoso de arroz con leche, canela y uvas pasas. Sabe a casa de la abuela.
 Ingredientes:
 - 1 taza de arroz blanco
 - 4 tazas de leche (1 litro)
@@ -1426,6 +1484,7 @@ Consejos del chef:
 - Si te gusta más cremoso, agrega un chorrito de leche al servirlo.
 
 ### Buñuelos (🇨🇴 Colombia, colombiana, 30 min, media, 6 porciones)
+Bolitas doradas de queso costeño, infladas y esponjosas: no pueden faltar en Navidad.
 Ingredientes:
 - 2 tazas de queso costeño rallado fino (250 g)
 - 1/2 taza de almidón de yuca
@@ -1448,6 +1507,7 @@ Consejos del chef:
 - En Navidad no pueden faltar, junto a la natilla.
 
 ### Arepa de huevo (🇨🇴 Colombia, colombiana, 30 min, media, 4 porciones)
+Arepa frita con un huevo entero escondido adentro: la reina de los fritos de la costa Caribe.
 Ingredientes:
 - 2 tazas de harina de maíz precocida amarilla
 - 4 huevos
@@ -1468,6 +1528,7 @@ Consejos del chef:
 - Es la reina de los fritos de la costa Caribe: en Luruaco tiene hasta su propio festival.
 
 ### Tequeños (🇻🇪 Venezuela, latinoamericana, 40 min, media, 4 porciones)
+Palitos de masa enrollada con queso blanco adentro: el pasabocas número uno de las fiestas venezolanas.
 Ingredientes:
 - 2 tazas de harina de trigo
 - 3 cucharadas de mantequilla fría
@@ -1489,6 +1550,7 @@ Consejos del chef:
 - Son el pasabocas número uno de las fiestas en Venezuela.
 
 ### Cachapas (🇻🇪 Venezuela, latinoamericana, 30 min, fácil, 4 porciones)
+Panqueque dulce de maíz tierno doblado con queso derretido. Un desayuno venezolano irresistible.
 Ingredientes:
 - 4 mazorcas tiernas (unas 3 tazas de granos)
 - 3 cucharadas de harina de maíz precocida
