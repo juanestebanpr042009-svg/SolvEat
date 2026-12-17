@@ -7,6 +7,7 @@ import { producto } from "@/content/producto";
 import { FotoReceta } from "@/components/FotoReceta";
 import { ponerComida } from "./acciones";
 import { COMIDAS, DIAS, listaDeCompras, mayuscula, type Menu } from "./semana";
+import { Icono } from "@/components/Iconos";
 
 const { principal, secundario } = producto.colores;
 const LLAVE_CARRITO = "solveat-carrito";
@@ -48,7 +49,7 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
     <div className="flex flex-col gap-12">
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-serif text-2xl font-semibold">🗓️ Horario de comidas</h2>
+          <h2 className="font-serif text-2xl font-semibold"><Icono nombre="calendario" style={{ color: secundario }} className="mr-1.5 inline h-6 w-6 align-[-4px]" />Horario de comidas</h2>
           <span className="text-sm text-muted" aria-live="polite">
             {guardando ? "Guardando…" : aviso || `${llenas} de 14 comidas planeadas`}
           </span>
@@ -67,7 +68,8 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
                   return (
                     <div key={comida.id} className="flex flex-col gap-1">
                       <span className="text-xs font-medium text-muted">
-                        {comida.icono} {comida.nombre}
+                        <Icono nombre={comida.icono} className="mr-1 inline h-4 w-4 align-[-3px]" />
+                        {comida.nombre}
                       </span>
                       {receta ? (
                         <div key={receta.id} className="pop group overflow-hidden rounded-xl border border-border bg-white">
@@ -78,7 +80,7 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
                               sizes="(max-width: 768px) 50vw, 140px"
                             />
                             <span className="block px-2 pt-1.5 text-sm font-semibold leading-tight">{receta.nombre}</span>
-                            <span className="block px-2 text-xs text-muted">⏱️ {receta.tiempoMin} min</span>
+                            <span className="block px-2 text-xs text-muted"><Icono nombre="reloj" className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />{receta.tiempoMin} min</span>
                           </button>
                           <button
                             onClick={() => guardar(casilla, null)}
@@ -109,7 +111,9 @@ export function Semana({ menuInicial, favoritas }: { menuInicial: Menu; favorita
         className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_12px_30px_rgba(46,158,91,0.15)]"
       >
         <span className="flex flex-col gap-1">
-          <span className="font-serif text-2xl font-semibold">🛒 Lista de compras</span>
+          <span className="font-serif text-2xl font-semibold">
+            <Icono nombre="carrito" style={{ color: secundario }} className="mr-1.5 inline h-6 w-6 align-[-4px]" />Lista de compras
+          </span>
           <span className="text-muted">
             {cantidad > 0
               ? `${cantidad} ingredientes para tu semana, listos para el mercado.`
@@ -156,7 +160,7 @@ function Selector({
     return () => window.removeEventListener("keydown", cerrar);
   }, [alCerrar]);
 
-  const grupo = (titulo: string, lista: Receta[]) =>
+  const grupo = (titulo: React.ReactNode, lista: Receta[]) =>
     lista.length > 0 && (
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-muted">{titulo}</h3>
@@ -172,7 +176,7 @@ function Selector({
                 <span className="flex flex-col">
                   <span className="text-sm font-semibold leading-tight">{r.nombre}</span>
                   <span className="text-xs text-muted">
-                    ⏱️ {r.tiempoMin} min · {r.categoria}
+                    <Icono nombre="reloj" className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />{r.tiempoMin} min · {r.categoria}
                   </span>
                 </span>
               </button>
@@ -200,11 +204,18 @@ function Selector({
             </p>
             <h2 className="font-serif text-2xl font-semibold">¿Qué vas a comer?</h2>
           </div>
-          <button onClick={alCerrar} className="rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-stone-50">
-            ✕ Cerrar
+          <button onClick={alCerrar} className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-stone-50">
+            <Icono nombre="cerrar" className="h-4 w-4" />
+            Cerrar
           </button>
         </div>
-        {grupo("❤️ Tus favoritas", favs)}
+        {grupo(
+          <>
+            <Icono nombre="corazon-lleno" style={{ color: principal }} className="mr-1 inline h-4 w-4 align-[-3px]" />
+            Tus favoritas
+          </>,
+          favs,
+        )}
         {grupo(favs.length ? "Todas las recetas" : "Recetas", resto)}
       </div>
     </div>
@@ -251,21 +262,24 @@ export function ListaCompras({ menu }: { menu: Menu }) {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-serif text-2xl font-semibold">🛒 Lista de compras</h2>
+        <h2 className="font-serif text-2xl font-semibold">
+          <Icono nombre="carrito" style={{ color: secundario }} className="mr-1.5 inline h-6 w-6 align-[-4px]" />Lista de compras
+        </h2>
         {lineas.length > 0 && (
           <button
             onClick={copiar}
-            className="boton-vivo rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+            className="boton-vivo inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
             style={{ background: secundario }}
           >
-            {copiado ? "¡Copiada! ✅" : "📋 Copiar lista"}
+            <Icono nombre={copiado ? "check" : "portapapeles"} className="h-4 w-4" />
+            {copiado ? "¡Copiada!" : "Copiar lista"}
           </button>
         )}
       </div>
 
       {lineas.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border bg-card p-6 text-muted">
-          Tu lista está vacía. Escoge recetas en el horario y aquí aparecerá todo lo que necesitas comprar 🧺
+          Tu lista está vacía. Escoge recetas en el horario y aquí aparecerá todo lo que necesitas comprar.
         </p>
       ) : (
         <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-white">

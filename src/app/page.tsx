@@ -6,6 +6,7 @@ import { FotoReceta } from "@/components/FotoReceta";
 import { BotonCuenta } from "@/components/BotonCuenta";
 import { Aparecer } from "@/components/Aparecer";
 import { PortadaSemana } from "@/components/PortadaSemana";
+import { Icono } from "@/components/Iconos";
 
 const receta = (id: string) => recetas.find((r) => r.id === id)!;
 
@@ -57,16 +58,19 @@ export default function Home() {
                   className="rounded-full px-3 py-1 text-sm font-medium"
                   style={{ background: `${i === 1 ? secundario : principal}1A`, color: i === 1 ? secundario : principal }}
                 >
-                  {b.emoji} {b.titulo}
+                  <Icono nombre={b.icono} className="mr-1 inline h-4 w-4 align-[-3px]" />
+                  {b.titulo}
                 </span>
               ))}
             </div>
             <Link
               href="/food-list"
-              className="boton-vivo entrar mt-2 rounded-full px-9 py-4 text-lg font-bold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)] hover:shadow-[0_16px_40px_rgba(255,122,0,0.5)]"
+              className="boton-vivo entrar mt-2 inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-lg font-bold text-white shadow-[0_10px_30px_rgba(255,122,0,0.35)] hover:shadow-[0_16px_40px_rgba(255,122,0,0.5)]"
               style={{ background: principal, animationDelay: "400ms" }}
             >
-              {producto.botonPrincipal}
+              <Icono nombre="nevera" className="h-6 w-6 shrink-0" />
+              <span className="sm:hidden">{producto.botonCorto}</span>
+              <span className="hidden sm:inline">{producto.botonPrincipal}</span>
             </Link>
           </div>
 
@@ -94,7 +98,8 @@ export default function Home() {
               className="pop absolute -bottom-4 left-4 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[0_10px_30px_rgba(28,25,23,0.15)]"
               style={{ animationDelay: "800ms", color: secundario }}
             >
-              🍳 {recetas.length} recetas listas
+              <Icono nombre="sarten" className="mr-1 inline h-4 w-4 align-[-3px]" />
+              {recetas.length} recetas listas
             </span>
           </div>
         </section>
@@ -114,10 +119,10 @@ export default function Home() {
                   />
                   <div className="mb-5 flex items-center gap-3">
                     <span
-                      className="flex h-14 w-14 items-center justify-center rounded-2xl text-3xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
-                      style={{ background: `${i === 1 ? secundario : principal}1A` }}
+                      className="flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                      style={{ background: `${i === 1 ? secundario : principal}1A`, color: i === 1 ? secundario : principal }}
                     >
-                      {paso.emoji}
+                      <Icono nombre={paso.icono} className="h-8 w-8" />
                     </span>
                     <span
                       className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold text-white"
@@ -145,10 +150,10 @@ export default function Home() {
               <Aparecer key={b.titulo} retraso={i * 150}>
                 <div className="group text-center">
                   <div
-                    className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full text-4xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
-                    style={{ background: `linear-gradient(135deg, ${principal}26, ${secundario}26)` }}
+                    className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                    style={{ background: `linear-gradient(135deg, ${principal}26, ${secundario}26)`, color: i === 1 ? secundario : principal }}
                   >
-                    {b.emoji}
+                    <Icono nombre={b.icono} className="h-10 w-10" />
                   </div>
                   <h3 className="mb-1 font-serif text-xl font-semibold">{b.titulo}</h3>
                   <p className="text-muted">{b.texto}</p>

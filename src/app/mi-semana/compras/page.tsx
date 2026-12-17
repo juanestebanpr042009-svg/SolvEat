@@ -8,6 +8,7 @@ import { BotonCuenta } from "@/components/BotonCuenta";
 import { producto } from "@/content/producto";
 import { leerMenu } from "@/lib/lecturas";
 import { ListaCompras } from "../Semana";
+import { Icono } from "@/components/Iconos";
 
 export const metadata: Metadata = {
   title: "Lista de compras · SolvEat",
@@ -31,7 +32,9 @@ export default function ComprasPage() {
           <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: producto.colores.principal }}>
             Para el mercado
           </p>
-          <h1 className="font-serif text-4xl font-semibold md:text-5xl">Tu lista de compras 🛒</h1>
+          <h1 className="font-serif text-4xl font-semibold md:text-5xl">Tu lista de compras{" "}
+            <Icono nombre="carrito" style={{ color: "#FF7A00" }} className="inline h-9 w-9 align-[-4px] md:h-11 md:w-11" />
+          </h1>
           <p className="text-lg text-muted">Todo lo que necesitas para tu semana. Marca lo que ya echaste al carrito.</p>
         </section>
 

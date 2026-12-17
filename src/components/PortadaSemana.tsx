@@ -7,6 +7,7 @@ import { recetas } from "@/content/ejemplo";
 import { COMIDAS, DIAS, listaDeCompras, mayuscula, type Menu } from "@/app/mi-semana/semana";
 import { FotoReceta } from "@/components/FotoReceta";
 import { Aparecer } from "@/components/Aparecer";
+import { Icono } from "@/components/Iconos";
 
 const { principal, secundario } = producto.colores;
 
@@ -43,7 +44,8 @@ export function PortadaSemana() {
         <Aparecer>
           <div className="h-full rounded-3xl border border-border bg-card p-4 shadow-[0_8px_30px_rgba(28,25,23,0.06)] sm:p-5">
             <p className="mb-4 flex items-center gap-2 font-serif text-xl font-semibold">
-              🗓️ Tu menú de la semana
+              <Icono nombre="calendario" className="h-6 w-6" style={{ color: secundario }} />
+              Tu menú de la semana
               <span className="rounded-full bg-white px-2.5 py-0.5 font-sans text-xs font-medium text-muted">Ejemplo</span>
             </p>
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -69,7 +71,8 @@ export function PortadaSemana() {
                           sizes="(max-width: 640px) 33vw, 180px"
                         />
                         <span className="block px-2 pt-1.5 text-[11px] font-medium text-muted sm:text-xs">
-                          {comida.icono} {comida.nombre}
+                          <Icono nombre={comida.icono} className="mr-0.5 inline h-3 w-3 align-[-1px]" />
+                          {comida.nombre}
                         </span>
                         <span className="block px-2 pb-2 text-xs font-semibold leading-tight sm:text-sm">
                           {receta.nombre}
@@ -87,7 +90,8 @@ export function PortadaSemana() {
         <Aparecer retraso={150}>
           <div className="h-full rounded-3xl border border-border bg-white p-5 shadow-[0_8px_30px_rgba(28,25,23,0.06)]">
             <p className="mb-4 flex items-center gap-2 font-serif text-xl font-semibold">
-              🛒 Tu lista de mercado
+              <Icono nombre="carrito" className="h-6 w-6" style={{ color: secundario }} />
+              Tu lista de mercado
               <span className="rounded-full bg-card px-2.5 py-0.5 font-sans text-xs font-medium text-muted">Ejemplo</span>
             </p>
             <ul className="flex flex-col divide-y divide-border">
@@ -97,10 +101,10 @@ export function PortadaSemana() {
                   <li key={l.nombre} className="flex items-start gap-3 py-2.5">
                     <span
                       aria-label={lista ? "Ya está en el carrito" : "Falta comprar"}
-                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 text-xs font-bold text-white"
+                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 text-white"
                       style={lista ? { background: secundario, borderColor: secundario } : { borderColor: "#d6d3d1" }}
                     >
-                      {lista && "✓"}
+                      {lista && <Icono nombre="check" className="h-3.5 w-3.5" />}
                     </span>
                     <span className={lista ? "text-muted line-through" : ""}>
                       <strong className="font-semibold">{mayuscula(l.nombre)}</strong>

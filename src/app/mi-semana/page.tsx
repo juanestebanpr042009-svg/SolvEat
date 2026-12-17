@@ -9,6 +9,7 @@ import { producto } from "@/content/producto";
 import { idsFavoritas, leerMenu } from "@/lib/lecturas";
 import { Semana } from "./Semana";
 import type { Menu } from "./semana";
+import { Icono } from "@/components/Iconos";
 
 export const metadata: Metadata = {
   title: "Mi semana · SolvEat",
@@ -32,7 +33,9 @@ export default function MiSemanaPage() {
           <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: producto.colores.principal }}>
             Mi menú de la semana
           </p>
-          <h1 className="font-serif text-4xl font-semibold md:text-5xl">Organiza tu semana 📅</h1>
+          <h1 className="font-serif text-4xl font-semibold md:text-5xl">Organiza tu semana{" "}
+            <Icono nombre="calendario" style={{ color: "#FF7A00" }} className="inline h-9 w-9 align-[-4px] md:h-11 md:w-11" />
+          </h1>
           <p className="max-w-2xl text-lg text-muted">
             Escoge qué vas a almorzar y cenar cada día. Tu lista de compras se arma sola.
           </p>

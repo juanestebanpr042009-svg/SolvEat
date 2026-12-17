@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Paso, Receta } from "@/content/ejemplo";
 import { producto } from "@/content/producto";
 import { contar } from "@/lib/metricas";
+import { Icono } from "@/components/Iconos";
 
 const { principal, secundario } = producto.colores;
 
@@ -37,23 +38,27 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
       <header className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-5 pt-5">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: secundario }}>
+            <Icono nombre="gorro" className="mr-1 inline h-4 w-4 align-[-3px]" style={{ color: principal }} />
             Modo cocina
           </p>
           <p className="truncate font-serif text-lg font-semibold">{receta.nombre}</p>
         </div>
         <button
           onClick={alSalir}
-          className="boton-vivo shrink-0 rounded-full border border-border px-5 py-3 text-sm font-medium hover:bg-stone-50"
+          className="boton-vivo inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-5 py-3 text-sm font-medium hover:bg-stone-50"
         >
-          ✕ Salir
+          <Icono nombre="cerrar" className="h-4 w-4" />
+          Salir
         </button>
       </header>
 
       {terminado ? (
         <section className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 px-5 py-10 text-center">
           <Confeti />
-          <span className="pop text-7xl">
-            <span className="rebote">🎉</span>
+          <span className="pop">
+            <span className="rebote flex h-28 w-28 items-center justify-center rounded-full" style={{ background: principal }}>
+              <Icono nombre="gorro" className="h-16 w-16 text-white" />
+            </span>
           </span>
           <h2 className="entrar font-serif text-4xl font-semibold md:text-5xl" style={{ animationDelay: "150ms" }}>
             ¡Buen provecho!
@@ -100,10 +105,11 @@ export function ModoCocina({ receta, alSalir }: { receta: Receta; alSalir: () =>
             </button>
             <button
               onClick={siguiente}
-              className="boton-vivo rounded-2xl py-5 text-lg font-semibold text-white"
+              className="boton-vivo flex items-center justify-center gap-2 rounded-2xl py-5 text-lg font-semibold text-white"
               style={{ background: secundario }}
             >
-              {n + 1 < total ? "Listo ✓" : "Terminé ✓"}
+              {n + 1 < total ? "Listo" : "Terminé"}
+              <Icono nombre="check" className="h-5 w-5" />
             </button>
           </nav>
         </>
@@ -190,7 +196,8 @@ function Reloj({ minutos }: { minutos: number }) {
         <div className="absolute inset-0 flex flex-col items-center justify-center" aria-live="polite">
           {acabo ? (
             <span className="text-3xl font-bold" style={{ color: principal }}>
-              ¡Tiempo! ⏰
+              <Icono nombre="reloj" className="mx-auto mb-1 h-8 w-8" />
+              ¡Tiempo!
             </span>
           ) : (
             <span className="font-mono text-5xl font-semibold tabular-nums">{texto}</span>
@@ -200,18 +207,20 @@ function Reloj({ minutos }: { minutos: number }) {
       {corriendo ? (
         <button
           onClick={() => setCorriendo(false)}
-          className="boton-vivo rounded-full border-2 px-10 py-4 text-lg font-semibold hover:bg-stone-50"
+          className="boton-vivo inline-flex items-center gap-2 rounded-full border-2 px-10 py-4 text-lg font-semibold hover:bg-stone-50"
           style={{ borderColor: secundario, color: secundario }}
         >
-          ⏸ Pausar
+          <Icono nombre="pausa" className="h-5 w-5" />
+          Pausar
         </button>
       ) : (
         <button
           onClick={iniciar}
-          className="boton-vivo rounded-full px-10 py-4 text-lg font-semibold text-white"
+          className="boton-vivo inline-flex items-center gap-2 rounded-full px-10 py-4 text-lg font-semibold text-white"
           style={{ background: principal }}
         >
-          {acabo ? "↺ Otra vez" : restante < totalMs ? "▶️ Seguir" : "▶️ Iniciar"}
+          <Icono nombre={acabo ? "reiniciar" : "play-solo"} className="h-5 w-5" />
+          {acabo ? "Otra vez" : restante < totalMs ? "Seguir" : "Iniciar"}
         </button>
       )}
     </div>

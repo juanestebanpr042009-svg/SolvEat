@@ -8,6 +8,7 @@ import { Microfono } from "./Microfono";
 import { ModoCocina } from "./ModoCocina";
 import { contar } from "@/lib/metricas";
 import { BotonFavorita } from "./BotonFavorita";
+import { Icono } from "@/components/Iconos";
 
 const { principal, secundario } = producto.colores;
 const BOTON =
@@ -57,11 +58,11 @@ type Resultado = { receta: Receta; tengo: string[]; falta: string[] };
 
 // Filtros de tiempo para los resultados
 const FILTROS = [
-  { id: "todas", icono: "⚡", nombre: "Todas", cabe: () => true },
-  { id: "20", icono: "⏱️", nombre: "Hasta 20 min", cabe: (r: Receta) => r.tiempoMin <= 20 },
-  { id: "40", icono: "🍳", nombre: "Hasta 40 min", cabe: (r: Receta) => r.tiempoMin <= 40 },
-  { id: "60", icono: "🕐", nombre: "Hasta 1 hora", cabe: (r: Receta) => r.tiempoMin <= 60 },
-  { id: "especiales", icono: "⭐", nombre: "Especiales (+1 hora)", cabe: (r: Receta) => r.tiempoMin > 60 },
+  { id: "todas", icono: "rayo" as const, nombre: "Todas", cabe: () => true },
+  { id: "20", icono: "reloj" as const, nombre: "Hasta 20 min", cabe: (r: Receta) => r.tiempoMin <= 20 },
+  { id: "40", icono: "sarten" as const, nombre: "Hasta 40 min", cabe: (r: Receta) => r.tiempoMin <= 40 },
+  { id: "60", icono: "reloj" as const, nombre: "Hasta 1 hora", cabe: (r: Receta) => r.tiempoMin <= 60 },
+  { id: "especiales", icono: "estrella" as const, nombre: "Especiales (+1 hora)", cabe: (r: Receta) => r.tiempoMin > 60 },
 ] as const;
 type FiltroTiempo = (typeof FILTROS)[number]["id"];
 
@@ -84,7 +85,7 @@ function buscarRecetas(lista: string[], filtro: FiltroTiempo = "todas"): Resulta
 function Etiquetas({ receta }: { receta: Receta }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-      <span>⏱️ {receta.tiempoMin} min</span>
+      <span><Icono nombre="reloj" className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />{receta.tiempoMin} min</span>
       <span>{receta.dificultad}</span>
       <span>{receta.porciones} porciones</span>
     </div>
@@ -98,7 +99,8 @@ function Especial({ receta }: { receta: Receta }) {
       className="rounded-full px-3 py-1 text-xs font-semibold text-white"
       style={{ background: principal }}
     >
-      ⭐ Especial
+      <Icono nombre="estrella" className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />
+      Especial
     </span>
   );
 }
@@ -144,7 +146,7 @@ export function FoodList() {
       return;
     }
     setLista((actual) => [...actual, ...encontrados.filter((i) => !actual.includes(i))]);
-    setAviso({ texto: `Agregué: ${encontrados.join(", ")} ✅`, tipo: "ok" });
+    setAviso({ texto: `Agregué: ${encontrados.join(", ")}`, tipo: "ok" });
   }
 
   const sugerencias = useMemo(() => {
@@ -186,7 +188,7 @@ export function FoodList() {
       <section className="entrar mx-auto flex w-full max-w-xl flex-col items-center text-center">
         <Pasos actual={1} />
         <h1 className="font-serif text-4xl font-semibold md:text-5xl">¿Qué tienes en la nevera?</h1>
-        <p className="mt-3 text-muted">Escríbelos o toca 🎤 y dilos en voz alta.</p>
+        <p className="mt-3 text-muted">Escríbelos o toca <Icono nombre="microfono" style={{ color: principal }} className="mx-0.5 inline h-4 w-4 align-[-3px]" /> y dilos en voz alta.</p>
 
         <div className="relative mt-8 w-full">
           <input
@@ -237,7 +239,7 @@ export function FoodList() {
 
         <p className="mt-4 min-h-6 text-sm font-medium" aria-live="polite">
           {estadoVoz === "escuchando" && <span style={{ color: principal }}>Te escucho… di tus ingredientes</span>}
-          {estadoVoz === "entendiendo" && <span className="text-muted">Entendiendo… ⏳</span>}
+          {estadoVoz === "entendiendo" && <span className="text-muted">Entendiendo…</span>}
           {estadoVoz === "listo" && aviso && (
             <span style={{ color: aviso.tipo === "ok" ? secundario : principal }}>{aviso.texto}</span>
           )}
@@ -256,7 +258,7 @@ export function FoodList() {
                 className="flex h-6 w-6 items-center justify-center rounded-full transition hover:rotate-90 hover:bg-white"
                 aria-label={`Quitar ${i}`}
               >
-                ✕
+                <Icono nombre="cerrar" className="h-3.5 w-3.5" />
               </button>
             </li>
           ))}
@@ -338,14 +340,15 @@ export function FoodList() {
                     }`}
                     style={activo ? { background: principal, borderColor: principal } : undefined}
                   >
-                    {f.icono} {f.nombre}
+                    <Icono nombre={f.icono} className="mr-1.5 inline h-4 w-4 align-[-3px]" />
+                    {f.nombre}
                   </button>
                 );
               })}
             </div>
             {resultados.length === 0 ? (
               <p className="entrar mt-10 max-w-md rounded-2xl bg-orange-50 px-6 py-5 text-stone-700">
-                Con ese tiempo no encontramos recetas con tus ingredientes. Prueba con más tiempo ⏱️
+                Con ese tiempo no encontramos recetas con tus ingredientes. Prueba con más tiempo.
               </p>
             ) : (
             <ul key={filtro} className="mt-8 grid w-full gap-6 text-left md:grid-cols-3">
@@ -460,7 +463,8 @@ export function FoodList() {
             onClick={() => contar("video_abierto", { receta_id: receta.id, receta: receta.nombre })}
             className="boton-vivo inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-sm font-bold text-foreground hover:bg-stone-50"
           >
-            🎬 Ver video
+            <Icono nombre="play" className="h-4 w-4" style={{ color: principal }} />
+            Ver video
             <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white" style={{ background: principal }}>
               Pro
             </span>
@@ -474,8 +478,12 @@ export function FoodList() {
           <ul className="flex flex-col gap-3">
             {receta.ingredientes.map((i) => (
               <li key={i.nombre} className="flex gap-3">
-                <span aria-label={tengo.includes(i.nombre) ? "Lo tienes" : "Te falta"}>
-                  {tengo.includes(i.nombre) ? "✅" : "⬜"}
+                <span className="mt-0.5 shrink-0" aria-label={tengo.includes(i.nombre) ? "Lo tienes" : "Te falta"}>
+                  {tengo.includes(i.nombre) ? (
+                    <Icono nombre="check-lleno" className="h-5 w-5" style={{ color: secundario }} />
+                  ) : (
+                    <Icono nombre="vacio" className="h-5 w-5 text-stone-300" />
+                  )}
                 </span>
                 <span>{i.detalle}</span>
               </li>
@@ -492,7 +500,10 @@ export function FoodList() {
             className="boton-vivo mb-8 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold text-white shadow-[0_10px_30px_rgba(255,122,0,0.3)] hover:shadow-[0_16px_40px_rgba(255,122,0,0.45)]"
             style={{ background: principal }}
           >
-            👨‍🍳 Empezar a cocinar
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
+              <Icono nombre="gorro" className="h-6 w-6" style={{ color: principal }} />
+            </span>
+            Empezar a cocinar
           </button>
           <h2 className="mb-4 font-serif text-2xl font-semibold">Preparación</h2>
           <ol className="flex flex-col gap-5">
@@ -508,7 +519,7 @@ export function FoodList() {
                   <p className="leading-relaxed">{paso.texto}</p>
                   {paso.min && (
                     <span className="self-start rounded-full bg-stone-100 px-3 py-0.5 text-xs font-medium text-stone-600">
-                      ⏱️ {paso.min} min
+                      <Icono nombre="reloj" className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />{paso.min} min
                     </span>
                   )}
                 </div>
@@ -520,7 +531,9 @@ export function FoodList() {
             className="mt-10 rounded-2xl border p-6"
             style={{ borderColor: `${principal}40`, background: `${principal}0D` }}
           >
-            <h3 className="mb-3 font-serif text-xl font-semibold">👨‍🍳 Consejos del chef</h3>
+            <h3 className="mb-3 flex items-center gap-2 font-serif text-xl font-semibold">
+              <Icono nombre="gorro" className="h-7 w-7" style={{ color: principal }} />
+              Consejos del chef</h3>
             <ul className="flex flex-col gap-2.5">
               {receta.consejos.map((consejo) => (
                 <li key={consejo} className="flex gap-2.5 text-stone-700">
@@ -532,7 +545,9 @@ export function FoodList() {
           </aside>
 
           <aside className="mt-6 rounded-2xl border border-border bg-white p-6">
-            <h3 className="mb-2 font-serif text-xl font-semibold">🍽️ Sobre este plato</h3>
+            <h3 className="mb-2 flex items-center gap-2 font-serif text-xl font-semibold">
+              <Icono nombre="plato" className="h-6 w-6" style={{ color: secundario }} />
+              Sobre este plato</h3>
             <p className="leading-relaxed text-stone-700">{receta.descripcion}</p>
             <p className="mt-3 text-sm font-semibold text-muted">{receta.pais}</p>
           </aside>
