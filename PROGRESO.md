@@ -7,7 +7,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Capa 2 · Cuentas de usuario (WorkOS) — `/capa-2-cuentas`
 - [x] Pantalla principal (tiempo de producto) — `/coding-agent`
 - [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
-- [ ] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
+- [x] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
 - [ ] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
 - [ ] Pitch — `/pitch`
 
@@ -27,3 +27,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 - Micrófono por voz: clave de ElevenLabs puesta en Vercel (ELEVENLABS_API_KEY).
 
 - Mejoras de diseño: animaciones (prompt 09), letra Fredoka + Nunito (prompt 10) y portada con vista previa del menú de la semana, lista de mercado y botón "Iniciar sesión" (prompt 11).
+- Capa 4: PostHog (región US) cuenta visitas y clics, y los eventos recetas_buscadas, receta_abierta, modo_cocina_iniciado, receta_terminada y favorita_guardada. Variables NEXT_PUBLIC_POSTHOG_KEY y NEXT_PUBLIC_POSTHOG_HOST en Vercel. Sin datos personales ni grabación de pantalla.
