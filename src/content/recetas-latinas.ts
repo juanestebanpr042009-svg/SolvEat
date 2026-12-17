@@ -1495,6 +1495,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/elote-preparado.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "mazorca", detalle: "4 mazorcas tiernas" },
       { nombre: "mantequilla", detalle: "2 cucharadas de mantequilla" },
@@ -1525,6 +1530,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/sopa-de-tortilla.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "tortilla", detalle: "8 tortillas de maíz" },
       { nombre: "pollo", detalle: "1 pechuga de pollo (para el caldo)" },
@@ -1562,6 +1572,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 10,
+    foto: {
+      archivo: "/fotos/tres-leches.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina", detalle: "1 taza de harina de trigo" },
       { nombre: "azúcar", detalle: "1 taza de azúcar" },
@@ -1673,6 +1688,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/papa-a-la-huancaina.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "papa", detalle: "6 papas amarillas o criollas grandes" },
       { nombre: "ají", detalle: "3 ajíes amarillos (o 4 cucharadas de pasta de ají amarillo)" },
@@ -1707,6 +1727,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/anticuchos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "carne de res", detalle: "800 g de corazón de res (o lomo de res) en cubos de 3 cm" },
       { nombre: "ají", detalle: "3 cucharadas de pasta de ají panca (o ají rojo seco licuado)" },
