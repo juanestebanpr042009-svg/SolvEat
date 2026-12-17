@@ -7,9 +7,11 @@ import { recetas, type Receta } from "@/content/ejemplo";
 import { buscarRecetas, ingredientesEnTexto, recetaPorNombre } from "@/lib/recetario";
 import { enPantalla, enviarOrden, type Orden } from "@/lib/asistente";
 import { contar } from "@/lib/metricas";
+import { Icono } from "@/components/Iconos";
 
 // Botón flotante del asistente de voz de SolvEat (ElevenLabs).
 // El id del agente no es secreto: es público como el link de la página.
+const NOMBRE = producto.nombreAsistente;
 const AGENTE = process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID || producto.agenteVoz;
 
 type Parametros = Record<string, unknown>;
@@ -37,6 +39,18 @@ function decirPaso(receta: Receta, n: number) {
 
 export function AgenteVoz() {
   const [listo, setListo] = useState(false);
+  // Aviso en pantalla cada vez que Gustove usa una herramienta (así se ve que funciona)
+  const [aviso, setAviso] = useState<{ texto: string; error: boolean } | null>(null);
+  const avisar = useRef<(texto: string, error?: boolean) => void>(() => {});
+  useEffect(() => {
+    let reloj: ReturnType<typeof setTimeout> | undefined;
+    avisar.current = (texto, error = false) => {
+      setAviso({ texto, error });
+      clearTimeout(reloj);
+      reloj = setTimeout(() => setAviso(null), error ? 9000 : 3500);
+    };
+    return () => clearTimeout(reloj);
+  }, []);
   const router = useRouter();
   const routerRef = useRef(router);
   useEffect(() => {
@@ -120,15 +134,25 @@ export function AgenteVoz() {
       },
     };
 
+    const QUE_HACE: Record<string, string> = {
+      poner_ingredientes: `${NOMBRE} está buscando recetas con tus ingredientes…`,
+      abrir_receta: `${NOMBRE} está abriendo la receta…`,
+      empezar_a_cocinar: `${NOMBRE} abre el modo cocina…`,
+      siguiente_paso: `${NOMBRE} pasa al siguiente paso…`,
+    };
+
     // Cada herramienta avisa con calma si algo falla, en vez de romper la conversación
     type Herramienta = (parametros: Parametros) => Promise<string>;
     const seguras: Record<string, Herramienta> = {};
     for (const [nombre, hacer] of Object.entries(herramientas) as [string, Herramienta][]) {
       seguras[clave(nombre)] = async (parametros) => {
+        console.info(`[SolvEat] ${NOMBRE} usa ${nombre}`, parametros);
+        avisar.current(QUE_HACE[nombre] ?? `${NOMBRE} está trabajando…`);
         try {
           return await hacer(parametros ?? {});
         } catch (error) {
           console.error(`[SolvEat] Falló la herramienta ${nombre}:`, error);
+          avisar.current(`${NOMBRE} tuvo un problema con "${nombre}". Intenta otra vez.`, true);
           return "Hubo un problema en la página. Pídele que lo intente otra vez o que lo haga tocando la pantalla.";
         }
       };
@@ -145,15 +169,23 @@ export function AgenteVoz() {
     });
 
     function alLlamar(evento: Event) {
-      const detalle = (evento as CustomEvent<{ config: { clientTools?: object } }>).detail;
-      if (detalle?.config) detalle.config.clientTools = caja;
+      const detalle = (evento as CustomEvent<{ config: Record<string, unknown> }>).detail;
+      if (!detalle?.config) return;
+      detalle.config.clientTools = caja;
+      // Si ElevenLabs pide una herramienta que la página no conoce, se ve en pantalla cuál fue
+      const antes = detalle.config.onUnhandledClientToolCall as ((llamada: unknown) => void) | undefined;
+      detalle.config.onUnhandledClientToolCall = (llamada: { tool_name?: string }) => {
+        console.warn("[SolvEat] Herramienta desconocida:", llamada);
+        avisar.current(`${NOMBRE} pidió "${llamada?.tool_name ?? "?"}", pero la página no la conoce. Revisa ese nombre en ElevenLabs.`, true);
+        antes?.(llamada);
+      };
     }
     document.addEventListener("elevenlabs-convai:call", alLlamar);
     return () => document.removeEventListener("elevenlabs-convai:call", alLlamar);
   }, []);
 
   if (!listo || !AGENTE) return null;
-  return createElement("elevenlabs-convai", {
+  const widget = createElement("elevenlabs-convai", {
     "agent-id": AGENTE,
     language: "es",
     // En el celular se abre como ventanita (no pantalla completa) para no perder la página
@@ -161,4 +193,20 @@ export function AgenteVoz() {
     "avatar-orb-color-1": producto.colores.principal,
     "avatar-orb-color-2": producto.colores.secundario,
   });
+  return (
+    <>
+      {widget}
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4">
+        {aviso && (
+          <span
+            className="pop flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white shadow-xl"
+            style={{ background: aviso.error ? "#1C1917" : producto.colores.secundario }}
+          >
+            <Icono nombre={aviso.error ? "cerrar" : "gorro"} className="h-4 w-4 shrink-0" />
+            {aviso.texto}
+          </span>
+        )}
+      </div>
+    </>
+  );
 }
