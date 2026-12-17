@@ -720,6 +720,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: true,
     porciones: 6,
+    foto: {
+      archivo: "/fotos/sancocho-de-gallina.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "pollo", detalle: "1 gallina o pollo campesino en presas (1,5 kg)" },
       { nombre: "papa", detalle: "4 papas pastusas medianas" },
@@ -758,6 +763,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/changua.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "leche", detalle: "2 tazas de leche (480 ml)" },
       { nombre: "huevo", detalle: "2 huevos" },
@@ -786,6 +796,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 2,
+    foto: {
+      archivo: "/fotos/huevos-pericos.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "huevo", detalle: "4 huevos" },
       { nombre: "tomate", detalle: "2 tomates maduros picados" },
@@ -819,6 +834,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Media",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/pupusas-de-queso.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "harina de maíz", detalle: "2 tazas de harina de maíz precocida" },
       { nombre: "queso", detalle: "250 g de quesillo o mozzarella rallado" },
@@ -892,6 +912,11 @@ export const recetasLatinas: Receta[] = [
     dificultad: "Fácil",
     especial: false,
     porciones: 4,
+    foto: {
+      archivo: "/fotos/mangu-tres-golpes.webp",
+      autor: "SolvEat con IA",
+      licencia: "Imagen creada con IA",
+    },
     ingredientes: [
       { nombre: "plátano verde", detalle: "4 plátanos verdes" },
       { nombre: "mantequilla", detalle: "3 cucharadas de mantequilla" },
