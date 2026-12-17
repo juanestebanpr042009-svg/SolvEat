@@ -35,7 +35,8 @@ async function EstadoCuenta() {
   return (
     <Link
       href="/mi-cuenta"
-      className="flex items-center gap-2 rounded-full border border-border py-1.5 pl-1.5 pr-4 text-sm font-medium transition hover:bg-stone-50"
+      // ph-no-capture: PostHog no anota este botón, porque muestra el nombre de la persona.
+      className="ph-no-capture flex items-center gap-2 rounded-full border border-border py-1.5 pl-1.5 pr-4 text-sm font-medium transition hover:bg-stone-50"
     >
       <span
         className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white"

@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { cambiarFavorita, misFavoritas, type EstadoFavoritas } from "@/app/favoritas/acciones";
 import { producto } from "@/content/producto";
+import { contar } from "@/lib/metricas";
 
 const { principal } = producto.colores;
 
@@ -42,7 +43,10 @@ export function BotonFavorita({ recetaId }: { recetaId: string }) {
       if (nuevo.tipo === "error") setAviso(nuevo.mensaje);
       else {
         setEstado(nuevo);
-        if (!guardada) setFiesta((f) => f + 1);
+        if (!guardada) {
+          setFiesta((f) => f + 1);
+          contar("favorita_guardada", { receta_id: recetaId });
+        }
       }
     });
   }
