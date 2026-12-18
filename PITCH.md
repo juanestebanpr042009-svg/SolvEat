@@ -13,30 +13,27 @@ Entre paréntesis: qué hacer. A la derecha de cada título: cuándo empieza y c
 - "Por eso creé **SolvEat**: **abre tu nevera, nosotros ponemos la receta**."
 - "Es una página web, gratis y hecha para el celular, para jóvenes y familias que cocinan en casa, aunque no sepan cocinar."
 
-## 3. Demo en vivo · 0:40 → 1:30 (diapositiva 3, luego el link)
+## 3. Demo paso a paso · 0:40 → 1:25 (diapositivas 3, 4 y 5, o en vivo en el link)
 (Ten abierto solveat-next.vercel.app desde antes y con la sesión iniciada)
-1. "Apenas entras, un video de 44 segundos lo explica todo." (solo señálalo)
-2. "Toco **Mi nevera** y escribo lo que tengo: huevo, tomate, cebolla."
-3. "Busca entre **62 recetas latinas** y me muestra primero las que mejor encajan, con **lo que tengo y lo que me falta**." (señala "Tienes 3 de 6")
-4. "Si tengo afán, filtro: **hasta 20 minutos**."
-5. "Abro **Huevos pericos**: foto, tiempo, porciones e ingredientes."
-6. "En el **modo cocina** voy paso a paso, y si un paso tiene tiempo, **sale el reloj**."
-7. "Con mi cuenta guardo **favoritas**, armo el **menú de la semana** y la **lista de mercado se arma sola**."
-- Si algo falla: "Les muestro el video" (el video de la portada o video/renders/solveat-video.mp4).
+- **Diapositiva 3 · Tu nevera (0:40):** "Apenas entras, un video de 44 segundos lo explica todo. Toco **Mi nevera** y escribo lo que tengo: huevo, tomate, cebolla. Cada ingrediente sale con un chulito verde, y le doy a **Ver recetas**."
+- **Diapositiva 4 · Tus recetas (0:55):** "Busca entre **62 recetas latinas** y me muestra primero las que mejor encajan, con lo que tengo y lo que me falta." (señala "Tienes 3 de 6") "Si tengo afán, filtro: **hasta 20 minutos**."
+- **Diapositiva 5 · Modo cocina (1:10):** "Abro **Huevos pericos** y en el **modo cocina** voy paso a paso, con letra grande, y si un paso tiene tiempo, **sale el reloj solo**."
+- Si algo falla: "Les muestro el video" (el de la portada).
 
-## 4. Gustove, el chef de voz · 1:30 → 1:50 (diapositiva 4)
-- "Y con las manos sucias, está **Gustove**, nuestro chef de voz con IA."
-- "Le dices tus ingredientes y los **anota en la pantalla**, **abre la receta**, **lee los pasos** y **maneja el reloj**. Sin tocar el celular."
-- (Si Gustove funciona: toca *Llamar a Gustove* y di "tengo huevo y tomate". Si no: muestra esta diapositiva y sigue.)
+## 4. Con tu cuenta · 1:25 → 1:55 (diapositivas 6, 7 y 8)
+- **Diapositiva 6 · Favoritas (1:25):** "Toco el **corazón** y la receta queda en **Mis favoritas**. Gratis guardas 2; con el Plan Pro, todas las que quieras."
+- **Diapositiva 7 · Menú de la semana (1:35):** "Con el Plan Pro armo mi rutina: **almuerzo y cena de lunes a domingo**."
+- **Diapositiva 8 · Lista de mercado (1:45):** "Y la **lista de mercado se arma sola**: me dice para qué receta es cada cosa, y voy tachando lo que compro."
 
-## 5. Plan Pro · 1:50 → 2:10 (diapositiva 5)
-- "Buscar, cocinar y 2 favoritas es **gratis**."
-- "El **Plan Pro**, por **9.900 pesos al mes** o **79.900 al año**, suma favoritas sin límite, menú de la semana y lista de mercado. Y los **primeros 6 días son gratis**."
+## 5. Gustove, el chef de voz · 1:55 → 2:10 (diapositiva 9)
+- "Y con las manos sucias, está **Gustove**, nuestro chef de voz con IA. Le dices tus ingredientes y los **anota en la pantalla**, **abre la receta**, **lee los pasos** y **maneja el reloj**. Sin tocar el celular."
+- (Si funciona: toca *Llamar a Gustove* y di "tengo huevo y tomate". Si no: muestra esta diapositiva y sigue.)
 
-## 6. Qué sigue y cierre · 2:10 → 2:30 (diapositiva 6)
-- "Lo que sigue: **escanear la nevera con una foto**, recetas creadas con IA y **recetas de la comunidad**, como las de tu abuela."
-- "Recuerden: su cerebro se come 1 de cada 5 bocados. Denle buena comida."
-- "Entren a **solveat-next.vercel.app**. **Abre tu nevera, nosotros ponemos la receta.** ¡Gracias!"
+## 6. Precios · 2:10 → 2:22 (diapositiva 10)
+- "Buscar, cocinar y 2 favoritas es **gratis**. El **Plan Pro** cuesta **9.900 pesos al mes** o **79.900 al año**, y los **primeros 6 días son gratis**."
+
+## 7. Gracias · 2:22 → 2:30 (diapositiva 11)
+- "Recuerden: su cerebro se come 1 de cada 5 bocados. Denle buena comida. Entren a **solveat-next.vercel.app**. **Abre tu nevera, nosotros ponemos la receta.** ¡Gracias!"
 
 ## Preguntas que te pueden hacer (respóndelas en 20 s)
 - **¿De dónde sale el dato del cerebro?** El cerebro pesa cerca del 2 % del cuerpo y gasta cerca del 20 % de la energía (Raichle y Gusnard, 2002, PNAS). 20 % es 1 de cada 5.
@@ -46,4 +43,4 @@ Entre paréntesis: qué hacer. A la derecha de cada título: cuándo empieza y c
 ## Antes de presentar
 - Abrir el link y dejar escrita la búsqueda lista.
 - Tener el video descargado como respaldo.
-- Cronometrar: si pasa de 2:30, recorta la parte 5 (deja solo el precio y los 6 días gratis).
+- Cronometrar: si pasa de 2:30, junta las diapositivas 7 y 8 en una sola frase.
