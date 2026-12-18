@@ -104,6 +104,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Menú de la semana y lista de mercado */}
+        <PortadaSemana />
+
         {/* Cómo funciona */}
         <section id="como-funciona" className="scroll-mt-6 border-t border-border py-16">
           <h2 className="mb-10 text-center font-serif text-3xl font-semibold md:text-4xl">Cómo funciona</h2>
@@ -138,9 +141,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-
-        {/* Menú de la semana y lista de mercado */}
-        <PortadaSemana />
 
         {/* Beneficios */}
         <section className="border-t border-border py-16">
