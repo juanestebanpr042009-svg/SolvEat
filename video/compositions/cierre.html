@@ -1,0 +1,48 @@
+<template>
+  <style>
+@font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka.woff2') format('woff2'); font-weight: 300 700; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FFF8F0; color: #1C1917; font-family: 'Nunito', sans-serif; }
+#root .mancha { position: absolute; border-radius: 50%; filter: none; }
+#root .fondo { position: absolute; inset: 0; background:
+  radial-gradient(900px 700px at 8% 20%, rgba(255,122,0,0.13), transparent 70%),
+  radial-gradient(900px 700px at 95% 70%, rgba(46,158,91,0.12), transparent 70%); }
+#root .titulo { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+#root .ventana { position: absolute; background: #fff; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.18); border: 1px solid rgba(28,25,23,0.06); }
+#root .ventana img { display: block; width: 100%; height: auto; }
+#root .naranja { color: #D96400; } #root .solv { color: #FF7A00; } #root .verde { color: #2E9E5B; }
+#root .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px;
+  background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 44px; color: #2E9E5B;
+  box-shadow: 0 14px 34px rgba(28,25,23,0.12); }
+
+#root .gus { position: absolute; left: 160px; top: 230px; width: 560px; height: 560px; }
+#root .lockup { position: absolute; left: 820px; top: 190px; display: flex; align-items: center; gap: 24px; }
+#root .marca { font-family: 'Fredoka'; font-weight: 700; font-size: 140px; letter-spacing: -0.02em; }
+#root .frase { position: absolute; left: 830px; top: 420px; width: 960px; font-size: 76px; }
+#root .link { position: absolute; left: 830px; top: 720px; padding: 26px 52px; border-radius: 999px; background: #D35F00; color: #fff;
+  font-weight: 800; font-size: 52px; box-shadow: 0 18px 40px rgba(255,122,0,0.35); }
+</style>
+  <div id="root" data-composition-id="cierre" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+    <div class="fondo"></div>
+
+    <img class="gus clip" id="cie-gus" data-start="0" data-duration="7" src="assets/img/gustove.svg" alt="Gustove" />
+    <div class="lockup clip" id="cie-lockup" data-start="0.3" data-duration="6.7">
+      <img src="assets/img/logo.svg" width="160" height="160" alt="" />
+      <span class="marca"><span class="solv">Solv</span><span class="verde">Eat</span></span>
+    </div>
+    <h2 class="titulo frase clip" id="cie-frase" data-start="1.0" data-duration="6">Abre tu nevera,<br/>nosotros ponemos la receta.</h2>
+    <div class="link clip" id="cie-link" data-start="2.2" data-duration="4.8">solveat-next.vercel.app</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#cie-gus", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.8)" }, 0);
+    tl.fromTo("#cie-gus", { rotation: 0 }, { rotation: -8, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 3.0);
+    tl.fromTo("#cie-lockup", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.fromTo("#cie-frase", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#cie-link", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 2.2);
+
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

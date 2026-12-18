@@ -1,0 +1,48 @@
+<template>
+  <style>
+@font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka.woff2') format('woff2'); font-weight: 300 700; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FFF8F0; color: #1C1917; font-family: 'Nunito', sans-serif; }
+#root .mancha { position: absolute; border-radius: 50%; filter: none; }
+#root .fondo { position: absolute; inset: 0; background:
+  radial-gradient(900px 700px at 8% 20%, rgba(255,122,0,0.13), transparent 70%),
+  radial-gradient(900px 700px at 95% 70%, rgba(46,158,91,0.12), transparent 70%); }
+#root .titulo { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+#root .ventana { position: absolute; background: #fff; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.18); border: 1px solid rgba(28,25,23,0.06); }
+#root .ventana img { display: block; width: 100%; height: auto; }
+#root .naranja { color: #D96400; } #root .solv { color: #FF7A00; } #root .verde { color: #2E9E5B; }
+#root .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px;
+  background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 44px; color: #2E9E5B;
+  box-shadow: 0 14px 34px rgba(28,25,23,0.12); }
+
+#root .ventana { left: 260px; top: 170px; width: 1400px; }
+#root .rotulo { position: absolute; left: 260px; top: 50px; font-size: 64px; }
+#root .badge { position: absolute; right: 120px; bottom: 90px; display: flex; align-items: center; gap: 20px; padding: 18px 36px 18px 18px;
+  border-radius: 999px; background: #2E9E5B; color: #fff; font-weight: 800; font-size: 40px; box-shadow: 0 18px 40px rgba(28,25,23,0.2); }
+#root .badge img { width: 96px; height: 96px; border-radius: 50%; background: #FFF1E3; }
+</style>
+  <div id="root" data-composition-id="cocina" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+    <div class="fondo"></div>
+
+    <h2 class="titulo rotulo clip" id="coc-r1" data-start="0.3" data-duration="4.7">Escoge la que más te <span class="naranja">antoje</span></h2>
+    <div class="ventana clip" id="coc-v1" data-start="0" data-duration="5.2" data-layout-allow-overflow><img id="coc-img1" src="assets/img/receta.png" alt="Receta" /></div>
+    <h2 class="titulo rotulo clip" id="coc-r2" data-start="5.4" data-duration="6.6">Paso a paso, <span class="verde">con reloj</span></h2>
+    <div class="ventana clip" id="coc-v2" data-start="5.0" data-duration="7" data-layout-allow-overflow><img id="coc-img" src="assets/img/cocina.png" alt="Modo cocina" /></div>
+    <div class="badge clip" id="coc-badge" data-start="7.6" data-duration="4.4"><img src="assets/img/gustove.svg" alt="" />Gustove te lo lee y pone el reloj</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#coc-v1", { y: 800 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#coc-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo("#coc-r1", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 4.7);
+    tl.fromTo("#coc-v2", { x: 1800 }, { x: 0, duration: 0.8, ease: "power3.out" }, 5.0);
+    tl.fromTo("#coc-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.4);
+    tl.fromTo("#coc-img1", { scale: 1, transformOrigin: "40% 40%" }, { scale: 1.15, duration: 4.0, ease: "sine.inOut" }, 1.0);
+    tl.fromTo("#coc-img", { scale: 1, transformOrigin: "50% 57%" }, { scale: 1.5, duration: 5.4, ease: "sine.inOut" }, 6.2);
+    tl.fromTo("#coc-badge", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, 7.6);
+
+    window.__timelines["cocina"] = tl;
+  </script>
+</template>

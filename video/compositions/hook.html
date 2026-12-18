@@ -1,0 +1,63 @@
+<template>
+  <style>
+@font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka.woff2') format('woff2'); font-weight: 300 700; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FFF8F0; color: #1C1917; font-family: 'Nunito', sans-serif; }
+#root .mancha { position: absolute; border-radius: 50%; filter: none; }
+#root .fondo { position: absolute; inset: 0; background:
+  radial-gradient(900px 700px at 8% 20%, rgba(255,122,0,0.13), transparent 70%),
+  radial-gradient(900px 700px at 95% 70%, rgba(46,158,91,0.12), transparent 70%); }
+#root .titulo { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+#root .ventana { position: absolute; background: #fff; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.18); border: 1px solid rgba(28,25,23,0.06); }
+#root .ventana img { display: block; width: 100%; height: auto; }
+#root .naranja { color: #D96400; } #root .solv { color: #FF7A00; } #root .verde { color: #2E9E5B; }
+#root .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px;
+  background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 44px; color: #2E9E5B;
+  box-shadow: 0 14px 34px rgba(28,25,23,0.12); }
+
+#root .nevera { position: absolute; left: 230px; top: 150px; width: 500px; height: 800px; perspective: 1800px; }
+#root .cuerpo { position: absolute; inset: 0; border-radius: 40px; background: #FFFBEA; border: 8px solid #2B2118;
+  box-shadow: inset 0 0 120px rgba(255,197,49,0.45); }
+#root .repisa { position: absolute; left: 30px; right: 30px; height: 10px; border-radius: 6px; background: #E9DFC8; }
+#root .puerta { position: absolute; inset: -8px; border-radius: 40px; background: #FFFFFF; border: 8px solid #2B2118;
+  transform-origin: 0% 50%; }
+#root .manija { position: absolute; right: 40px; top: 300px; width: 22px; height: 170px; border-radius: 12px; background: #2B2118; }
+#root .linea { position: absolute; left: 0; right: 0; top: 260px; height: 8px; background: #2B2118; }
+#root .hora { position: absolute; left: 900px; top: 250px; font-family: 'Fredoka'; font-weight: 600; font-size: 64px; color: #D96400;
+  display: flex; align-items: center; gap: 20px; }
+#root .pregunta { position: absolute; left: 900px; top: 350px; width: 900px; font-size: 120px; }
+</style>
+  <div id="root" data-composition-id="hook" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+    <div class="fondo"></div>
+
+    <div class="nevera" id="hook-nevera">
+      <div class="cuerpo">
+        <div class="repisa" style="top:260px"></div><div class="repisa" style="top:520px"></div>
+      </div>
+      <div class="puerta" id="hook-puerta"><div class="linea"></div><div class="manija"></div></div>
+    </div>
+    <div class="hora clip" id="hook-hora" data-start="0" data-duration="9">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#D96400" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+      <span id="hook-hora-t">7:00 p. m.</span>
+    </div>
+    <h1 class="titulo pregunta clip" id="hook-pregunta" data-start="2.2" data-duration="6.8">¿Y ahora qué <span class="naranja">cocino?</span></h1>
+    <div class="chip clip" id="hook-c1" data-start="4.6" data-duration="4.4" style="left:520px; top:330px">Huevo</div>
+    <div class="chip clip" id="hook-c2" data-start="4.9" data-duration="4.1" style="left:560px; top:520px">Tomate</div>
+    <div class="chip clip" id="hook-c3" data-start="5.2" data-duration="3.8" style="left:500px; top:710px">Cebolla</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#hook-nevera", { scale: 1 }, { scale: 1.04, duration: 3.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hook-puerta", { rotationY: 0 }, { rotationY: -72, duration: 1.0, ease: "power2.inOut" }, 3.2);
+    tl.fromTo("#hook-hora", { scale: 1 }, { scale: 1.06, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.6);
+    tl.fromTo("#hook-pregunta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.2);
+    ["#hook-c1", "#hook-c2", "#hook-c3"].forEach((c, i) => {
+      tl.fromTo(c, { opacity: 0, x: -260, scale: 0.6 }, { opacity: 1, x: 0, scale: 1, duration: 0.7, ease: "back.out(1.8)" }, 4.6 + i * 0.3);
+    });
+    tl.fromTo("#hook-nevera", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 8.6);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

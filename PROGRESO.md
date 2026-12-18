@@ -9,6 +9,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
 - [x] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
 - [x] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
+- [x] Capa 6 · Tu video (HyperFrames) — extra
 - [ ] Pitch — `/pitch`
 
 ## Link publicado
@@ -31,3 +32,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 - Recetario: 62 recetas (50 latinoamericanas virales) con país, descripción, filtro por tiempo y botón "Ver video" (Pro). Íconos propios en SVG (prompt 18).
 - Capa 5: asistente de voz de ElevenLabs (agente agent_7001ma2dvf8veestk0abaspyje82) en todas las páginas, en ventanita en el celular. Base de conocimiento: agente-de-voz.md + agente-recetario.md. Con 4 herramientas del navegador maneja la página: poner_ingredientes, abrir_receta, empezar_a_cocinar y siguiente_paso (prompt 19). Evento asistente_accion en PostHog.
 - Plan Pro funcional en modo prueba (prompt 20): tabla `planes` en Supabase (RLS, solo servidor), tarjeta de prueba 4242 que nunca se guarda ni se envía, bloqueos de menú, mercado y favoritas (máx. 2) para el Gratis, Ver video gratis para todos, y página /admin solo para la cuenta de ADMIN_EMAIL (variable en Vercel). Eventos plan_pro_activado y plan_pro_cancelado.
+- Capa 6: video de presentación de 68 s en video/renders/solveat-video.mp4 (historia "Son las 7 de la noche" con Gustove), hecho con HyperFrames y capturas reales.

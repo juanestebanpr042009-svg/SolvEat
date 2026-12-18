@@ -1,0 +1,52 @@
+<template>
+  <style>
+@font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka.woff2') format('woff2'); font-weight: 300 700; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FFF8F0; color: #1C1917; font-family: 'Nunito', sans-serif; }
+#root .mancha { position: absolute; border-radius: 50%; filter: none; }
+#root .fondo { position: absolute; inset: 0; background:
+  radial-gradient(900px 700px at 8% 20%, rgba(255,122,0,0.13), transparent 70%),
+  radial-gradient(900px 700px at 95% 70%, rgba(46,158,91,0.12), transparent 70%); }
+#root .titulo { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+#root .ventana { position: absolute; background: #fff; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.18); border: 1px solid rgba(28,25,23,0.06); }
+#root .ventana img { display: block; width: 100%; height: auto; }
+#root .naranja { color: #D96400; } #root .solv { color: #FF7A00; } #root .verde { color: #2E9E5B; }
+#root .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px;
+  background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 44px; color: #2E9E5B;
+  box-shadow: 0 14px 34px rgba(28,25,23,0.12); }
+
+#root .texto { position: absolute; left: 150px; top: 300px; width: 760px; font-size: 96px; }
+#root .sub { position: absolute; left: 155px; top: 580px; width: 700px; font-size: 44px; font-weight: 700; color: #57534E; }
+#root .panel { position: absolute; left: 1000px; top: 150px; width: 760px; border-radius: 48px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.18); }
+#root .panel img { display: block; width: 100%; }
+#root .ventana { left: 260px; top: 170px; width: 1400px; }
+#root .rotulo { position: absolute; left: 260px; top: 50px; font-size: 64px; }
+</style>
+  <div id="root" data-composition-id="nevera" data-start="0" data-duration="14" data-width="1920" data-height="1080">
+    <div class="fondo"></div>
+
+    <h2 class="titulo texto clip" id="nev-texto" data-start="0.2" data-duration="6">Dile a <span class="naranja">Gustove</span> qué tienes…</h2>
+    <p class="sub clip" id="nev-sub" data-start="1.0" data-duration="5.2">o escríbelo. Lo que sí tenemos sale con check verde.</p>
+    <div class="panel clip" id="nev-panel" data-start="0.4" data-duration="5.8"><img src="assets/img/panel-nevera.png" alt="Tu nevera" /></div>
+    <h2 class="titulo rotulo clip" id="nev-rotulo" data-start="6.6" data-duration="7.4">…y te muestra <span class="verde">3 recetas</span> que encajan</h2>
+    <div class="ventana clip" id="nev-ventana" data-start="6.2" data-duration="7.8"><img id="nev-img" src="assets/img/recetas.png" alt="Recetas" /></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#nev-texto", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#nev-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.0);
+    tl.fromTo("#nev-panel", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 0.4);
+    tl.fromTo("#nev-panel", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, duration: 4.4, ease: "sine.inOut", immediateRender: false }, 1.1);
+    tl.fromTo("#nev-panel", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.8);
+    tl.fromTo("#nev-texto", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.8);
+    tl.fromTo("#nev-sub", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.8);
+    tl.fromTo("#nev-ventana", { y: 800 }, { y: 0, duration: 0.8, ease: "power3.out" }, 6.2);
+    tl.fromTo("#nev-rotulo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.6);
+    tl.fromTo("#nev-img", { scale: 1, y: 0, transformOrigin: "50% 100%" }, { scale: 1.12, y: -360, duration: 3.0, ease: "sine.inOut" }, 9.2);
+
+    window.__timelines["nevera"] = tl;
+  </script>
+</template>
