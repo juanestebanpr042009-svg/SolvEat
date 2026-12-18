@@ -18,19 +18,19 @@
 #root .ventana { left: 260px; top: 150px; width: 1400px; }
 #root .rotulo { position: absolute; left: 260px; top: 50px; font-size: 64px; }
 </style>
-  <div id="root" data-composition-id="portada" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="portada" data-start="0" data-duration="4.4" data-width="1920" data-height="1080">
     <div class="fondo"></div>
 
-    <h2 class="titulo rotulo clip" id="por-rotulo" data-start="0.3" data-duration="7.7">Esto es <span class="naranja">SolvEat</span></h2>
-    <div class="ventana clip" id="por-ventana" data-start="0" data-duration="8"><img id="por-img" src="assets/img/portada.png" alt="Portada de SolvEat" /></div>
+    <h2 class="titulo rotulo clip" id="por-rotulo" data-start="0.17" data-duration="4.24">Esto es <span class="naranja">SolvEat</span></h2>
+    <div class="ventana clip" id="por-ventana" data-start="0" data-duration="4.4"><img id="por-img" src="assets/img/portada.png" alt="Portada de SolvEat" /></div>
 
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#por-ventana", { y: 700 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0);
-    tl.fromTo("#por-rotulo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
-    tl.fromTo("#por-img", { scale: 1, transformOrigin: "28% 70%" }, { scale: 1.7, duration: 3.2, ease: "sine.inOut" }, 3.6);
+    tl.fromTo("#por-ventana", { y: 700 }, { y: 0, duration: 0.44, ease: "power3.out" }, 0);
+    tl.fromTo("#por-rotulo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.17);
+    tl.fromTo("#por-img", { scale: 1, transformOrigin: "28% 70%" }, { scale: 1.7, duration: 1.76, ease: "sine.inOut" }, 1.98);
 
     window.__timelines["portada"] = tl;
   </script>

@@ -23,29 +23,29 @@
 #root .ventana { left: 260px; top: 170px; width: 1400px; }
 #root .rotulo { position: absolute; left: 260px; top: 50px; font-size: 64px; }
 </style>
-  <div id="root" data-composition-id="nevera" data-start="0" data-duration="14" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="nevera" data-start="0" data-duration="8.4" data-width="1920" data-height="1080">
     <div class="fondo"></div>
 
-    <h2 class="titulo texto clip" id="nev-texto" data-start="0.2" data-duration="6">Dile a <span class="naranja">Gustove</span> qué tienes…</h2>
-    <p class="sub clip" id="nev-sub" data-start="1.0" data-duration="5.2">o escríbelo. Lo que sí tenemos sale con check verde.</p>
-    <div class="panel clip" id="nev-panel" data-start="0.4" data-duration="5.8"><img src="assets/img/panel-nevera.png" alt="Tu nevera" /></div>
-    <h2 class="titulo rotulo clip" id="nev-rotulo" data-start="6.6" data-duration="7.4">…y te muestra <span class="verde">3 recetas</span> que encajan</h2>
-    <div class="ventana clip" id="nev-ventana" data-start="6.2" data-duration="7.8"><img id="nev-img" src="assets/img/recetas.png" alt="Recetas" /></div>
+    <h2 class="titulo texto clip" id="nev-texto" data-start="0.12" data-duration="3.6">Dile a <span class="naranja">Gustove</span> qué tienes…</h2>
+    <p class="sub clip" id="nev-sub" data-start="0.6" data-duration="3.12">o escríbelo. Lo que sí tenemos sale con check verde.</p>
+    <div class="panel clip" id="nev-panel" data-start="0.24" data-duration="3.48"><img src="assets/img/panel-nevera.png" alt="Tu nevera" /></div>
+    <h2 class="titulo rotulo clip" id="nev-rotulo" data-start="3.96" data-duration="4.44">…y te muestra <span class="verde">3 recetas</span> que encajan</h2>
+    <div class="ventana clip" id="nev-ventana" data-start="3.72" data-duration="4.68"><img id="nev-img" src="assets/img/recetas.png" alt="Recetas" /></div>
 
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#nev-texto", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
-    tl.fromTo("#nev-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.0);
-    tl.fromTo("#nev-panel", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 0.4);
-    tl.fromTo("#nev-panel", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, duration: 4.4, ease: "sine.inOut", immediateRender: false }, 1.1);
-    tl.fromTo("#nev-panel", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.8);
-    tl.fromTo("#nev-texto", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.8);
-    tl.fromTo("#nev-sub", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.8);
-    tl.fromTo("#nev-ventana", { y: 800 }, { y: 0, duration: 0.8, ease: "power3.out" }, 6.2);
-    tl.fromTo("#nev-rotulo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.6);
-    tl.fromTo("#nev-img", { scale: 1, y: 0, transformOrigin: "50% 100%" }, { scale: 1.12, y: -360, duration: 3.0, ease: "sine.inOut" }, 9.2);
+    tl.fromTo("#nev-texto", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.12);
+    tl.fromTo("#nev-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.6);
+    tl.fromTo("#nev-panel", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, 0.24);
+    tl.fromTo("#nev-panel", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.08, duration: 2.64, ease: "sine.inOut", immediateRender: false }, 0.66);
+    tl.fromTo("#nev-panel", { opacity: 1 }, { opacity: 0, duration: 0.24, ease: "power2.in", immediateRender: false }, 3.48);
+    tl.fromTo("#nev-texto", { opacity: 1 }, { opacity: 0, duration: 0.24, ease: "power2.in", immediateRender: false }, 3.48);
+    tl.fromTo("#nev-sub", { opacity: 1 }, { opacity: 0, duration: 0.24, ease: "power2.in", immediateRender: false }, 3.48);
+    tl.fromTo("#nev-ventana", { y: 800 }, { y: 0, duration: 0.48, ease: "power3.out" }, 3.72);
+    tl.fromTo("#nev-rotulo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 3.96);
+    tl.fromTo("#nev-img", { scale: 1, y: 0, transformOrigin: "50% 100%" }, { scale: 1.12, y: -360, duration: 1.8, ease: "sine.inOut" }, 5.52);
 
     window.__timelines["nevera"] = tl;
   </script>

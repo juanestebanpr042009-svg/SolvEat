@@ -23,27 +23,27 @@
 #root .marca { font-family: 'Fredoka'; font-weight: 700; font-size: 130px; letter-spacing: -0.02em; }
 #root .lema { position: absolute; left: 905px; top: 800px; width: 900px; font-size: 44px; font-weight: 700; color: #57534E; }
 </style>
-  <div id="root" data-composition-id="gustove" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="gustove" data-start="0" data-duration="4.6" data-width="1920" data-height="1080">
     <div class="fondo"></div>
 
-    <img class="gus clip" id="gus-img" data-start="0" data-duration="8" src="assets/img/gustove.svg" alt="Gustove" />
-    <div class="globo titulo clip" id="gus-globo" data-start="0.9" data-duration="7.1">¡Tranquilo!<br/>Soy <span class="naranja">Gustove</span> y te ayudo.</div>
-    <div class="lockup clip" id="gus-lockup" data-start="3.4" data-duration="4.6">
+    <img class="gus clip" id="gus-img" data-start="0" data-duration="4.6" src="assets/img/gustove.svg" alt="Gustove" />
+    <div class="globo titulo clip" id="gus-globo" data-start="0.52" data-duration="4.08">¡Tranquilo!<br/>Soy <span class="naranja">Gustove</span> y te ayudo.</div>
+    <div class="lockup clip" id="gus-lockup" data-start="1.95" data-duration="2.64">
       <img src="assets/img/logo.svg" width="150" height="150" alt="" />
       <span class="marca"><span class="solv">Solv</span><span class="verde">Eat</span></span>
     </div>
-    <p class="lema clip" id="gus-lema" data-start="4.2" data-duration="3.8">Te decimos qué cocinar con lo que ya tienes en la nevera.</p>
+    <p class="lema clip" id="gus-lema" data-start="2.42" data-duration="2.18">Te decimos qué cocinar con lo que ya tienes en la nevera.</p>
 
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#gus-img", { y: 500, rotation: -12 }, { y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.6)" }, 0);
-    tl.fromTo("#gus-img", { rotation: 0 }, { rotation: 6, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 1.0);
-    tl.fromTo("#gus-img", { y: 0 }, { y: -24, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 5, immediateRender: false }, 4.4);
-    tl.fromTo("#gus-globo", { opacity: 0, scale: 0.7, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.9);
-    tl.fromTo("#gus-lockup", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.4);
-    tl.fromTo("#gus-lema", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.2);
+    tl.fromTo("#gus-img", { y: 500, rotation: -12 }, { y: 0, rotation: 0, duration: 0.46, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#gus-img", { rotation: 0 }, { rotation: 6, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 0.57);
+    tl.fromTo("#gus-img", { y: 0 }, { y: -24, duration: 0.34, ease: "sine.inOut", yoyo: true, repeat: 5, immediateRender: false }, 2.53);
+    tl.fromTo("#gus-globo", { opacity: 0, scale: 0.7, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.29, ease: "back.out(1.8)" }, 0.52);
+    tl.fromTo("#gus-lockup", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 1.95);
+    tl.fromTo("#gus-lema", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.29, ease: "power3.out" }, 2.42);
 
     window.__timelines["gustove"] = tl;
   </script>

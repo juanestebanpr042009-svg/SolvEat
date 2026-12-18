@@ -22,26 +22,26 @@
 #root .link { position: absolute; left: 830px; top: 720px; padding: 26px 52px; border-radius: 999px; background: #D35F00; color: #fff;
   font-weight: 800; font-size: 52px; box-shadow: 0 18px 40px rgba(255,122,0,0.35); }
 </style>
-  <div id="root" data-composition-id="cierre" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="cierre" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
     <div class="fondo"></div>
 
-    <img class="gus clip" id="cie-gus" data-start="0" data-duration="7" src="assets/img/gustove.svg" alt="Gustove" />
-    <div class="lockup clip" id="cie-lockup" data-start="0.3" data-duration="6.7">
+    <img class="gus clip" id="cie-gus" data-start="0" data-duration="4.5" src="assets/img/gustove.svg" alt="Gustove" />
+    <div class="lockup clip" id="cie-lockup" data-start="0.19" data-duration="4.31">
       <img src="assets/img/logo.svg" width="160" height="160" alt="" />
       <span class="marca"><span class="solv">Solv</span><span class="verde">Eat</span></span>
     </div>
-    <h2 class="titulo frase clip" id="cie-frase" data-start="1.0" data-duration="6">Abre tu nevera,<br/>nosotros ponemos la receta.</h2>
-    <div class="link clip" id="cie-link" data-start="2.2" data-duration="4.8">solveat-next.vercel.app</div>
+    <h2 class="titulo frase clip" id="cie-frase" data-start="0.64" data-duration="3.86">Abre tu nevera,<br/>nosotros ponemos la receta.</h2>
+    <div class="link clip" id="cie-link" data-start="1.41" data-duration="3.09">solveat-next.vercel.app</div>
 
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#cie-gus", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.8)" }, 0);
-    tl.fromTo("#cie-gus", { rotation: 0 }, { rotation: -8, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 3.0);
-    tl.fromTo("#cie-lockup", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
-    tl.fromTo("#cie-frase", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.0);
-    tl.fromTo("#cie-link", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 2.2);
+    tl.fromTo("#cie-gus", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0);
+    tl.fromTo("#cie-gus", { rotation: 0 }, { rotation: -8, duration: 0.19, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.93);
+    tl.fromTo("#cie-lockup", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.39, ease: "power3.out" }, 0.19);
+    tl.fromTo("#cie-frase", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.39, ease: "power3.out" }, 0.64);
+    tl.fromTo("#cie-link", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.39, ease: "back.out(1.8)" }, 1.41);
 
     window.__timelines["cierre"] = tl;
   </script>

@@ -21,27 +21,27 @@
   border-radius: 999px; background: #2E9E5B; color: #fff; font-weight: 800; font-size: 40px; box-shadow: 0 18px 40px rgba(28,25,23,0.2); }
 #root .badge img { width: 96px; height: 96px; border-radius: 50%; background: #FFF1E3; }
 </style>
-  <div id="root" data-composition-id="cocina" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="cocina" data-start="0" data-duration="7.2" data-width="1920" data-height="1080">
     <div class="fondo"></div>
 
-    <h2 class="titulo rotulo clip" id="coc-r1" data-start="0.3" data-duration="4.7">Escoge la que más te <span class="naranja">antoje</span></h2>
-    <div class="ventana clip" id="coc-v1" data-start="0" data-duration="5.2" data-layout-allow-overflow><img id="coc-img1" src="assets/img/receta.png" alt="Receta" /></div>
-    <h2 class="titulo rotulo clip" id="coc-r2" data-start="5.4" data-duration="6.6">Paso a paso, <span class="verde">con reloj</span></h2>
-    <div class="ventana clip" id="coc-v2" data-start="5.0" data-duration="7" data-layout-allow-overflow><img id="coc-img" src="assets/img/cocina.png" alt="Modo cocina" /></div>
-    <div class="badge clip" id="coc-badge" data-start="7.6" data-duration="4.4"><img src="assets/img/gustove.svg" alt="" />Gustove te lo lee y pone el reloj</div>
+    <h2 class="titulo rotulo clip" id="coc-r1" data-start="0.18" data-duration="2.82">Escoge la que más te <span class="naranja">antoje</span></h2>
+    <div class="ventana clip" id="coc-v1" data-start="0" data-duration="3.12" data-layout-allow-overflow><img id="coc-img1" src="assets/img/receta.png" alt="Receta" /></div>
+    <h2 class="titulo rotulo clip" id="coc-r2" data-start="3.24" data-duration="3.96">Paso a paso, <span class="verde">con reloj</span></h2>
+    <div class="ventana clip" id="coc-v2" data-start="3" data-duration="4.2" data-layout-allow-overflow><img id="coc-img" src="assets/img/cocina.png" alt="Modo cocina" /></div>
+    <div class="badge clip" id="coc-badge" data-start="4.56" data-duration="2.64"><img src="assets/img/gustove.svg" alt="" />Gustove te lo lee y pone el reloj</div>
 
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#coc-v1", { y: 800 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0);
-    tl.fromTo("#coc-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
-    tl.fromTo("#coc-r1", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 4.7);
-    tl.fromTo("#coc-v2", { x: 1800 }, { x: 0, duration: 0.8, ease: "power3.out" }, 5.0);
-    tl.fromTo("#coc-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.4);
-    tl.fromTo("#coc-img1", { scale: 1, transformOrigin: "40% 40%" }, { scale: 1.15, duration: 4.0, ease: "sine.inOut" }, 1.0);
-    tl.fromTo("#coc-img", { scale: 1, transformOrigin: "50% 57%" }, { scale: 1.5, duration: 5.4, ease: "sine.inOut" }, 6.2);
-    tl.fromTo("#coc-badge", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, 7.6);
+    tl.fromTo("#coc-v1", { y: 800 }, { y: 0, duration: 0.48, ease: "power3.out" }, 0);
+    tl.fromTo("#coc-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.18);
+    tl.fromTo("#coc-r1", { opacity: 1 }, { opacity: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, 2.82);
+    tl.fromTo("#coc-v2", { x: 1800 }, { x: 0, duration: 0.48, ease: "power3.out" }, 3);
+    tl.fromTo("#coc-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 3.24);
+    tl.fromTo("#coc-img1", { scale: 1, transformOrigin: "40% 40%" }, { scale: 1.15, duration: 2.4, ease: "sine.inOut" }, 0.6);
+    tl.fromTo("#coc-img", { scale: 1, transformOrigin: "50% 57%" }, { scale: 1.5, duration: 3.24, ease: "sine.inOut" }, 3.72);
+    tl.fromTo("#coc-badge", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.36, ease: "back.out(1.6)" }, 4.56);
 
     window.__timelines["cocina"] = tl;
   </script>
