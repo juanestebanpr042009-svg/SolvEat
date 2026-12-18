@@ -10,7 +10,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 - [x] Capa 4 · Métricas (PostHog) — `/capa-4-metricas`
 - [x] Capa 5 · Agente de voz (ElevenLabs) — `/capa-5-voz`
 - [x] Capa 6 · Tu video (HyperFrames) — extra
-- [ ] Pitch — `/pitch`
+- [x] Pitch — `/pitch` (guion de 3 min en PITCH.md + 7 diapositivas con el dato del cerebro)
 
 ## Link publicado
 
