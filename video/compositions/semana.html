@@ -1,0 +1,41 @@
+<template>
+  <style>
+@font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka.woff2') format('woff2'); font-weight: 300 700; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FFF8F0; color: #1C1917; font-family: 'Nunito', sans-serif; }
+#root .mancha { position: absolute; border-radius: 50%; filter: none; }
+#root .fondo { position: absolute; inset: 0; background:
+  radial-gradient(900px 700px at 8% 20%, rgba(255,122,0,0.13), transparent 70%),
+  radial-gradient(900px 700px at 95% 70%, rgba(46,158,91,0.12), transparent 70%); }
+#root .titulo { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+#root .ventana { position: absolute; background: #fff; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.18); border: 1px solid rgba(28,25,23,0.06); }
+#root .ventana img { display: block; width: 100%; height: auto; }
+#root .naranja { color: #D96400; } #root .solv { color: #FF7A00; } #root .verde { color: #2E9E5B; }
+#root .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px;
+  background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 44px; color: #2E9E5B;
+  box-shadow: 0 14px 34px rgba(28,25,23,0.12); }
+
+#root .rotulo { position: absolute; left: 120px; top: 50px; font-size: 64px; }
+#root .v1 { left: 120px; top: 180px; width: 1080px; }
+#root .v2 { left: 1080px; top: 300px; width: 720px; height: 620px; }
+</style>
+  <div id="root" data-composition-id="semana" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div class="fondo"></div>
+
+    <h2 class="titulo rotulo clip" id="sem-r" data-start="0.3" data-duration="9.7">Tu semana y tu mercado, <span class="naranja">solitos</span></h2>
+    <div class="ventana v1 clip" id="sem-v1" data-start="0" data-duration="10" data-layout-allow-overflow><img id="sem-i1" src="assets/img/mi-semana.webp" alt="Mi semana" /></div>
+    <div class="ventana v2 clip" id="sem-v2" data-start="2.8" data-duration="7.2" data-layout-allow-overflow><img id="sem-i2" src="assets/img/compras.png" alt="Lista de compras" /></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#sem-v1", { y: 800 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#sem-r", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo("#sem-v2", { x: 900, rotation: 4 }, { x: 0, rotation: 0, duration: 0.8, ease: "power3.out" }, 2.8);
+    tl.fromTo("#sem-i1", { scale: 1, transformOrigin: "20% 30%" }, { scale: 1.1, duration: 3.0, ease: "sine.inOut" }, 0.6);
+    tl.fromTo("#sem-i2", { y: 0 }, { y: -260, duration: 5.6, ease: "sine.inOut" }, 4.0);
+
+    window.__timelines["semana"] = tl;
+  </script>
+</template>
