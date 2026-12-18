@@ -15,6 +15,13 @@
   background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 44px; color: #2E9E5B;
   box-shadow: 0 14px 34px rgba(28,25,23,0.12); }
 
+#root .ingr { position: absolute; width: 182px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#root .ingr .foto { position: relative; width: 170px; height: 170px; border-radius: 50%; overflow: hidden; background: #fff;
+  border: 6px solid #fff; box-shadow: 0 14px 34px rgba(28,25,23,0.16); }
+#root .ingr .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#root .ingr .dano { position: absolute; inset: 0; border-radius: 50%; background: rgba(92,74,48,0.62); opacity: 0; }
+#root .ingr .nombre { padding: 4px 18px; border-radius: 999px; background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 28px; color: #2E9E5B; box-shadow: 0 8px 20px rgba(28,25,23,0.10); }
 #root .nevera { position: absolute; left: 230px; top: 150px; width: 500px; height: 800px; perspective: 1800px; }
 #root .cuerpo { position: absolute; inset: 0; border-radius: 40px; background: #FFFBEA; border: 8px solid #2B2118;
   box-shadow: inset 0 0 120px rgba(255,197,49,0.45); }
@@ -39,9 +46,11 @@
       <div class="cuerpo"><div class="repisa" style="top:260px"></div><div class="repisa" style="top:520px"></div></div>
       <div class="puerta" id="pro-puerta"><div class="linea"></div><div class="manija"></div></div>
     </div>
-    <div class="chip clip" id="pro-c1" data-start="0" data-duration="4.2" style="left:520px; top:330px">Huevo</div>
-    <div class="chip clip" id="pro-c2" data-start="0" data-duration="4.2" style="left:560px; top:520px">Tomate</div>
-    <div class="chip clip" id="pro-c3" data-start="0" data-duration="4.2" style="left:500px; top:710px">Cebolla</div>
+    <div class="ingr clip" id="pro-i1" data-start="0" data-duration="4.2" style="left:350px; top:186px"><div class="foto"><img src="assets/img/ingredientes/huevo.jpg" alt="Huevo" /><div class="dano" id="pro-d1"></div></div><div class="nombre" id="pro-n1">Huevo</div></div>
+    <div class="ingr clip" id="pro-i2" data-start="0" data-duration="4.2" style="left:548px; top:186px"><div class="foto"><img src="assets/img/ingredientes/tomate.jpg" alt="Tomate" /><div class="dano" id="pro-d2"></div></div><div class="nombre" id="pro-n2">Tomate</div></div>
+    <div class="ingr clip" id="pro-i3" data-start="0" data-duration="4.2" style="left:350px; top:446px"><div class="foto"><img src="assets/img/ingredientes/cebolla.jpg" alt="Cebolla" /><div class="dano" id="pro-d3"></div></div><div class="nombre" id="pro-n3">Cebolla</div></div>
+    <div class="ingr clip" id="pro-i4" data-start="0" data-duration="4.2" style="left:548px; top:446px"><div class="foto"><img src="assets/img/ingredientes/aguacate.jpg" alt="Aguacate" /><div class="dano" id="pro-d4"></div></div><div class="nombre" id="pro-n4">Aguacate</div></div>
+    <div class="ingr clip" id="pro-i5" data-start="0" data-duration="4.2" style="left:449px; top:702px"><div class="foto"><img src="assets/img/ingredientes/limon.jpg" alt="Limón" /><div class="dano" id="pro-d5"></div></div><div class="nombre" id="pro-n5">Limón</div></div>
     <h2 class="titulo texto clip" id="pro-texto" data-start="0" data-duration="4.2">Al final pides domicilio…<br/><span class="naranja">y la comida se daña.</span></h2>
     <div class="tel clip" id="pro-tel" data-start="0.35" data-duration="3.85">
       <div class="pantalla">
@@ -59,9 +68,11 @@
     tl.fromTo("#pro-texto", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0);
     tl.fromTo("#pro-tel", { y: 700 }, { y: 0, duration: 0.49, ease: "power3.out" }, 0.35);
     tl.fromTo("#pro-barra", { scaleX: 0.05 }, { scaleX: 0.7, duration: 3.15, ease: "sine.inOut" }, 0.84);
-    ["#pro-c1", "#pro-c2", "#pro-c3"].forEach((c, i) => {
-      tl.fromTo(c, { backgroundColor: "#ffffff", color: "#2E9E5B", rotation: 0, y: 0 },
-        { backgroundColor: "#EDEAE5", color: "#A8A29E", rotation: [-10, 8, -6][i], y: 40, duration: 0.84, ease: "power2.inOut" }, 1.26 + i * 0.24);
+    [1, 2, 3, 4, 5].forEach((n, i) => {
+      const t = 1.26 + i * 0.17;
+      tl.fromTo("#pro-i" + n, { rotation: 0, y: 0 }, { rotation: [-10, 8, -6, 9, -7][i], y: 34, duration: 0.84, ease: "power2.inOut" }, t);
+      tl.fromTo("#pro-d" + n, { opacity: 0 }, { opacity: 1, duration: 0.84, ease: "power2.inOut" }, t);
+      tl.fromTo("#pro-n" + n, { color: "#2E9E5B", backgroundColor: "#ffffff" }, { color: "#78716C", backgroundColor: "#EDEAE5", duration: 0.84, ease: "power2.inOut" }, t);
     });
 
     window.__timelines["problema"] = tl;
