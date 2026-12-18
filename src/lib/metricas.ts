@@ -13,6 +13,7 @@ type Eventos = {
   ingredientes_entendidos: { con_ia: boolean; cantidad: number; no_tenemos: number };
   plan_pro_activado: { dias_prueba: number; periodo: string };
   plan_pro_cancelado: Record<string, never>;
+  video_portada_play: Record<string, never>;
 };
 
 // Anota un evento en PostHog. Nunca manda datos personales.

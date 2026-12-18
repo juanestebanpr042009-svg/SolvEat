@@ -7,6 +7,7 @@ import { BotonCuenta } from "@/components/BotonCuenta";
 import { Aparecer } from "@/components/Aparecer";
 import { PortadaSemana } from "@/components/PortadaSemana";
 import { Icono } from "@/components/Iconos";
+import { VideoPortada } from "@/components/VideoPortada";
 
 const receta = (id: string) => recetas.find((r) => r.id === id)!;
 
@@ -103,6 +104,9 @@ export default function Home() {
             </span>
           </div>
         </section>
+
+        {/* Video de presentación */}
+        <VideoPortada />
 
         {/* Menú de la semana y lista de mercado */}
         <PortadaSemana />
