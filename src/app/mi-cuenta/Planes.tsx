@@ -229,10 +229,7 @@ export function Planes({ miPlan }: { miPlan: PlanVisible }) {
   );
 }
 
-// Formulario de tarjeta de PRUEBA.
-// Los datos se revisan aquí en el navegador y se olvidan: nunca se guardan ni se mandan a ningún lado.
-const TARJETA_DE_PRUEBA = "4242424242424242";
-
+// Ventana de pago en MODO PRUEBA: se ve como un pago, pero no pide tarjeta ni guarda nada.
 function FormularioTarjeta({
   periodo,
   alCerrar,
@@ -242,10 +239,6 @@ function FormularioTarjeta({
   alCerrar: () => void;
   alActivar: () => void;
 }) {
-  const [nombre, setNombre] = useState("");
-  const [numero, setNumero] = useState("");
-  const [vence, setVence] = useState("");
-  const [cvc, setCvc] = useState("");
   const [error, setError] = useState("");
   const [activando, empezar] = useTransition();
 
@@ -258,35 +251,10 @@ function FormularioTarjeta({
     };
   }, []);
 
-  function olvidar() {
-    setNumero("");
-    setVence("");
-    setCvc("");
-  }
-
-  function revisar(): string {
-    if (!nombre.trim()) return "Escribe el nombre que sale en la tarjeta.";
-    if (numero.replace(/\D/g, "") !== TARJETA_DE_PRUEBA) return "Usa la tarjeta de prueba: 4242 4242 4242 4242.";
-    const m = vence.match(/^(\d{2})\/(\d{2})$/);
-    const mes = m ? Number(m[1]) : 0;
-    if (!m || mes < 1 || mes > 12) return "Escribe el vencimiento así: MM/AA.";
-    const finDelMes = new Date(2000 + Number(m[2]), mes, 0, 23, 59, 59);
-    if (finDelMes < new Date()) return "Esa tarjeta ya venció: usa una fecha futura.";
-    if (!/^\d{3}$/.test(cvc)) return "El CVC son 3 números.";
-    return "";
-  }
-
   function enviar(e: React.FormEvent) {
     e.preventDefault();
-    const problema = revisar();
-    if (problema) {
-      setError(problema);
-      return;
-    }
     setError("");
-    olvidar(); // ya se revisó: se borra antes de seguir
     empezar(async () => {
-      // no lleva ningún dato de la tarjeta
       const r = await activarPro().catch(() => ({ ok: false as const, mensaje: "No pudimos conectar 😅 Intenta otra vez." }));
       if (!r.ok) {
         setError(r.mensaje);
@@ -296,9 +264,6 @@ function FormularioTarjeta({
       alActivar();
     });
   }
-
-  const campo =
-    "w-full rounded-xl border border-border bg-white px-4 py-3 text-base outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100";
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/50 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Activar Plan Pro">
@@ -322,59 +287,9 @@ function FormularioTarjeta({
         <p className="flex items-start gap-2 rounded-2xl px-4 py-3 text-sm font-medium" style={{ background: `${secundario}14`, color: "#1f6b3e" }}>
           <Icono nombre="candado" className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            Modo prueba: no se cobra nada, usa <strong>4242 4242 4242 4242</strong>. No guardamos los datos de tu tarjeta.
+            Modo prueba: no se cobra nada y no te pedimos tarjeta.
           </span>
         </p>
-
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">
-          Nombre en la tarjeta
-          <input value={nombre} onChange={(e) => setNombre(e.target.value)} className={campo} placeholder="Como sale en la tarjeta" autoComplete="off" />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">
-          Número de la tarjeta
-          <input
-            value={numero}
-            onChange={(e) =>
-              setNumero(
-                e.target.value
-                  .replace(/\D/g, "")
-                  .slice(0, 16)
-                  .replace(/(\d{4})(?=\d)/g, "$1 "),
-              )
-            }
-            inputMode="numeric"
-            className={`${campo} font-mono tracking-wider`}
-            placeholder="4242 4242 4242 4242"
-            autoComplete="off"
-          />
-        </label>
-        <div className="grid grid-cols-2 gap-3">
-          <label className="flex flex-col gap-1.5 text-sm font-semibold">
-            Vence
-            <input
-              value={vence}
-              onChange={(e) => {
-                const d = e.target.value.replace(/\D/g, "").slice(0, 4);
-                setVence(d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d);
-              }}
-              inputMode="numeric"
-              className={`${campo} font-mono`}
-              placeholder="MM/AA"
-              autoComplete="off"
-            />
-          </label>
-          <label className="flex flex-col gap-1.5 text-sm font-semibold">
-            CVC
-            <input
-              value={cvc}
-              onChange={(e) => setCvc(e.target.value.replace(/\D/g, "").slice(0, 3))}
-              inputMode="numeric"
-              className={`${campo} font-mono`}
-              placeholder="123"
-              autoComplete="off"
-            />
-          </label>
-        </div>
 
         {error && (
           <p className="pop rounded-xl bg-orange-50 px-4 py-3 text-sm font-semibold" style={{ color: "#C25A00" }} role="alert">
