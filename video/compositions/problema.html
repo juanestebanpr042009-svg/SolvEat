@@ -1,0 +1,69 @@
+<template>
+  <style>
+@font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka.woff2') format('woff2'); font-weight: 300 700; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FFF8F0; color: #1C1917; font-family: 'Nunito', sans-serif; }
+#root .mancha { position: absolute; border-radius: 50%; filter: none; }
+#root .fondo { position: absolute; inset: 0; background:
+  radial-gradient(900px 700px at 8% 20%, rgba(255,122,0,0.13), transparent 70%),
+  radial-gradient(900px 700px at 95% 70%, rgba(46,158,91,0.12), transparent 70%); }
+#root .titulo { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+#root .ventana { position: absolute; background: #fff; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.18); border: 1px solid rgba(28,25,23,0.06); }
+#root .ventana img { display: block; width: 100%; height: auto; }
+#root .naranja { color: #D96400; } #root .solv { color: #FF7A00; } #root .verde { color: #2E9E5B; }
+#root .chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px;
+  background: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 44px; color: #2E9E5B;
+  box-shadow: 0 14px 34px rgba(28,25,23,0.12); }
+
+#root .nevera { position: absolute; left: 230px; top: 150px; width: 500px; height: 800px; perspective: 1800px; }
+#root .cuerpo { position: absolute; inset: 0; border-radius: 40px; background: #FFFBEA; border: 8px solid #2B2118;
+  box-shadow: inset 0 0 120px rgba(255,197,49,0.45); }
+#root .repisa { position: absolute; left: 30px; right: 30px; height: 10px; border-radius: 6px; background: #E9DFC8; }
+#root .puerta { position: absolute; inset: -8px; border-radius: 40px; background: #FFFFFF; border: 8px solid #2B2118; transform-origin: 0% 50%; }
+#root .manija { position: absolute; right: 40px; top: 300px; width: 22px; height: 170px; border-radius: 12px; background: #2B2118; }
+#root .linea { position: absolute; left: 0; right: 0; top: 260px; height: 8px; background: #2B2118; }
+#root .malo { background: #EDEAE5; color: #A8A29E; }
+#root .texto { position: absolute; left: 900px; top: 110px; width: 940px; font-size: 76px; }
+#root .tel { position: absolute; left: 1180px; top: 430px; width: 330px; height: 600px; border-radius: 48px; background: #1C1917; padding: 16px; }
+#root .pantalla { width: 100%; height: 100%; border-radius: 34px; background: #fff; padding: 36px 26px; font-family: 'Nunito'; }
+#root .app { font-weight: 800; font-size: 30px; color: #1C1917; }
+#root .pedido { margin-top: 40px; border-radius: 24px; background: #FFF1E3; padding: 26px; font-weight: 800; font-size: 30px; color: #1C1917; }
+#root .pedido small { display: block; margin-top: 10px; font-weight: 700; font-size: 28px; color: #57534E; }
+#root .barra { margin-top: 30px; height: 14px; border-radius: 8px; background: #EDEAE5; overflow: hidden; }
+#root .barra div { width: 100%; height: 100%; background: #D96400; transform-origin: 0 50%; }
+</style>
+  <div id="root" data-composition-id="problema" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+    <div class="fondo"></div>
+
+    <div class="nevera" id="pro-nevera">
+      <div class="cuerpo"><div class="repisa" style="top:260px"></div><div class="repisa" style="top:520px"></div></div>
+      <div class="puerta" id="pro-puerta"><div class="linea"></div><div class="manija"></div></div>
+    </div>
+    <div class="chip clip" id="pro-c1" data-start="0" data-duration="6" style="left:520px; top:330px">Huevo</div>
+    <div class="chip clip" id="pro-c2" data-start="0" data-duration="6" style="left:560px; top:520px">Tomate</div>
+    <div class="chip clip" id="pro-c3" data-start="0" data-duration="6" style="left:500px; top:710px">Cebolla</div>
+    <h2 class="titulo texto clip" id="pro-texto" data-start="0" data-duration="6">Al final pides domicilio…<br/><span class="naranja">y la comida se daña.</span></h2>
+    <div class="tel clip" id="pro-tel" data-start="0.5" data-duration="5.5">
+      <div class="pantalla">
+        <div class="app">Domicilios</div>
+        <div class="pedido">Tu pedido va en camino<small>Llega en 40 min</small><div class="barra"><div id="pro-barra"></div></div></div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#pro-puerta", { rotationY: -72 }, { rotationY: -72, duration: 0.1 }, 0);
+    tl.fromTo("#pro-nevera", { scale: 1.04 }, { scale: 1.04, duration: 0.1 }, 0);
+    tl.fromTo("#pro-texto", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+    tl.fromTo("#pro-tel", { y: 700 }, { y: 0, duration: 0.7, ease: "power3.out" }, 0.5);
+    tl.fromTo("#pro-barra", { scaleX: 0.05 }, { scaleX: 0.7, duration: 4.5, ease: "sine.inOut" }, 1.2);
+    ["#pro-c1", "#pro-c2", "#pro-c3"].forEach((c, i) => {
+      tl.fromTo(c, { backgroundColor: "#ffffff", color: "#2E9E5B", rotation: 0, y: 0 },
+        { backgroundColor: "#EDEAE5", color: "#A8A29E", rotation: [-10, 8, -6][i], y: 40, duration: 1.2, ease: "power2.inOut" }, 1.8 + i * 0.35);
+    });
+
+    window.__timelines["problema"] = tl;
+  </script>
+</template>
